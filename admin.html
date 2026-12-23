@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PT AGM — Admin Business Console</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  const v = n => `rgb(var(--${n}) / <alpha-value>)`;
+  if (window.tailwind) tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+    bg: v('bg'), tint: v('tint'), track: v('track'),
+    surface: { DEFAULT: v('surface'), 2: v('surface-2') },
+    line: { DEFAULT: v('line'), soft: v('line-soft') },
+    fg: { DEFAULT: v('fg'), strong: v('fg-strong'), muted: v('fg-muted'), soft: v('fg-soft'), subtle: v('fg-subtle'), faint: v('fg-faint') },
+  } } } };
+  try { if (localStorage.getItem('agm-admin-theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root{color-scheme:light;--bg:241 245 249;--surface:255 255 255;--surface-2:241 245 249;--line:226 232 240;--line-soft:241 245 249;--fg:30 41 59;--fg-strong:15 23 42;--fg-muted:51 65 85;--fg-soft:71 85 105;--fg-subtle:100 116 139;--fg-faint:148 163 184;--tint:255 255 255;--line-strong:203 213 225;--track:238 242 247}
+  .dark{color-scheme:dark;--bg:5 5 6;--surface:25 25 28;--surface-2:38 38 43;--line:40 40 45;--line-soft:33 33 37;--fg:228 228 231;--fg-strong:250 250 250;--fg-muted:212 212 216;--fg-soft:170 170 178;--fg-subtle:138 138 147;--fg-faint:104 104 112;--tint:12 12 14;--line-strong:63 63 70;--track:38 38 43}
+  .wadah-kpi{background:linear-gradient(180deg,#7695FF,#4468F5);--ring:68,104,245}
+  .dark .wadah-kpi{background:linear-gradient(180deg,#5A5A63,#1C1C20);border-color:rgba(255,255,255,.14);--ring:161,161,170}
+  body{font-family:"Manrope",system-ui,sans-serif;font-feature-settings:"tnum"}
+  .pillow{background:linear-gradient(180deg,#7695FF 0%,#4468F5 100%);color:#fff}
+  .pillow:hover{background:linear-gradient(180deg,#93ACFF 0%,#5879FF 100%)}
+  .pillow-green{background:linear-gradient(180deg,#6EE7A8 0%,#22B866 100%)}
+  .hero-pillow{background:linear-gradient(180deg,#7695FF 0%,#4468F5 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 32px -14px rgba(68,104,245,.65)}
+  .dark .hero-pillow{background:linear-gradient(180deg,#3A57D8 0%,#1F318F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 36px -20px rgba(58,87,216,.55)}
+  .wadah{position:relative;flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .wadah::after{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+  .wadah svg{width:20px;height:20px;position:relative;z-index:1}
+  .hero-stat{box-shadow:0 8px 18px -10px rgba(15,23,60,.45);container-type:inline-size;min-width:0}
+  .hero-ring::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;pointer-events:none;box-shadow:0 0 0 12px rgba(255,255,255,.14),0 0 0 26px rgba(255,255,255,.09),0 0 0 42px rgba(255,255,255,.045)}
+  .hero-stats{container:hstats / inline-size}
+  @container hstats (max-width: 600px){
+    .hs-grid{grid-template-columns:1fr;gap:.5rem}
+    .hero-stat{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.75rem;row-gap:.35rem;padding:.75rem 1rem}
+    .hero-stat .hs-head{grid-column:1;grid-row:1;justify-content:flex-start}
+    .hero-stat .hs-head .btn-ico{order:-1}
+    .hero-stat .hs-badge{grid-column:1;grid-row:2;justify-self:start;margin-top:0}
+    .hero-stat .hs-value{grid-column:2;grid-row:1 / span 2;margin-top:0;font-size:38px}
+  }
+  @container (max-width: 200px){
+    .hs-head{gap:.5rem}
+    .hero-stat .btn-ico.btn-ico-lg{width:38px;height:38px;border-radius:11px}
+    .hero-stat .btn-ico.btn-ico-lg .ico{width:21px;height:21px}
+    .hs-label{font-size:13px}
+    .hs-value{font-size:32px;margin-top:.375rem}
+    .hs-badge{font-size:10px}
+  }
+  .btn-ico.btn-ico-lg{width:48px;height:48px;border-radius:14px}.btn-ico.btn-ico-lg .ico{width:24px;height:24px}
+  .wadah-lg{width:52px;height:52px;border-radius:16px}.wadah-lg::after{border-radius:15px 15px 9px 9px}.wadah-lg svg{width:26px;height:26px}
+  .wadah-glass{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1));border-color:rgba(255,255,255,.4)}
+  .wadah-ring{width:48px;height:48px;border-radius:15px}.wadah-ring::after{border-radius:14px 14px 8px 8px}.wadah-ring svg{width:22px;height:22px}
+  .wadah-ring::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;pointer-events:none;box-shadow:0 0 0 10px rgba(var(--ring),.09),0 0 0 22px rgba(var(--ring),.055),0 0 0 36px rgba(var(--ring),.03)}
+  .ico{width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+  .lead-tex{position:relative;flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .lead-tex::after{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));pointer-events:none}
+  .lead-tex > *{position:relative;z-index:1}
+  .lead-tex .ico{width:15px;height:15px}
+  .lead-live,.live-tex{background:linear-gradient(180deg,#FB7185,#E11D48)}
+  .lead-ink{background:linear-gradient(180deg,#6B6F7A,#1E2028)}
+  .live-tex{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  :where(button,a,input,select,textarea,[role=option],[role=switch],input[type=radio]+span):focus-visible{outline:2px solid #7695FF;outline-offset:2px}
+  .btn-ico{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px}
+  .btn-ico .ico{width:14px;height:14px}
+  .btn-ico-glass{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-ico-pillow{background:linear-gradient(180deg,#7695FF,#4468F5);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-ico-soft{background:rgb(var(--surface-2));color:rgb(var(--fg-subtle))}
+  .btn-ico-danger{background:rgb(244 63 94 / .12);color:inherit}
+  #bars.hide-bars .col{visibility:hidden}
+  .ctl{border:1px solid rgb(var(--line-strong));background-clip:padding-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.06)}
+  .dark .ctl{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.5)}
+  .ctl-divider{background:rgb(var(--line-strong))}
+  .search-field.ctl:focus-within,.dark .search-field.ctl:focus-within{border-color:#4468F5;box-shadow:0 0 0 1px #4468F5}
+  .side{border-right:1px solid rgb(var(--line));box-shadow:4px 0 20px -8px rgba(15,23,42,.12)}
+  .dark .side{box-shadow:6px 0 24px -10px rgba(0,0,0,.7)}
+  .card-lift{box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -14px rgba(15,23,42,.14)}
+  .dark .card-lift{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .chip{display:inline-flex;align-items:center;gap:.5rem;height:2rem;padding:0 .8rem 0 .4rem;border-radius:9999px;border:1px solid rgb(var(--line));font-size:.75rem;font-weight:600;color:rgb(var(--fg-subtle));cursor:pointer;user-select:none;transition:border-color .15s,color .15s,background-color .15s}
+  .chip:hover{background:rgb(var(--surface-2) / .6)}
+  .chip .chip-box{display:grid;place-items:center;width:18px;height:18px;border-radius:6px;border:1.5px solid rgb(var(--fg-faint) / .7);color:transparent;transition:background-color .15s,border-color .15s,color .15s}
+  .chip:has(input:checked){color:rgb(var(--fg-strong));border-color:rgb(118 149 255 / .55)}
+  .chip:has(input:checked) .chip-box{background:linear-gradient(180deg,#7695FF,#4468F5);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .chip:has(input:not(:checked)) > i{opacity:.4}
+  .chip:has(input:focus-visible){outline:2px solid #7695FF;outline-offset:2px}
+  .switch[aria-checked=true]{background:linear-gradient(180deg,#7695FF,#4468F5);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .switch[aria-checked=true] .knob{transform:translateX(20px)}
+  .pop-menu [role=option][aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),linear-gradient(180deg,#7695FF,#4468F5);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .pop-menu [aria-selected=true] :is(.text-fg-strong,.text-fg-muted){color:#fff}
+  .pop-menu [aria-selected=true] .text-fg-subtle{color:rgba(255,255,255,.8)}
+  .pop-menu [aria-selected=true] .opt-check{color:#fff}
+  .vb{position:relative;display:inline-block;flex:none;vertical-align:middle}
+  .vb-mask{-webkit-mask:var(--vb-mask) center/100% 100% no-repeat;mask:var(--vb-mask) center/100% 100% no-repeat}
+  @keyframes badgeShimmer{0%,25%{transform:translateX(-100%)}50%,100%{transform:translateX(200%)}}
+  .vb-shine{animation:badgeShimmer 2.4s cubic-bezier(.4,0,.2,1) infinite;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%)}
+  @media (prefers-reduced-motion:reduce){.vb-shine{animation:none;display:none}}
+  .bar-shadow{box-shadow:0 8px 16px -6px rgba(68,104,245,.55)}
+  .is-on{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(118,149,255,.6),0 10px 20px -6px rgba(68,104,245,.6)}
+  .radio-pill input{position:absolute;opacity:0}
+  .radio-pill span{display:block;padding:.25rem .75rem;border-radius:.5rem;cursor:pointer}
+  .radio-pill input:checked + span{background:linear-gradient(180deg,#7695FF 0%,#4468F5 100%);color:#fff;font-weight:600}
+  .radio-pill input:focus-visible + span{outline:2px solid #4468F5;outline-offset:2px}
+  .field-ctl{width:100%;border-radius:.75rem;padding:.55rem .8rem;font-size:.875rem;font-weight:500;background:rgb(var(--surface-2));color:rgb(var(--fg-strong));border:1px solid rgb(var(--line-strong))}
+  .field-ctl:focus-visible{border-color:#4468F5;outline:2px solid #7695FF;outline-offset:1px}
+  .mob-nav{padding-bottom:calc(.45rem + env(safe-area-inset-bottom))}
+  @media (max-width:639px){
+    .resp-table thead{display:none}
+    .resp-table tbody{display:grid;gap:.75rem}
+    .resp-table tr{display:grid;gap:.45rem;padding:.9rem;border-radius:1rem;border:1px solid rgb(var(--line));background:rgb(var(--surface))}
+    .resp-table td{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:0;border:0;text-align:right}
+    .resp-table td::before{content:attr(data-label);font-size:11px;font-weight:700;color:rgb(var(--fg-subtle));text-align:left}
+  }
+</style>
+</head>
+<body class="bg-bg text-fg transition-colors">
+
+<!-- ===================== LAYAR LOGIN GANDA (GOOGLE UTAMA + DARURAT TERSEMBUNYI) ===================== -->
+<div id="loginGate" class="fixed inset-0 z-50 bg-bg grid place-items-center p-4 overflow-y-auto">
+  <div class="w-full max-w-md rounded-3xl bg-gradient-to-t from-tint to-surface border border-line p-6 sm:p-8 card-lift">
+    <div class="flex flex-col items-center text-center">
+      <button type="button" id="secretLogoTrigger" class="h-14 w-14 rounded-2xl pillow grid place-items-center text-[28px] font-bold leading-none pt-0.5 shadow-[0_12px_24px_-10px_rgba(68,104,245,.75)] select-none" style="font-family:'Cinzel','Times New Roman',serif" aria-label="Logo PT Amin Group Mandiri">A</button>
+      <p class="mt-4 text-[11px] font-bold tracking-[.18em] text-fg-subtle uppercase">PT. AMIN GROUP MANDIRI</p>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-fg-strong">Admin Business Console</h1>
+      <p class="mt-1.5 text-sm text-fg-soft max-w-xs">Masuk dengan akun Google Admin PT AGM yang terdaftar di allowlist server.</p>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <div id="googleBtnWrap" class="flex justify-center min-h-[44px]"></div>
+      <p id="loginNotice" class="hidden text-center text-xs font-semibold text-amber-400" role="status"></p>
+      <p id="loginError" class="hidden text-center text-xs font-semibold text-rose-400" role="alert"></p>
+      <p class="text-center text-xs text-fg-faint">Verifikasi ID Token Google &amp; sesi HMAC dilakukan di server Apps Script.</p>
+    </div>
+
+    <!-- Form Login Darurat: TERSEMBUNYI penuh sampai dipicu 5x klik logo A, Ctrl+Shift+E, atau #darurat -->
+    <form id="emergencyForm" class="hidden mt-6 pt-5 border-t border-line space-y-3" novalidate>
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500">
+          <span class="h-2 w-2 rounded-full bg-amber-400"></span>Akses Login Darurat
+        </span>
+        <button type="button" id="closeEmergencyBtn" class="text-xs font-semibold text-fg-subtle hover:text-fg-strong">Sembunyikan</button>
+      </div>
+      <div>
+        <label for="emUser" class="block text-xs font-semibold text-fg-muted mb-1">Username Darurat</label>
+        <input id="emUser" name="username" type="text" required autocomplete="username" placeholder="Username admin" class="field-ctl" />
+      </div>
+      <div>
+        <label for="emPass" class="block text-xs font-semibold text-fg-muted mb-1">Kata Sandi Darurat</label>
+        <input id="emPass" name="password" type="password" required autocomplete="current-password" placeholder="Kata sandi darurat" class="field-ctl" />
+      </div>
+      <p id="emError" class="hidden text-xs font-semibold text-rose-400" role="alert"></p>
+      <button type="submit" id="emSubmitBtn" class="w-full h-11 rounded-xl bg-surface-2 ctl text-sm font-bold text-fg-strong hover:bg-line">Masuk Mode Darurat</button>
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-line-soft flex items-center justify-between text-xs text-fg-subtle">
+      <a href="index.html" class="font-semibold hover:text-fg-strong">← Kembali ke Website Publik</a>
+      <span class="text-fg-faint">HMAC-SHA256 Session</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN BUSINESS CONSOLE (TERSEMBUNYI HINGGA LOGIN VALID) ===================== -->
+<div id="consoleApp" class="hidden flex min-h-screen pb-16 lg:pb-0">
+
+  <div id="mobBackdrop" class="hidden fixed inset-0 z-30 bg-black/60 lg:hidden"></div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-200 flex w-[238px] shrink-0 flex-col side bg-surface dark:bg-[#0A0A0B] text-fg-muted px-3 py-4 h-screen overflow-y-auto">
+    <div class="flex items-center gap-3 px-2 mb-6">
+      <div class="h-10 w-10 rounded-xl pillow grid place-items-center text-[22px] font-bold leading-none pt-0.5 shrink-0" style="font-family:'Cinzel','Times New Roman',serif">A</div>
+      <div class="min-w-0 flex-1">
+        <p class="font-extrabold text-fg-strong tracking-wide leading-none">PT AGM</p>
+        <p class="text-[9px] font-semibold tracking-widest text-fg-faint mt-1 truncate">AMIN GROUP MANDIRI</p>
+      </div>
+      <button type="button" id="closeSidebarBtn" class="lg:hidden h-8 w-8 rounded-lg grid place-items-center text-fg-subtle hover:bg-surface-2" aria-label="Tutup menu">
+        <span class="ico" data-icon="x"></span>
+      </button>
+    </div>
+    <nav class="space-y-1 text-sm flex-1" id="nav" aria-label="Menu Admin PT AGM"></nav>
+    <div class="mt-4 pt-3 border-t border-line-soft px-2 space-y-2">
+      <a href="index.html" class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-fg-subtle hover:bg-surface-2 hover:text-fg-strong">
+        <span class="ico" data-icon="globe"></span><span class="flex-1">Website Publik PT AGM</span><span aria-hidden="true">↗</span>
+      </a>
+      <a href="verify.html" class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-fg-subtle hover:bg-surface-2 hover:text-fg-strong">
+        <span class="ico" data-icon="check-circle"></span><span class="flex-1">Halaman Verifikasi QR</span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0 p-4 sm:p-5 space-y-3">
+
+    <!-- Topbar (.ctl) -->
+    <header class="flex items-center gap-2 lg:gap-3">
+      <button type="button" id="openSidebarBtn" class="lg:hidden h-11 w-11 shrink-0 rounded-2xl bg-surface ctl grid place-items-center text-fg-strong" aria-label="Buka menu navigasi">
+        <span class="ico" data-icon="menu"></span>
+      </button>
+
+      <div class="search-field relative mr-auto flex-1 min-w-0 max-w-sm flex items-center gap-2 h-11 pl-1.5 pr-2 rounded-2xl bg-surface ctl transition-colors">
+        <span class="pillow grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,.35)] h-8 w-8 shrink-0 rounded-xl" aria-hidden="true">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input id="searchInput" type="text" autocomplete="off" aria-label="Cari tiket RFQ, klien, invoice, atau katalog" placeholder="Cari tiket RFQ, klien, produk…" class="peer flex-1 min-w-0 bg-transparent text-sm font-semibold text-fg-strong placeholder:font-medium placeholder:text-fg-faint focus:outline-none">
+        <button type="button" id="searchClear" class="hidden h-6 w-6 shrink-0 rounded-md place-items-center text-fg-subtle hover:bg-surface-2 hover:text-fg-strong" aria-label="Hapus pencarian">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <kbd id="searchKbd" class="hidden sm:grid shrink-0 place-items-center h-6 min-w-6 px-1.5 rounded-md bg-surface-2 border border-line font-sans text-[11px] font-bold text-fg-subtle peer-focus:!hidden" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="flex items-center gap-0.5 h-11 p-1 rounded-2xl bg-surface ctl">
+        <div class="relative" data-pop>
+          <button type="button" id="sectorFilterBtn" class="group h-9 flex items-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold hover:bg-surface-2 aria-expanded:bg-surface-2 transition-colors" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter sektor bisnis">
+            <span class="pop-live live-tex rounded-md px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">LIVE</span>
+            <span class="pop-value hidden text-fg-strong">Semua Sektor</span>
+            <span class="grid place-items-center text-fg-faint"><svg class="h-3.5 w-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <ul role="listbox" aria-labelledby="sectorFilterBtn" tabindex="-1" class="pop-menu hidden absolute right-0 top-full mt-2 w-64 z-50 rounded-2xl bg-surface border border-line p-1.5 shadow-[0_18px_40px_-12px_rgba(15,23,42,.35)]">
+            <li role="option" data-value="all" data-label="Semua Sektor" aria-selected="true" tabindex="-1" class="group/opt flex items-center gap-3 rounded-xl px-2.5 py-2 cursor-pointer outline-none hover:bg-surface-2 focus:bg-surface-2">
+              <span class="lead-tex lead-live text-[8px] font-extrabold tracking-wide"><span>LIVE</span></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-fg-strong">Semua 4 Sektor</span><span class="block text-[11px] font-medium text-fg-subtle">Data sinkron Google Sheets</span></span>
+              <svg class="opt-check h-4 w-4 text-[#4468F5] invisible group-aria-selected/opt:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-10"/></svg>
+            </li>
+            <li role="option" data-value="kopi" data-label="Kopi" aria-selected="false" tabindex="-1" class="group/opt flex items-center gap-3 rounded-xl px-2.5 py-2 cursor-pointer outline-none hover:bg-surface-2 focus:bg-surface-2">
+              <span class="lead-tex lead-ink"><span class="ico" data-icon="coffee"></span></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-fg-strong">Supplier Kopi</span><span class="block text-[11px] font-medium text-fg-subtle">Arabika &amp; Robusta</span></span>
+              <svg class="opt-check h-4 w-4 text-[#4468F5] invisible group-aria-selected/opt:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-10"/></svg>
+            </li>
+            <li role="option" data-value="pengadaan" data-label="Barang & Jasa" aria-selected="false" tabindex="-1" class="group/opt flex items-center gap-3 rounded-xl px-2.5 py-2 cursor-pointer outline-none hover:bg-surface-2 focus:bg-surface-2">
+              <span class="lead-tex lead-ink"><span class="ico" data-icon="building"></span></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-fg-strong">Barang &amp; Jasa</span><span class="block text-[11px] font-medium text-fg-subtle">Swasta &amp; Pemerintah</span></span>
+              <svg class="opt-check h-4 w-4 text-[#4468F5] invisible group-aria-selected/opt:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-10"/></svg>
+            </li>
+            <li role="option" data-value="event" data-label="Event" aria-selected="false" tabindex="-1" class="group/opt flex items-center gap-3 rounded-xl px-2.5 py-2 cursor-pointer outline-none hover:bg-surface-2 focus:bg-surface-2">
+              <span class="lead-tex lead-ink"><span class="ico" data-icon="star"></span></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-fg-strong">Event Profesional</span><span class="block text-[11px] font-medium text-fg-subtle">Korporasi &amp; Instansi</span></span>
+              <svg class="opt-check h-4 w-4 text-[#4468F5] invisible group-aria-selected/opt:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-10"/></svg>
+            </li>
+            <li role="option" data-value="rental" data-label="Rental" aria-selected="false" tabindex="-1" class="group/opt flex items-center gap-3 rounded-xl px-2.5 py-2 cursor-pointer outline-none hover:bg-surface-2 focus:bg-surface-2">
+              <span class="lead-tex lead-ink"><span class="ico" data-icon="truck"></span></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-fg-strong">Rental &amp; Alat Khusus</span><span class="block text-[11px] font-medium text-fg-subtle">Kendaraan &amp; Peralatan</span></span>
+              <svg class="opt-check h-4 w-4 text-[#4468F5] invisible group-aria-selected/opt:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-10"/></svg>
+            </li>
+          </ul>
+        </div>
+
+        <span class="w-px h-5 ctl-divider mx-0.5" aria-hidden="true"></span>
+
+        <button type="button" id="refreshBtn" class="h-9 w-9 grid place-items-center rounded-xl text-fg-soft hover:bg-surface-2 hover:text-fg-strong transition-colors" aria-label="Segarkan data dari server" title="Segarkan data">
+          <span class="ico" data-icon="refresh"></span>
+        </button>
+
+        <span class="w-px h-5 ctl-divider mx-0.5" aria-hidden="true"></span>
+
+        <div class="relative" data-panel>
+          <button type="button" class="relative h-9 w-9 grid place-items-center rounded-xl text-fg-soft hover:bg-surface-2 hover:text-fg-strong transition-colors" aria-label="Notifikasi permintaan baru" aria-expanded="false">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+            <span id="notifDot" class="hidden absolute top-2 right-2 h-2 w-2 rounded-full bg-rose-500"></span>
+          </button>
+          <div role="dialog" aria-label="Notifikasi terbaru" class="panel hidden absolute right-0 top-full mt-2 w-80 z-50 rounded-2xl bg-surface border border-line p-3 shadow-[0_18px_40px_-12px_rgba(15,23,42,.35)]">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-extrabold text-fg-strong">Permintaan RFQ Baru</p>
+              <button type="button" data-go-view="rfq" class="text-[11px] font-bold text-[#7695FF] hover:underline">Lihat semua</button>
+            </div>
+            <ul id="notifList" class="divide-y divide-line-soft text-xs"></ul>
+          </div>
+        </div>
+
+        <span class="w-px h-5 ctl-divider mx-0.5" aria-hidden="true"></span>
+
+        <div class="relative" data-panel>
+          <button type="button" id="profileBtn" class="group h-9 flex items-center gap-2 pl-1 pr-1 lg:pr-2.5 rounded-xl hover:bg-surface-2 aria-expanded:bg-surface-2 transition-colors" aria-haspopup="dialog" aria-expanded="false" aria-controls="profilePanel" aria-label="Profil Admin PT AGM">
+            <span id="avatarInitial" class="h-7 w-7 rounded-full pillow text-[11px] font-bold grid place-items-center">AM</span>
+            <span id="profileNameShort" class="text-sm font-semibold hidden lg:block">Admin</span>
+            <span class="hidden lg:grid place-items-center text-fg-faint"><svg class="h-3.5 w-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div id="profilePanel" role="dialog" aria-label="Pengaturan akun admin" class="panel hidden absolute right-0 top-full mt-2 w-72 z-50 rounded-2xl bg-surface border border-line p-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,.35)]">
+            <div class="flex items-center gap-3 p-2">
+              <span class="h-10 w-10 rounded-full pillow text-sm font-bold grid place-items-center">AM</span>
+              <span class="min-w-0">
+                <span id="profileNameFull" class="block text-sm font-extrabold text-fg-strong truncate">Admin PT AGM</span>
+                <span id="profileMethod" class="block text-[11px] font-medium text-fg-subtle truncate">-</span>
+              </span>
+            </div>
+            <div class="h-px bg-line my-1.5"></div>
+            <div class="flex items-center gap-3 rounded-xl px-2 py-2">
+              <span class="btn-ico btn-ico-soft" aria-hidden="true"><span class="ico" data-icon="moon"></span></span>
+              <span id="themeLabel" class="flex-1 text-sm font-semibold text-fg-muted">Mode gelap</span>
+              <button type="button" id="themeSwitch" role="switch" aria-checked="true" aria-label="Aktifkan mode gelap" aria-labelledby="themeLabel" class="switch relative h-6 w-11 rounded-full bg-surface-2 border border-line transition-colors"><span class="knob absolute top-0.5 left-0.5 h-[18px] w-[18px] rounded-full bg-white shadow transition-transform"></span></button>
+            </div>
+            <a href="index.html" class="w-full flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold text-fg-muted hover:bg-surface-2">
+              <span class="btn-ico btn-ico-soft" aria-hidden="true"><span class="ico" data-icon="globe"></span></span>Buka Website Publik ↗
+            </a>
+            <div class="h-px bg-line my-1.5"></div>
+            <button type="button" id="logoutBtn" class="w-full flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10">
+              <span class="btn-ico btn-ico-danger" aria-hidden="true"><span class="ico" data-icon="logout"></span></span>Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Error / Sync Banner -->
+    <div id="syncBanner" class="hidden rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-300 flex items-center justify-between gap-3" role="alert">
+      <span id="syncBannerText"></span>
+      <button type="button" id="retrySyncBtn" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 font-bold hover:bg-rose-500/30">Coba Lagi</button>
+    </div>
+
+    <!-- ===================== VIEW 1: RINGKASAN ===================== -->
+    <div id="view-ringkasan" class="view-pane space-y-3">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="mr-auto">
+          <h1 class="text-2xl tracking-tight">Operasional <span class="font-extrabold text-fg-strong">PT. Amin Group Mandiri</span></h1>
+          <p id="todaySubtitle" class="text-xs font-medium text-fg-subtle">4 pilar bisnis tersinkron dengan Google Sheets</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[13px] font-bold">
+          <button type="button" id="quickNewDocBtn" class="flex items-center gap-2 pillow rounded-xl pl-1.5 pr-3.5 py-1.5 shadow-[0_3px_8px_-5px_rgba(68,104,245,.45)]"><span class="btn-ico btn-ico-glass" aria-hidden="true"><span class="ico" data-icon="plus"></span></span>Buat Penawaran / Invoice</button>
+          <button type="button" id="quickNewCatBtn" class="flex items-center gap-2 bg-surface ctl text-fg-muted hover:bg-surface-2/70 rounded-xl pl-1.5 pr-3.5 py-1.5"><span class="btn-ico btn-ico-soft" aria-hidden="true"><span class="ico" data-icon="package"></span></span>Tambah Katalog</button>
+        </div>
+      </div>
+
+      <!-- Hero Control Banner -->
+      <section class="hero-pillow relative isolate overflow-hidden rounded-3xl text-white p-5 grid gap-5 2xl:grid-cols-[1fr_auto] items-center">
+        <div class="flex gap-4 items-center min-w-0">
+          <span class="wadah wadah-lg wadah-glass hero-ring" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7">
+              <rect x="4" y="4" width="12" height="12" rx="3.5" fill="#fff" opacity=".95"/>
+              <rect x="20" y="4" width="12" height="12" rx="3.5" fill="#fff" opacity=".6"/>
+              <rect x="4" y="20" width="12" height="12" rx="3.5" fill="#fff" opacity=".6"/>
+              <rect x="20" y="20" width="12" height="12" rx="3.5" fill="#FFD86B"/>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="text-2xl font-extrabold tracking-tight whitespace-nowrap">PT AGM Business Control</h2>
+              <span class="text-[11px] font-bold bg-white/20 ring-1 ring-white/30 rounded-full pl-1.5 pr-2.5 py-1 flex items-center gap-1.5"><span data-vb="check" data-tone="green" data-size="16"></span><span id="heroSyncLabel">Sheets Tersinkron</span></span>
+            </div>
+            <p class="text-sm font-medium text-white/85 mt-0.5 truncate">Kopi Arabika &amp; Robusta · Pengadaan Swasta/Pemerintah · Event Profesional · Rental Armada &amp; Alat Khusus</p>
+          </div>
+        </div>
+        <div class="hero-stats 2xl:w-[640px]">
+          <div class="hs-grid grid grid-cols-3 gap-2.5">
+            <div class="hero-stat rounded-2xl bg-white px-4 py-3.5">
+              <div class="hs-head flex items-center justify-between gap-2.5 min-w-0"><p class="hs-label min-w-0 truncate text-base font-semibold text-slate-700">RFQ Baru</p><span class="btn-ico btn-ico-lg btn-ico-pillow" aria-hidden="true"><span class="ico" data-icon="inbox"></span></span></div>
+              <p id="heroRfqNew" class="hs-value mt-1 text-[44px] leading-none font-extrabold tracking-tight text-slate-900">0</p>
+              <span class="hs-badge inline-flex items-center gap-1 mt-2.5 text-[11px] font-semibold rounded-md pl-1 pr-2 py-0.5 whitespace-nowrap bg-amber-50 text-amber-700"><span data-vb="clock" data-tone="amber"></span>Menunggu tindak lanjut</span>
+            </div>
+            <div class="hero-stat rounded-2xl bg-white px-4 py-3.5">
+              <div class="hs-head flex items-center justify-between gap-2.5 min-w-0"><p class="hs-label min-w-0 truncate text-base font-semibold text-slate-700">Transaksi Aktif</p><span class="btn-ico btn-ico-lg btn-ico-pillow" aria-hidden="true"><span class="ico" data-icon="file-check"></span></span></div>
+              <p id="heroTxActive" class="hs-value mt-1 text-[44px] leading-none font-extrabold tracking-tight text-slate-900">0</p>
+              <span class="hs-badge inline-flex items-center gap-1 mt-2.5 text-[11px] font-semibold rounded-md pl-1 pr-2 py-0.5 whitespace-nowrap bg-slate-100 text-slate-600"><span data-vb="check" data-tone="blue"></span>Penawaran &amp; Invoice</span>
+            </div>
+            <div class="hero-stat rounded-2xl bg-white px-4 py-3.5">
+              <div class="hs-head flex items-center justify-between gap-2.5 min-w-0"><p class="hs-label min-w-0 truncate text-base font-semibold text-slate-700">Rasio Closing</p><span class="btn-ico btn-ico-lg btn-ico-pillow" aria-hidden="true"><span class="ico" data-icon="check-circle"></span></span></div>
+              <p id="heroClosing" class="hs-value mt-1 text-[44px] leading-none font-extrabold tracking-tight text-slate-900">0%</p>
+              <span class="hs-badge inline-flex items-center gap-1 mt-2.5 text-[11px] font-semibold rounded-md pl-1 pr-2 py-0.5 whitespace-nowrap bg-emerald-50 text-emerald-700"><span data-vb="check" data-tone="green"></span>RFQ berstatus Deal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Row -->
+      <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-t from-tint to-surface border border-line px-4 py-3.5 card-lift">
+          <div class="flex justify-between items-center gap-3"><p class="text-sm font-semibold text-fg-muted">Omzet Bulan Ini</p><span class="wadah wadah-ring wadah-kpi" data-icon="chart" aria-hidden="true"></span></div>
+          <p id="kpiOmzetMonth" class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-fg-strong">Rp 0</p>
+          <span id="kpiOmzetAll" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold bg-surface-2 text-fg-soft rounded-md px-2 py-0.5">Total akumulasi: Rp 0</span>
+        </div>
+        <div class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-t from-tint to-surface border border-line px-4 py-3.5 card-lift">
+          <div class="flex justify-between items-center gap-3"><p class="text-sm font-semibold text-fg-muted">Progres Pipeline RFQ</p><span class="wadah wadah-ring wadah-kpi" data-icon="inbox" aria-hidden="true"></span></div>
+          <p class="mt-1"><span id="kpiRfqTotal" class="text-3xl font-extrabold tracking-tight text-fg-strong">0</span> <span id="kpiRfqResp" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 direspon</span></p>
+          <div id="segPipeline" class="seg mt-2" data-v="0"></div>
+        </div>
+        <div class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-t from-tint to-surface border border-line px-4 py-3.5 card-lift">
+          <div class="flex justify-between items-center gap-3"><p class="text-sm font-semibold text-fg-muted">Katalog Publik Aktif</p><span class="wadah wadah-ring wadah-kpi" data-icon="package" aria-hidden="true"></span></div>
+          <p class="mt-1"><span id="kpiCatCount" class="text-3xl font-extrabold tracking-tight text-fg-strong">0</span> <span id="kpiCatSub" class="text-sm font-medium text-fg-soft">item tayang</span></p>
+          <span class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold bg-surface-2 text-fg-soft rounded-md pl-1 pr-2 py-0.5"><span data-vb="star" data-tone="amber"></span>Kopi · Pengadaan · Event · Rental</span>
+        </div>
+        <div class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-t from-tint to-surface border border-line px-4 py-3.5 card-lift">
+          <div class="flex justify-between items-center gap-3"><p class="text-sm font-semibold text-fg-muted">Pelunasan Invoice</p><span class="wadah wadah-ring wadah-kpi" data-icon="file-check" aria-hidden="true"></span></div>
+          <p class="mt-1"><span id="kpiLunasPct" class="text-3xl font-extrabold tracking-tight text-fg-strong">0%</span> <span id="kpiLunasFrac" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0/0 lunas</span></p>
+          <div id="segLunas" class="seg mt-2" data-v="0" data-green></div>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="grid gap-3 md:grid-cols-2">
+        <div class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift">
+          <h3 class="font-extrabold text-fg-strong">Tren Permintaan &amp; Transaksi</h3>
+          <p id="chartSub" class="text-xs font-medium text-fg-soft">Aktivitas RFQ &amp; transaksi, 30 hari terakhir</p>
+          <div class="flex flex-wrap justify-between gap-2 mt-4">
+            <div class="flex rounded-lg bg-surface-2 p-1 text-xs text-fg-subtle" role="radiogroup" aria-label="Rentang waktu grafik">
+              <label class="radio-pill relative"><input type="radio" name="range" value="7"><span>7 Hari</span></label>
+              <label class="radio-pill relative"><input type="radio" name="range" value="30" checked><span>30 Hari</span></label>
+              <label class="radio-pill relative"><input type="radio" name="range" value="12"><span>12 Bulan</span></label>
+            </div>
+            <div class="flex flex-wrap gap-2 max-xl:w-full" role="group" aria-label="Seri grafik">
+              <label class="chip"><input type="checkbox" id="volumeChk" checked class="sr-only"><span class="chip-box" aria-hidden="true"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><i class="h-2.5 w-2.5 rounded-[3px] pillow" aria-hidden="true"></i>Aktivitas</label>
+              <label class="chip"><input type="checkbox" id="targetChk" checked class="sr-only"><span class="chip-box" aria-hidden="true"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><i class="w-3.5 border-t-2 border-dashed border-[#1E3A8A] dark:border-[#9DB2FF]" aria-hidden="true"></i>Rata-rata</label>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3 h-[230px]">
+            <div id="yaxis" class="flex flex-col justify-between text-[11px] text-fg-faint tabular-nums pb-6 text-right w-8"></div>
+            <div class="flex-1 relative">
+              <div class="absolute inset-0 bottom-6 flex flex-col justify-between pointer-events-none">
+                <div class="border-b border-dashed border-line"></div><div class="border-b border-dashed border-line"></div><div class="border-b border-dashed border-line"></div><div class="border-b border-dashed border-line"></div><div class="border-b border-line"></div>
+              </div>
+              <div id="bars" class="relative h-full flex items-end"></div>
+              <svg id="area" viewBox="0 0 1000 100" preserveAspectRatio="none" class="absolute inset-x-0 top-0 bottom-6 w-full h-[calc(100%-24px)] pointer-events-none" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift flex flex-col">
+          <h3 class="font-extrabold text-fg-strong">Komposisi 4 Lini Bisnis</h3>
+          <p class="text-xs font-medium text-fg-soft">Sebaran permintaan RFQ masuk per sektor</p>
+          <div class="flex-1 flex flex-col xl:flex-row items-center justify-center gap-5 xl:gap-6 py-4">
+            <div class="relative w-36 xl:w-40 shrink-0">
+              <svg id="donut" viewBox="0 0 42 42" class="-rotate-90" role="img" aria-label="Komposisi 4 lini bisnis PT AGM"></svg>
+              <div class="absolute inset-0 grid place-items-center text-center">
+                <div><p id="donutTotal" class="text-4xl font-extrabold tracking-tight text-fg-strong">0</p><p class="text-[10px] font-bold tracking-widest text-fg-soft">TOTAL RFQ</p></div>
+              </div>
+            </div>
+            <ul id="legend" class="divide-y divide-line-soft text-sm w-full xl:max-w-[260px]"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== VIEW 2: PERMINTAAN & RFQ ===================== -->
+    <div id="view-rfq" class="view-pane hidden space-y-3">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="mr-auto">
+          <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Permintaan &amp; RFQ Masuk</h1>
+          <p class="text-xs font-medium text-fg-subtle">Perbarui status pipeline langsung atau konversi menjadi Surat Penawaran / Invoice PDF ber-QR</p>
+        </div>
+        <div id="rfqStatusTabs" class="flex flex-wrap gap-1.5 text-xs font-semibold"></div>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift overflow-x-auto">
+        <table class="resp-table w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-line text-[11px] font-bold uppercase tracking-wider text-fg-subtle">
+              <th class="pb-3 pr-3">Tiket &amp; Tanggal</th>
+              <th class="pb-3 pr-3">Pemohon &amp; Instansi</th>
+              <th class="pb-3 pr-3">Lini Bisnis &amp; Kebutuhan</th>
+              <th class="pb-3 pr-3">Status Pipeline</th>
+              <th class="pb-3 text-right">Aksi Cepat</th>
+            </tr>
+          </thead>
+          <tbody id="rfqTableBody" class="divide-y divide-line-soft"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===================== VIEW 3: TRANSAKSI & DOKUMEN PDF ===================== -->
+    <div id="view-transaksi" class="view-pane hidden space-y-3">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="mr-auto">
+          <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Transaksi &amp; Dokumen PDF</h1>
+          <p class="text-xs font-medium text-fg-subtle">Terbitkan Surat Penawaran (PNW) &amp; Invoice (INV) dengan hitung PPN server + QR HMAC resmi</p>
+        </div>
+        <button type="button" id="openDocModalBtn" class="flex items-center gap-2 pillow rounded-xl pl-1.5 pr-3.5 py-2 text-[13px] font-bold"><span class="btn-ico btn-ico-glass" aria-hidden="true"><span class="ico" data-icon="plus"></span></span>Buat Penawaran / Invoice</button>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift overflow-x-auto">
+        <table class="resp-table w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-line text-[11px] font-bold uppercase tracking-wider text-fg-subtle">
+              <th class="pb-3 pr-3">No. Dokumen</th>
+              <th class="pb-3 pr-3">Klien &amp; Sektor</th>
+              <th class="pb-3 pr-3">Total (Rp)</th>
+              <th class="pb-3 pr-3">Status Bayar</th>
+              <th class="pb-3 text-right">Aksi &amp; PDF</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody" class="divide-y divide-line-soft"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===================== VIEW 4: KATALOG 4 SEKTOR ===================== -->
+    <div id="view-katalog" class="view-pane hidden space-y-3">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="mr-auto">
+          <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Katalog 4 Sektor PT AGM</h1>
+          <p class="text-xs font-medium text-fg-subtle">Perubahan otomatis meng-invalidate cache situs publik</p>
+        </div>
+        <button type="button" id="openCatModalBtn" class="flex items-center gap-2 pillow rounded-xl pl-1.5 pr-3.5 py-2 text-[13px] font-bold"><span class="btn-ico btn-ico-glass" aria-hidden="true"><span class="ico" data-icon="plus"></span></span>Tambah Item Katalog</button>
+      </div>
+      <div id="catGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+    </div>
+
+    <!-- ===================== VIEW 5: PORTOFOLIO PROYEK ===================== -->
+    <div id="view-portofolio" class="view-pane hidden space-y-3">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="mr-auto">
+          <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Portofolio Proyek</h1>
+          <p class="text-xs font-medium text-fg-subtle">Tampil pada seksi Arched Showcase Plates halaman publik</p>
+        </div>
+        <button type="button" id="openPortoModalBtn" class="flex items-center gap-2 pillow rounded-xl pl-1.5 pr-3.5 py-2 text-[13px] font-bold"><span class="btn-ico btn-ico-glass" aria-hidden="true"><span class="ico" data-icon="plus"></span></span>Tambah Portofolio</button>
+      </div>
+      <div id="portoGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+    </div>
+
+    <!-- ===================== VIEW 6: PROFIL & PENGATURAN CMS ===================== -->
+    <div id="view-pengaturan" class="view-pane hidden space-y-3">
+      <div class="pt-1">
+        <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Profil Perusahaan &amp; Pengaturan CMS</h1>
+        <p class="text-xs font-medium text-fg-subtle">Edit seluruh data profil &amp; kontak PT. Amin Group Mandiri (sheet Pengaturan)</p>
+      </div>
+      <form id="cmsForm" class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-5 card-lift grid gap-4 md:grid-cols-2">
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsNama">Nama Resmi Perusahaan</label><input id="cmsNama" name="namaPerusahaan" class="field-ctl" /></div>
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsWa">Nomor WhatsApp (628...)</label><input id="cmsWa" name="whatsapp" class="field-ctl" /></div>
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsWaDisp">Tampilan Nomor WhatsApp</label><input id="cmsWaDisp" name="whatsappDisplay" class="field-ctl" /></div>
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsEmail">Email Resmi</label><input id="cmsEmail" name="email" type="email" class="field-ctl" /></div>
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsJam">Jam Operasional</label><input id="cmsJam" name="jamOperasional" class="field-ctl" /></div>
+        <div><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsLegal">Legalitas / NIB</label><input id="cmsLegal" name="legalitas" class="field-ctl" /></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsAlamat">Alamat Kantor Pusat</label><input id="cmsAlamat" name="alamat" class="field-ctl" /></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsTagline">Tagline Ringkas</label><textarea id="cmsTagline" name="tagline" rows="2" class="field-ctl"></textarea></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-fg-muted mb-1.5" for="cmsProfil">Profil Lengkap Perusahaan</label><textarea id="cmsProfil" name="profilLengkap" rows="3" class="field-ctl"></textarea></div>
+        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line-soft">
+          <p class="text-xs text-fg-subtle">Kredensial login &amp; kunci HMAC dikelola aman di Script Properties server.</p>
+          <button type="submit" id="cmsSaveBtn" class="pillow rounded-xl px-5 py-2.5 text-sm font-bold">Simpan Perubahan CMS</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===================== VIEW 7: AUDIT LOG ===================== -->
+    <div id="view-audit" class="view-pane hidden space-y-3">
+      <div class="pt-1">
+        <h1 class="text-2xl font-extrabold tracking-tight text-fg-strong">Audit Log Aktivitas</h1>
+        <p class="text-xs font-medium text-fg-subtle">Riwayat read-only login &amp; mutasi operasional terbaru</p>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift">
+        <ul id="auditList" class="divide-y divide-line-soft text-sm"></ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav id="mobBottomNav" aria-label="Navigasi cepat mobile" class="hidden lg:hidden fixed inset-x-0 bottom-0 z-30 bg-surface/95 backdrop-blur border-t border-line px-2 pt-1.5 mob-nav grid grid-cols-5 gap-1 text-[10px] font-bold"></nav>
+
+<!-- ===================== MODAL BUAT / EDIT TRANSAKSI (PNW / INV) ===================== -->
+<div id="txModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 grid place-items-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+  <form id="txForm" class="w-full max-w-2xl rounded-3xl bg-surface border border-line p-5 card-lift space-y-4">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="txModalTitle" class="text-lg font-extrabold text-fg-strong">Buat Surat Penawaran / Invoice</h2>
+      <button type="button" data-close-modal="txModal" class="h-9 w-9 rounded-xl bg-surface-2 grid place-items-center text-fg-strong" aria-label="Tutup modal"><span class="ico" data-icon="x"></span></button>
+    </div>
+    <input type="hidden" name="id" /><input type="hidden" name="version" /><input type="hidden" name="permintaanId" />
+    <div class="grid sm:grid-cols-3 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txJenis">Jenis Dokumen</label><select id="txJenis" name="jenisDokumen" class="field-ctl"><option value="Penawaran">Penawaran (PNW)</option><option value="Invoice">Invoice (INV)</option></select></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txSektor">Lini Bisnis</label><select id="txSektor" name="sektor" class="field-ctl"><option value="kopi">Supplier Kopi</option><option value="pengadaan">Barang &amp; Jasa</option><option value="event">Event Profesional</option><option value="rental">Rental &amp; Alat Khusus</option></select></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txStatus">Status Bayar</label><select id="txStatus" name="statusBayar" class="field-ctl"><option value="Draft">Draft</option><option value="Terkirim">Terkirim</option><option value="DP">DP</option><option value="Lunas">Lunas</option><option value="Batal">Batal</option></select></div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txInstansi">Instansi / Perusahaan</label><input id="txInstansi" name="instansi" required class="field-ctl" placeholder="Nama perusahaan atau instansi" /></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txKlien">Nama PIC / Klien</label><input id="txKlien" name="namaKlien" class="field-ctl" placeholder="Nama penanggung jawab" /></div>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txTanggal">Tanggal Dokumen</label><input id="txTanggal" name="tanggal" type="date" class="field-ctl" /></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txPajak">Pajak / PPN (%)</label><input id="txPajak" name="pajakPersen" type="number" min="0" max="30" step="0.5" value="0" class="field-ctl" /></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="txCatatan">Catatan Singkat</label><input id="txCatatan" name="catatan" class="field-ctl" placeholder="Termin / rekening / masa berlaku" /></div>
+    </div>
+    <div class="space-y-2">
+      <div class="flex items-center justify-between"><span class="text-xs font-bold text-fg-muted">Rincian Item</span><button type="button" id="addTxItemRowBtn" class="text-xs font-bold text-[#7695FF] hover:underline">+ Tambah Baris</button></div>
+      <div id="txItemsWrap" class="space-y-2"></div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2 border-t border-line-soft">
+      <button type="button" data-close-modal="txModal" class="px-4 py-2 rounded-xl bg-surface-2 text-xs font-bold text-fg-muted">Batal</button>
+      <button type="submit" id="txSaveBtn" class="pillow rounded-xl px-5 py-2 text-xs font-bold">Simpan &amp; Tanda Tangani QR</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================== MODAL TAMBAH / EDIT KATALOG ===================== -->
+<div id="catModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 grid place-items-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+  <form id="catForm" class="w-full max-w-xl rounded-3xl bg-surface border border-line p-5 card-lift space-y-3">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="catModalTitle" class="text-lg font-extrabold text-fg-strong">Item Katalog PT AGM</h2>
+      <button type="button" data-close-modal="catModal" class="h-9 w-9 rounded-xl bg-surface-2 grid place-items-center text-fg-strong" aria-label="Tutup modal"><span class="ico" data-icon="x"></span></button>
+    </div>
+    <input type="hidden" name="id" /><input type="hidden" name="version" />
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catSektor">Lini Bisnis</label><select id="catSektor" name="sektor" class="field-ctl"><option value="kopi">Supplier Kopi</option><option value="pengadaan">Barang &amp; Jasa</option><option value="event">Event Profesional</option><option value="rental">Rental &amp; Alat Khusus</option></select></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catSub">Subkategori</label><input id="catSub" name="subkategori" class="field-ctl" placeholder="Bahan Baku / Bahan Jadi / B2G" /></div>
+    </div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catNama">Nama Produk / Layanan</label><input id="catNama" name="nama" required class="field-ctl" /></div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catRingkas">Ringkasan</label><textarea id="catRingkas" name="ringkasan" rows="2" required class="field-ctl"></textarea></div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catHarga">Label Harga</label><input id="catHarga" name="hargaLabel" class="field-ctl" placeholder="Rp 145.000+ / Sesuai RAB" /></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catSatuan">Satuan / Keterangan</label><input id="catSatuan" name="satuan" class="field-ctl" placeholder="per kg / per acara" /></div>
+    </div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="catImg">URL Gambar (https://...)</label><input id="catImg" name="gambarUrl" type="url" class="field-ctl" placeholder="https://..." /></div>
+    <div class="flex flex-wrap gap-3 text-xs font-semibold text-fg-muted">
+      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tag_baku" value="baku" /> Bahan Baku</label>
+      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tag_jadi" value="jadi" /> Bahan Jadi</label>
+      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tag_b2g" value="b2g" /> Swasta &amp; Pemerintah</label>
+      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tag_unggulan" value="unggulan" /> Unggulan</label>
+    </div>
+    <div class="flex justify-end gap-2 pt-2 border-t border-line-soft">
+      <button type="button" data-close-modal="catModal" class="px-4 py-2 rounded-xl bg-surface-2 text-xs font-bold text-fg-muted">Batal</button>
+      <button type="submit" id="catSaveBtn" class="pillow rounded-xl px-5 py-2 text-xs font-bold">Simpan Katalog</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================== MODAL TAMBAH / EDIT PORTOFOLIO ===================== -->
+<div id="portoModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 grid place-items-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="portoModalTitle">
+  <form id="portoForm" class="w-full max-w-xl rounded-3xl bg-surface border border-line p-5 card-lift space-y-3">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="portoModalTitle" class="text-lg font-extrabold text-fg-strong">Portofolio Proyek PT AGM</h2>
+      <button type="button" data-close-modal="portoModal" class="h-9 w-9 rounded-xl bg-surface-2 grid place-items-center text-fg-strong" aria-label="Tutup modal"><span class="ico" data-icon="x"></span></button>
+    </div>
+    <input type="hidden" name="id" /><input type="hidden" name="version" />
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pSektor">Lini Bisnis</label><select id="pSektor" name="sektor" class="field-ctl"><option value="kopi">Supplier Kopi</option><option value="pengadaan">Barang &amp; Jasa</option><option value="event">Event Profesional</option><option value="rental">Rental &amp; Alat Khusus</option></select></div>
+      <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pTahun">Tahun</label><input id="pTahun" name="tahun" class="field-ctl" value="2026" /></div>
+    </div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pJudul">Judul Proyek</label><input id="pJudul" name="judul" required class="field-ctl" /></div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pKlien">Klien / Mitra</label><input id="pKlien" name="klien" class="field-ctl" /></div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pRingkas">Ringkasan Singkat</label><input id="pRingkas" name="ringkasan" class="field-ctl" /></div>
+    <div><label class="block text-xs font-bold text-fg-muted mb-1" for="pImg">URL Gambar (https://...)</label><input id="pImg" name="gambarUrl" type="url" class="field-ctl" placeholder="https://..." /></div>
+    <div class="flex justify-end gap-2 pt-2 border-t border-line-soft">
+      <button type="button" data-close-modal="portoModal" class="px-4 py-2 rounded-xl bg-surface-2 text-xs font-bold text-fg-muted">Batal</button>
+      <button type="submit" id="portoSaveBtn" class="pillow rounded-xl px-5 py-2 text-xs font-bold">Simpan Portofolio</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================== MODAL PRATINJAU & UNDUH PDF A4 BER-QR ===================== -->
+<div id="pdfModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 grid place-items-center overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+  <div class="w-full max-w-2xl rounded-3xl bg-surface border border-line p-5 card-lift space-y-4">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h2 id="pdfModalTitle" class="text-lg font-extrabold text-fg-strong">Dokumen Resmi A4 ber-QR Verifikasi</h2>
+        <p class="text-xs text-fg-subtle">QR Code memuat tautan verifikasi publik HMAC-SHA256</p>
+      </div>
+      <button type="button" data-close-modal="pdfModal" class="h-9 w-9 rounded-xl bg-surface-2 grid place-items-center text-fg-strong" aria-label="Tutup pratinjau"><span class="ico" data-icon="x"></span></button>
+    </div>
+    <div id="pdfSheet" class="rounded-2xl bg-white text-slate-900 p-6 border border-slate-200 space-y-4 text-sm"></div>
+    <div class="flex flex-wrap justify-end gap-2">
+      <button type="button" id="downloadJsPdfBtn" class="pillow rounded-xl px-4 py-2 text-xs font-bold">Unduh PDF A4 Resmi</button>
+      <button type="button" id="printPdfBtn" class="px-4 py-2 rounded-xl bg-surface-2 ctl text-xs font-bold text-fg-strong">Cetak Browser</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-20 lg:bottom-5 right-5 z-50 rounded-2xl bg-surface border border-line px-4 py-3 text-xs font-bold text-fg-strong shadow-2xl flex items-center gap-2.5"></div>
+
+<script src="./assets/config.js"></script>
+<script src="./assets/gas-client.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+(() => {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const svgEl = (tag, attrs = {}) => { const n = document.createElementNS(SVG_NS, tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, String(val))); return n; };
+
+  const cfg = window.AGM_CONFIG || {};
+  const api = window.AgmGasClient.createGasClient(cfg.GAS_API_URL || '');
+  const sessionStore = window.AgmGasClient.createSessionStore();
+
+  const ICONS = {
+    grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    package: 'M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
+    inbox: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z',
+    building: 'M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4',
+    truck: 'M2 6h12v10H2zM14 10h4l4 3.5V16h-8M6.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    coffee: 'M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z',
+    chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    database: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+    settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+    clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+    star: 'M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z',
+    'file-check': 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4',
+    'check-circle': 'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3',
+    plus: 'M12 5v14M5 12h14',
+    moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+    globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
+    logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+    menu: 'M4 7h16M4 12h16M4 17h16',
+    x: 'M6 6l12 12M18 6 6 18',
+    refresh: 'M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5'
+  };
+  const makeIcon = name => {
+    const s = svgEl('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'w-full h-full' });
+    s.append(svgEl('path', { d: ICONS[name] || ICONS.grid }));
+    return s;
+  };
+  const hydrateIcons = (root = document) => root.querySelectorAll('[data-icon]').forEach(n => n.replaceChildren(makeIcon(n.dataset.icon)));
+
+  const VB_PATH = 'M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z';
+  document.documentElement.style.setProperty('--vb-mask', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><path fill='white' d='${VB_PATH}'/></svg>`)}")`);
+  const VB_TONES = { blue: ['#7695FF', '#4468F5'], green: ['#4ADE80', '#16A34A'], amber: ['#FCD34D', '#D97706'], red: ['#FB7185', '#E11D48'] };
+  let vbSeq = 0;
+  const renderBadge = (node) => {
+    const size = +(node.dataset.size || 20), [lt, dk] = VB_TONES[node.dataset.tone] || VB_TONES.blue, kind = node.dataset.vb || 'check', gid = 'vbg_' + (++vbSeq);
+    node.className = 'vb';
+    node.style.cssText = `width:${size}px;height:${size}px;filter:drop-shadow(0 1px 2px ${dk}55)`;
+    if (node.dataset.label) { node.setAttribute('role', 'img'); node.setAttribute('aria-label', node.dataset.label); } else node.setAttribute('aria-hidden', 'true');
+    const bgSvg = svgEl('svg', { 'aria-hidden': 'true', class: 'absolute inset-0 w-full h-full', viewBox: '0 0 22 22' });
+    const defs = svgEl('defs'), grad = svgEl('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 });
+    grad.append(svgEl('stop', { offset: 0, 'stop-color': lt }), svgEl('stop', { offset: 1, 'stop-color': dk }));
+    defs.append(grad); bgSvg.append(defs, svgEl('path', { d: VB_PATH, fill: `url(#${gid})` }));
+    const mask = el('span', 'vb-mask pointer-events-none absolute inset-0 overflow-hidden'); mask.setAttribute('aria-hidden', 'true');
+    const shine = el('span', 'vb-shine absolute inset-0'); shine.style.animationDelay = ((vbSeq % 5) * 0.35) + 's'; mask.append(shine);
+    let inner;
+    if (kind.startsWith('#')) {
+      inner = el('span', 'absolute inset-0 z-10 grid place-items-center font-extrabold text-white', kind.slice(1));
+      inner.style.fontSize = Math.round(size * 0.5) + 'px';
+    } else {
+      inner = svgEl('svg', { 'aria-hidden': 'true', class: 'absolute inset-0 z-10 m-auto', viewBox: '0 0 24 24', fill: 'none', stroke: '#fff', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      inner.style.width = (size / 2) + 'px'; inner.style.height = (size / 2) + 'px';
+      if (kind === 'clock') inner.append(svgEl('circle', { cx: 12, cy: 12, r: 7.5, 'stroke-width': 3 }), svgEl('path', { d: 'M12 8.5V12l2.5 1.8', 'stroke-width': 3 }));
+      else if (kind === 'star') inner.append(svgEl('path', { d: 'M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z', 'stroke-width': 2.4 }));
+      else inner.append(svgEl('polyline', { points: '5 12.5 10 17.5 19 7.5', 'stroke-width': 3.5 }));
+    }
+    node.replaceChildren(bgSvg, mask, inner);
+  };
+
+  let toastT;
+  const showToast = (msg, isErr = false) => {
+    const t = $('#toast');
+    const dot = el('span', `h-2.5 w-2.5 rounded-full shrink-0 ${isErr ? 'bg-rose-500' : 'pillow-green'}`);
+    t.replaceChildren(dot, document.createTextNode(msg));
+    t.classList.remove('hidden');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.add('hidden'), 3500);
+  };
+
+  const SECTORS = {
+    kopi: 'Supplier Kopi Arabika & Robusta',
+    pengadaan: 'Penjualan Barang & Jasa',
+    event: 'Penyelenggaraan Event Profesional',
+    rental: 'Rental Peralatan Khusus & Kendaraan'
+  };
+  const STATUS_LIST = ['Semua', 'Baru', 'Diproses', 'Penawaran Dikirim', 'Deal / Selesai', 'Batal'];
+  const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+  const state = {
+    view: 'ringkasan',
+    sectorFilter: 'all',
+    searchQuery: '',
+    rfqStatusFilter: 'Semua',
+    actor: null,
+    kpi: { rfqTotal: 0, rfqBaru: 0, rfqResponded: 0, closingRatio: 0, txAktif: 0, omzetBulanIni: 0, omzetTotal: 0, invoiceTotal: 0, invoiceLunas: 0, lunasRatio: 0, katalogAktif: 0, katalogTotal: 0, sektorCounts: { kopi: 0, pengadaan: 0, event: 0, rental: 0 } },
+    permintaan: [],
+    transaksi: [],
+    katalog: [],
+    portofolio: [],
+    pengaturan: {},
+    audit: [],
+    activePdfDoc: null
+  };
+
+  const getToken = () => { const s = sessionStore.get(); return s ? s.token : ''; };
+  async function adminPost(action, payload = {}, opts = {}) {
+    const token = getToken();
+    if (!token) { forceToLogin('Sesi Anda telah berakhir. Silakan masuk kembali.'); return { ok: false, error: { code: 'UNAUTHORIZED', message: 'Sesi berakhir.' } }; }
+    const res = await api.post(action, payload, { ...opts, token });
+    if (!res.ok && res.error && (res.error.code === 'UNAUTHORIZED' || res.error.code === 'FORBIDDEN')) {
+      forceToLogin(res.error.message || 'Sesi tidak valid. Silakan masuk kembali.');
+    }
+    return res;
+  }
+
+  /* ---------- Dual Auth Gate (Google GSI Utama + Darurat Tersembunyi) ---------- */
+  function showLoginError(msg) { const e = $('#loginError'); e.textContent = msg; e.classList.toggle('hidden', !msg); }
+  function forceToLogin(msg) {
+    sessionStore.clear();
+    state.actor = null; state.permintaan = []; state.transaksi = []; state.audit = [];
+    $('#consoleApp').classList.add('hidden');
+    $('#mobBottomNav').classList.add('hidden');
+    $('#loginGate').classList.remove('hidden');
+    if (msg) showLoginError(msg);
+  }
+  function enterConsoleUI(actor) {
+    state.actor = actor;
+    const name = actor.name || actor.sub || 'Admin PT AGM';
+    $('#profileNameShort').textContent = name;
+    $('#profileNameFull').textContent = name;
+    $('#profileMethod').textContent = `${actor.method === 'emergency' ? 'Mode Darurat' : 'Google Auth'} · ${actor.sub}`;
+    $('#avatarInitial').textContent = name.slice(0, 2).toUpperCase();
+    $('#loginGate').classList.add('hidden');
+    $('#emergencyForm').classList.add('hidden');
+    $('#consoleApp').classList.remove('hidden');
+    $('#mobBottomNav').classList.remove('hidden');
+    showLoginError('');
+  }
+
+  async function handleGoogleCredential(response) {
+    if (!response || !response.credential) return;
+    showLoginError('');
+    const notice = $('#loginNotice'); notice.textContent = 'Memverifikasi akun Google di server…'; notice.classList.remove('hidden');
+    const res = await api.post('auth.google', { idToken: response.credential });
+    notice.classList.add('hidden');
+    if (!res.ok) { showLoginError((res.error && res.error.message) || 'Login Google gagal.'); return; }
+    sessionStore.set(res.data);
+    enterConsoleUI(res.data.actor);
+    await loadDashboard();
+  }
+
+  function initGoogleButton() {
+    const wrap = $('#googleBtnWrap');
+    if (!api.isConfigured() || !cfg.GOOGLE_CLIENT_ID) {
+      const box = el('div', 'w-full rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3 text-center text-xs text-amber-300');
+      box.textContent = !api.isConfigured()
+        ? 'Lengkapi GAS_API_URL & GOOGLE_CLIENT_ID di frontend/assets/config.js setelah deploy backend.'
+        : 'GOOGLE_CLIENT_ID belum diisi di frontend/assets/config.js.';
+      wrap.replaceChildren(box);
+      return;
+    }
+    const tryRender = (tries = 0) => {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.initialize({ client_id: cfg.GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+        window.google.accounts.id.renderButton(wrap, { theme: 'filled_blue', size: 'large', shape: 'pill', width: 320, text: 'signin_with', locale: 'id' });
+      } else if (tries < 25) {
+        setTimeout(() => tryRender(tries + 1), 200);
+      } else {
+        wrap.replaceChildren(el('p', 'text-xs text-rose-400', 'Gagal memuat tombol Google Sign-In. Periksa koneksi internet Anda.'));
+      }
+    };
+    tryRender();
+  }
+
+  let logoClicks = 0, logoTimer;
+  $('#secretLogoTrigger').addEventListener('click', () => {
+    logoClicks++; clearTimeout(logoTimer);
+    if (logoClicks >= 5) { logoClicks = 0; $('#emergencyForm').classList.remove('hidden'); $('#emUser').focus(); }
+    else logoTimer = setTimeout(() => { logoClicks = 0; }, 3000);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e' && !$('#loginGate').classList.contains('hidden')) {
+      e.preventDefault(); $('#emergencyForm').classList.remove('hidden'); $('#emUser').focus();
+    }
+  });
+  $('#closeEmergencyBtn').addEventListener('click', () => $('#emergencyForm').classList.add('hidden'));
+  $('#emergencyForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = $('#emError'), btn = $('#emSubmitBtn');
+    const u = $('#emUser').value.trim(), p = $('#emPass').value;
+    if (!u || !p) { errEl.textContent = 'Username dan kata sandi wajib diisi.'; errEl.classList.remove('hidden'); return; }
+    errEl.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Memeriksa kredensial…';
+    const res = await api.post('auth.emergency', { username: u, password: p });
+    btn.disabled = false; btn.textContent = 'Masuk Mode Darurat';
+    if (!res.ok) { errEl.textContent = (res.error && res.error.message) || 'Gagal masuk mode darurat.'; errEl.classList.remove('hidden'); return; }
+    $('#emergencyForm').reset();
+    sessionStore.set(res.data);
+    enterConsoleUI(res.data.actor);
+    await loadDashboard();
+  });
+  $('#logoutBtn').addEventListener('click', async () => {
+    const tok = getToken();
+    if (tok && api.isConfigured()) await api.post('admin.auth.logout', {}, { token: tok });
+    forceToLogin('');
+  });
+
+  /* ---------- Load Dashboard Data (1-Call) ---------- */
+  async function loadDashboard() {
+    $('#heroSyncLabel').textContent = 'Menyinkronkan…';
+    $('#syncBanner').classList.add('hidden');
+    const res = await adminPost('admin.dashboard', {}, { idempotent: true });
+    if (!res.ok) {
+      $('#heroSyncLabel').textContent = 'Gagal sinkron';
+      if (res.error && res.error.code !== 'UNAUTHORIZED' && res.error.code !== 'FORBIDDEN') {
+        $('#syncBannerText').textContent = res.error.message || 'Gagal memuat data dashboard.';
+        $('#syncBanner').classList.remove('hidden');
+      }
+      return;
+    }
+    const d = res.data || {};
+    state.kpi = d.kpi || state.kpi;
+    state.permintaan = Array.isArray(d.permintaan) ? d.permintaan : [];
+    state.transaksi = Array.isArray(d.transaksi) ? d.transaksi : [];
+    state.katalog = Array.isArray(d.katalog) ? d.katalog : [];
+    state.portofolio = Array.isArray(d.portofolio) ? d.portofolio : [];
+    state.pengaturan = d.pengaturan || {};
+    state.audit = Array.isArray(d.audit) ? d.audit : [];
+    $('#heroSyncLabel').textContent = 'Sheets Tersinkron';
+    renderAll();
+  }
+  $('#refreshBtn').addEventListener('click', () => { loadDashboard(); showToast('Menyegarkan data dari Google Sheets…'); });
+  $('#retrySyncBtn').addEventListener('click', loadDashboard);
+
+  /* ---------- Navigation ---------- */
+  const MENU = [
+    { id: 'ringkasan', label: 'Ringkasan', icon: 'grid', mob: true },
+    { id: 'rfq', label: 'Permintaan & RFQ', icon: 'inbox', badge: () => state.permintaan.filter(r => r.status === 'Baru').length, mob: true },
+    { id: 'transaksi', label: 'Transaksi & PDF', icon: 'file-check', mob: true },
+    { id: 'katalog', label: 'Katalog 4 Sektor', icon: 'package', mob: true },
+    { id: 'portofolio', label: 'Portofolio Proyek', icon: 'building', mob: false },
+    { id: 'pengaturan', label: 'Profil & CMS', icon: 'settings', mob: true },
+    { id: 'audit', label: 'Audit Log', icon: 'database', mob: false }
+  ];
+
+  function renderNav() {
+    const frag = document.createDocumentFragment();
+    MENU.forEach(m => {
+      const active = state.view === m.id, bCount = m.badge ? m.badge() : 0;
+      const a = el('button', `w-full text-left flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${active ? 'pillow font-semibold shadow-[0_6px_14px_-8px_rgba(68,104,245,.6)]' : 'font-medium hover:bg-surface-2 hover:text-fg-strong dark:hover:bg-white/5'}`);
+      a.type = 'button';
+      const ic = el('span', `ico ${active ? '' : 'text-fg-subtle'}`); ic.append(makeIcon(m.icon));
+      a.append(ic, el('span', 'flex-1 truncate', m.label));
+      if (bCount > 0) {
+        const b = el('span'); b.dataset.vb = '#' + bCount; b.dataset.tone = 'amber'; b.dataset.size = '22'; b.dataset.label = `${bCount} permintaan baru`;
+        renderBadge(b); a.append(b);
+      }
+      a.addEventListener('click', () => switchView(m.id));
+      frag.append(a);
+    });
+    $('#nav').replaceChildren(frag);
+
+    const mFrag = document.createDocumentFragment();
+    MENU.filter(m => m.mob).forEach(m => {
+      const active = state.view === m.id;
+      const b = el('button', `flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl ${active ? 'text-[#7695FF]' : 'text-fg-subtle'}`);
+      b.type = 'button'; const ic = el('span', 'ico'); ic.append(makeIcon(m.icon));
+      b.append(ic, el('span', 'truncate max-w-full', m.label.split(' ')[0]));
+      b.addEventListener('click', () => switchView(m.id));
+      mFrag.append(b);
+    });
+    $('#mobBottomNav').replaceChildren(mFrag);
+  }
+  const setMobSidebar = o => { $('#sidebar').classList.toggle('-translate-x-full', !o); $('#mobBackdrop').classList.toggle('hidden', !o); };
+  $('#openSidebarBtn').addEventListener('click', () => setMobSidebar(true));
+  $('#closeSidebarBtn').addEventListener('click', () => setMobSidebar(false));
+  $('#mobBackdrop').addEventListener('click', () => setMobSidebar(false));
+  function switchView(id) {
+    state.view = id;
+    $$('.view-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'view-' + id));
+    renderNav(); setMobSidebar(false);
+    if (id === 'ringkasan') renderLabels();
+  }
+  $$('[data-go-view]').forEach(b => b.addEventListener('click', () => { switchView(b.dataset.goView); $$('[data-panel] .panel').forEach(p => p.classList.add('hidden')); }));
+
+  /* ---------- KPI, Segmented Bars, Bar Chart, Donut ---------- */
+  function paintSeg(node, pct, green) {
+    const n = 20, val = Math.max(0, Math.min(100, Number(pct || 0))), on = Math.round(val / 100 * n), cls = green ? 'pillow-green' : 'pillow';
+    node.className = 'seg mt-2 flex gap-[3px]';
+    node.setAttribute('role', 'progressbar'); node.setAttribute('aria-valuenow', String(val)); node.setAttribute('aria-valuemin', '0'); node.setAttribute('aria-valuemax', '100');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) frag.append(el('span', `flex-1 aspect-square rounded-[3px] ${i < on ? cls : 'bg-surface-2'}`));
+    node.replaceChildren(frag);
+  }
+
+  function renderKpis() {
+    const k = state.kpi;
+    $('#heroRfqNew').textContent = String(k.rfqBaru || 0);
+    $('#heroTxActive').textContent = String(k.txAktif || 0);
+    $('#heroClosing').textContent = String(k.closingRatio || 0).replace('.', ',') + '%';
+    $('#kpiOmzetMonth').textContent = rp(k.omzetBulanIni || 0);
+    $('#kpiOmzetAll').textContent = 'Total akumulasi: ' + rp(k.omzetTotal || 0);
+    $('#kpiRfqTotal').textContent = String(k.rfqTotal || 0);
+    $('#kpiRfqResp').textContent = `${k.rfqResponded || 0} direspon`;
+    paintSeg($('#segPipeline'), k.rfqTotal ? (k.rfqResponded / k.rfqTotal * 100) : 0, false);
+    $('#kpiCatCount').textContent = String(k.katalogAktif || 0);
+    $('#kpiCatSub').textContent = `dari ${k.katalogTotal || 0} item`;
+    $('#kpiLunasPct').textContent = String(k.lunasRatio || 0).replace('.', ',') + '%';
+    $('#kpiLunasFrac').textContent = `${k.invoiceLunas || 0}/${k.invoiceTotal || 0} lunas`;
+    paintSeg($('#segLunas'), k.lunasRatio || 0, true);
+    $('#notifDot').classList.toggle('hidden', (k.rfqBaru || 0) === 0);
+  }
+
+  const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const HARI = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  let showTarget = true, curKey = '30', activeBar = 29, chartMax = 10, curSeries = null;
+  const bars = $('#bars');
+
+  function buildLiveSeries(key) {
+    const now = new Date();
+    const dates = key === '12'
+      ? Array.from({ length: 12 }, (_, i) => new Date(now.getFullYear(), now.getMonth() - (11 - i), 1))
+      : Array.from({ length: Number(key) }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - (Number(key) - 1 - i)));
+    const buckets = new Map();
+    dates.forEach(d => {
+      const k = key === '12' ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : d.toISOString().slice(0, 10);
+      buckets.set(k, 0);
+    });
+    const allDates = [...state.permintaan.map(r => r.tanggal), ...state.transaksi.map(t => t.tanggal)];
+    allDates.forEach(ds => {
+      const s = String(ds || '');
+      const k = key === '12' ? s.slice(0, 7) : s.slice(0, 10);
+      if (buckets.has(k)) buckets.set(k, buckets.get(k) + 1);
+    });
+    return { dates, data: [...buckets.values()], monthly: key === '12' };
+  }
+  const shortLabel = (s, i, withMonth) => { const d = s.dates[i]; if (s.monthly) return BULAN[d.getMonth()]; if (s.dates.length <= 7) return `${HARI[d.getDay()]} ${d.getDate()}`; return withMonth ? `${d.getDate()} ${BULAN[d.getMonth()]}` : String(d.getDate()); };
+  const fullLabel = (s, i) => { const d = s.dates[i]; return s.monthly ? `${BULAN[d.getMonth()]} ${d.getFullYear()}` : `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}`; };
+
+  function renderLabels() {
+    if (!curSeries) return;
+    const s = curSeries, n = s.data.length;
+    const step = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((bars.clientWidth || 400) / 46))));
+    let shownMonth = -1;
+    bars.querySelectorAll('.bar').forEach((b, i) => {
+      const lbl = b.querySelector('.lbl'), on = i === activeBar;
+      const regular = (n - 1 - i) % step === 0 && Math.abs(i - activeBar) >= Math.ceil(step / 2);
+      const m = s.dates[i].getMonth(), show = on || regular;
+      lbl.textContent = show ? shortLabel(s, i, m !== shownMonth) : '';
+      if (show) shownMonth = m;
+      lbl.className = `lbl absolute bottom-0 left-1/2 -translate-x-1/2 h-6 pt-2 text-[10px] whitespace-nowrap tabular-nums ${on ? 'text-fg-strong font-bold' : 'text-fg-faint font-medium'}`;
+    });
+  }
+  function selectBar(i) {
+    if (!curSeries) return;
+    const s = curSeries, n = s.data.length; activeBar = i;
+    bars.querySelectorAll('.bar').forEach((b, j) => {
+      const on = j === i, tip = b.querySelector('.tip');
+      b.setAttribute('aria-pressed', String(on)); b.querySelector('.col').classList.toggle('is-on', on); tip.classList.toggle('hidden', !on);
+      const tall = s.data[j] / chartMax > 0.72, toLeft = j > n / 2;
+      Object.assign(tip.style, tall
+        ? { top: '0', bottom: 'auto', marginBottom: '0', left: toLeft ? 'auto' : 'calc(100% + 8px)', right: toLeft ? 'calc(100% + 8px)' : 'auto', transform: 'none' }
+        : { top: 'auto', bottom: '100%', marginBottom: '8px', left: j < n * 0.15 ? '0' : j > n * 0.85 ? 'auto' : '50%', right: j > n * 0.85 ? '0' : 'auto', transform: j < n * 0.15 || j > n * 0.85 ? 'none' : 'translateX(-50%)' });
+    });
+    renderLabels();
+  }
+  function drawBars(key) {
+    curKey = key; curSeries = buildLiveSeries(key);
+    const s = curSeries, { data } = s, n = data.length, maxVal = Math.max(4, ...data), max = Math.ceil(maxVal / 4) * 4, last = n - 1;
+    chartMax = max;
+    const avg = data.reduce((a, b) => a + b, 0) / Math.max(1, n);
+    const yFrag = document.createDocumentFragment();
+    [4,3,2,1,0].forEach(k => yFrag.append(el('span', '', String(Math.round(max / 4 * k)))));
+    $('#yaxis').replaceChildren(yFrag);
+    bars.className = `relative h-full flex items-end ${n > 12 ? 'gap-1' : 'gap-3'}`;
+    const bFrag = document.createDocumentFragment();
+    data.forEach((val, i) => {
+      const btn = el('button', 'bar relative flex-1 min-w-0 h-full pb-6 flex flex-col items-center justify-end');
+      btn.type = 'button'; btn.setAttribute('aria-label', `${fullLabel(s, i)}: ${val} aktivitas`);
+      const col = el('span', `col relative block w-full max-w-[38px] pillow bar-shadow ${n > 12 ? 'rounded-[5px]' : 'rounded-[12px]'}`);
+      col.style.height = Math.max(val > 0 ? 6 : 2, val / max * 100) + '%';
+      const tip = el('span', 'tip hidden absolute bottom-full mb-2 z-20 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-left whitespace-nowrap shadow-lg pointer-events-none');
+      tip.append(el('span', 'block text-[12px] font-extrabold tabular-nums', `${val} aktivitas`), el('span', 'block text-[10px] font-medium text-slate-300', fullLabel(s, i)));
+      col.append(tip); btn.append(col, el('span', 'lbl')); bFrag.append(btn);
+    });
+    bars.replaceChildren(bFrag);
+    const yLine = Math.max(5, Math.min(98, 100 - (avg / max * 100)));
+    const areaSvg = $('#area');
+    const defs = svgEl('defs'), lg = svgEl('linearGradient', { id: 'areaFill', x1: 0, y1: 0, x2: 0, y2: 1 });
+    lg.append(svgEl('stop', { offset: 0, 'stop-color': '#4468F5', 'stop-opacity': '.22' }), svgEl('stop', { offset: 1, 'stop-color': '#4468F5', 'stop-opacity': '.01' }));
+    defs.append(lg);
+    areaSvg.replaceChildren(
+      defs,
+      svgEl('path', { d: `M0 ${yLine} L1000 ${yLine} L1000 100 L0 100 Z`, fill: 'url(#areaFill)' }),
+      svgEl('path', { d: `M0 ${yLine} L1000 ${yLine}`, fill: 'none', stroke: '#1E3A8A', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke' })
+    );
+    areaSvg.style.display = showTarget ? '' : 'none';
+    selectBar(last);
+  }
+  bars.addEventListener('click', e => { const bar = e.target.closest('.bar'); if (bar) selectBar([...bars.children].indexOf(bar)); });
+  new ResizeObserver(renderLabels).observe(bars);
+  $('#targetChk').addEventListener('change', e => { showTarget = e.target.checked; $('#area').style.display = showTarget ? '' : 'none'; });
+  $('#volumeChk').addEventListener('change', e => bars.classList.toggle('hide-bars', !e.target.checked));
+  $$('input[name=range]').forEach(r => r.addEventListener('change', () => { drawBars(r.value); $('#chartSub').textContent = r.value === '12' ? 'Aktivitas RFQ & transaksi, 12 bulan terakhir' : `Aktivitas RFQ & transaksi, ${r.value} hari terakhir`; }));
+
+  function renderDonut() {
+    const sc = (state.kpi && state.kpi.sektorCounts) || { kopi: 0, pengadaan: 0, event: 0, rental: 0 };
+    const parts = [
+      ['Kopi Arabika & Robusta', sc.kopi || 0, '#4468F5'],
+      ['Barang & Jasa B2B/B2G', sc.pengadaan || 0, '#7695FF'],
+      ['Event Profesional', sc.event || 0, '#A5B8FF'],
+      ['Rental & Alat Khusus', sc.rental || 0, '#CDD8FF']
+    ];
+    const total = parts.reduce((s, p) => s + p[1], 0);
+    $('#donutTotal').textContent = String(total);
+    const C = 2 * Math.PI * 15.9; let off = 0;
+    const donutSvg = $('#donut');
+    donutSvg.replaceChildren(svgEl('circle', { cx: 21, cy: 21, r: 15.9, fill: 'none', stroke: 'rgb(var(--track))', 'stroke-width': 4.5 }));
+    const legFrag = document.createDocumentFragment();
+    parts.forEach(([name, val, color]) => {
+      if (total > 0 && val > 0) {
+        const len = val / total * C;
+        donutSvg.append(svgEl('circle', { cx: 21, cy: 21, r: 15.9, fill: 'none', stroke: color, 'stroke-width': 4.5, 'stroke-dasharray': `${Math.max(0.5, len - 0.9)} ${C}`, 'stroke-dashoffset': -off }));
+        off += len;
+      }
+      const li = el('li', 'flex items-center gap-2.5 py-2');
+      const dot = el('span', 'h-2.5 w-2.5 rounded-full shrink-0'); dot.style.background = color;
+      li.append(dot, el('span', 'flex-1 font-semibold text-fg-muted truncate', name), el('span', 'font-bold text-fg-strong tabular-nums', String(val)), el('span', 'w-10 text-right text-xs font-semibold text-fg-subtle tabular-nums', (total ? Math.round(val / total * 100) : 0) + '%'));
+      legFrag.append(li);
+    });
+    $('#legend').replaceChildren(legFrag);
+  }
+
+  /* ---------- Views: RFQ, Transaksi, Katalog, Portofolio, CMS, Audit ---------- */
+  const matchesFilter = (sektor, text) => (state.sectorFilter === 'all' || sektor === state.sectorFilter) && (!state.searchQuery || text.toLowerCase().includes(state.searchQuery.toLowerCase()));
+
+  function renderNotifications() {
+    const latest = state.permintaan.filter(r => r.status === 'Baru').slice(0, 5);
+    const frag = document.createDocumentFragment();
+    if (!latest.length) frag.append(el('li', 'py-3 text-center text-fg-subtle', 'Belum ada permintaan baru yang menunggu.'));
+    else latest.forEach(r => {
+      const li = el('li', 'py-2 flex items-start justify-between gap-2');
+      const info = el('div', 'min-w-0');
+      info.append(el('p', 'font-bold text-fg-strong truncate', `${r.kodeTiket} · ${r.instansi}`), el('p', 'text-fg-subtle truncate', r.itemTerkait || r.detailKebutuhan));
+      li.append(info, el('span', 'shrink-0 rounded-md bg-amber-500/15 text-amber-400 px-1.5 py-0.5 text-[10px] font-bold', 'Baru'));
+      frag.append(li);
+    });
+    $('#notifList').replaceChildren(frag);
+  }
+
+  function renderRfqs() {
+    const tFrag = document.createDocumentFragment();
+    STATUS_LIST.forEach(st => {
+      const active = state.rfqStatusFilter === st;
+      const b = el('button', `px-3 py-1.5 rounded-xl border transition-colors ${active ? 'pillow border-transparent font-bold' : 'bg-surface border-line text-fg-subtle hover:text-fg-strong'}`, st);
+      b.type = 'button'; b.addEventListener('click', () => { state.rfqStatusFilter = st; renderRfqs(); });
+      tFrag.append(b);
+    });
+    $('#rfqStatusTabs').replaceChildren(tFrag);
+
+    const rows = state.permintaan.filter(r => (state.rfqStatusFilter === 'Semua' || r.status === state.rfqStatusFilter) && matchesFilter(r.sektor, `${r.kodeTiket} ${r.namaPemohon} ${r.instansi} ${r.itemTerkait} ${r.detailKebutuhan}`));
+    const frag = document.createDocumentFragment();
+    if (!rows.length) {
+      const tr = el('tr'), td = el('td', 'py-8 text-center text-fg-subtle', 'Belum ada permintaan yang cocok dengan filter.'); td.colSpan = 5; tr.append(td); frag.append(tr);
+    } else rows.forEach(r => {
+      const tr = el('tr', 'hover:bg-surface-2/40');
+      const td1 = el('td', 'py-3 pr-3 align-top'); td1.dataset.label = 'Tiket';
+      td1.append(el('p', 'font-extrabold text-fg-strong tabular-nums', r.kodeTiket), el('p', 'text-xs text-fg-subtle', r.tanggal));
+      const td2 = el('td', 'py-3 pr-3 align-top'); td2.dataset.label = 'Pemohon';
+      td2.append(el('p', 'font-bold text-fg-strong', r.namaPemohon), el('p', 'text-xs text-fg-subtle', `${r.instansi} (${r.jenisKlien})`));
+      const td3 = el('td', 'py-3 pr-3 align-top max-w-xs'); td3.dataset.label = 'Kebutuhan';
+      td3.append(el('p', 'text-xs font-bold text-[#7695FF]', SECTORS[r.sektor] || r.sektor), el('p', 'text-fg-muted text-xs', r.itemTerkait || r.detailKebutuhan));
+      const td4 = el('td', 'py-3 pr-3 align-top'); td4.dataset.label = 'Status';
+      const sel = el('select', 'rounded-lg bg-surface-2 border border-line-strong px-2.5 py-1.5 text-xs font-bold text-fg-strong');
+      sel.setAttribute('aria-label', `Ubah status ${r.kodeTiket}`);
+      STATUS_LIST.slice(1).forEach(st => { const o = el('option', '', st); o.value = st; o.selected = r.status === st; sel.append(o); });
+      sel.addEventListener('change', async () => {
+        sel.disabled = true;
+        const res = await adminPost('admin.rfq.updateStatus', { id: r.id, status: sel.value, version: r.version });
+        sel.disabled = false;
+        if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal memperbarui status.', true); sel.value = r.status; return; }
+        showToast(`Status ${r.kodeTiket} diubah ke ${sel.value}`);
+        await loadDashboard();
+      });
+      td4.append(sel);
+      const td5 = el('td', 'py-3 text-right align-top'); td5.dataset.label = 'Aksi';
+      const acts = el('div', 'inline-flex flex-wrap justify-end gap-1.5');
+      const phoneDigits = String(r.telepon || '').replace(/[^\d]/g, '').replace(/^0/, '62');
+      if (phoneDigits) {
+        const wa = el('a', 'px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold hover:bg-emerald-500/25', 'WhatsApp ↗');
+        wa.href = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(`Halo ${r.namaPemohon}, kami dari PT. Amin Group Mandiri menindaklanjuti tiket ${r.kodeTiket}.`)}`;
+        wa.target = '_blank'; wa.rel = 'noopener'; acts.append(wa);
+      }
+      const mk = el('button', 'px-2.5 py-1.5 rounded-lg pillow text-xs font-bold', 'Buat Penawaran');
+      mk.type = 'button'; mk.addEventListener('click', () => openTxModal({ permintaanId: r.id, instansi: r.instansi, namaKlien: r.namaPemohon, sektor: r.sektor, items: [{ nama: r.itemTerkait || r.detailKebutuhan.slice(0, 80), qty: 1, satuan: 'paket', harga: 0 }] }));
+      acts.append(mk); td5.append(acts);
+      tr.append(td1, td2, td3, td4, td5); frag.append(tr);
+    });
+    $('#rfqTableBody').replaceChildren(frag);
+  }
+
+  /* ---------- QR Matrix Builder & A4 jsPDF Generator ---------- */
+  function getVerifyUrl(doc) {
+    const u = new URL('verify.html', location.href);
+    u.searchParams.set('code', doc.kodeDokumen);
+    u.searchParams.set('sig', doc.qrSig || '');
+    return u.toString();
+  }
+
+  function makeQrSvg(text, sizePx = 84) {
+    if (typeof window.qrcode !== 'function') {
+      const fb = svgEl('svg', { viewBox: '0 0 28 28', width: sizePx, height: sizePx, class: 'border border-slate-300 rounded-lg p-1 bg-white shrink-0' });
+      fb.append(svgEl('rect', { x: 2, y: 2, width: 24, height: 24, fill: '#e2e8f0' }));
+      return fb;
+    }
+    const qr = window.qrcode(0, 'M');
+    qr.addData(text); qr.make();
+    const count = qr.getModuleCount();
+    const svg = svgEl('svg', { viewBox: `0 0 ${count + 2} ${count + 2}`, width: sizePx, height: sizePx, class: 'border border-slate-300 rounded-lg bg-white shrink-0', role: 'img', 'aria-label': 'QR Verifikasi Dokumen' });
+    svg.append(svgEl('rect', { x: 0, y: 0, width: count + 2, height: count + 2, fill: '#ffffff' }));
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) svg.append(svgEl('rect', { x: c + 1, y: r + 1, width: 1, height: 1, fill: '#0f172a' }));
+      }
+    }
+    return svg;
+  }
+
+  function makeQrDataUrl(text) {
+    if (typeof window.qrcode !== 'function') return null;
+    const qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
+    const count = qr.getModuleCount(), scale = 6, pad = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = (count + pad * 2) * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0f172a';
+    for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (qr.isDark(r, c)) ctx.fillRect((c + pad) * scale, (r + pad) * scale, scale, scale);
+    return canvas.toDataURL('image/png');
+  }
+
+  function openPdfPreview(doc) {
+    state.activePdfDoc = doc;
+    const sheet = $('#pdfSheet');
+    const p = state.pengaturan || {};
+    const verifyUrl = getVerifyUrl(doc);
+    const items = Array.isArray(doc.items) && doc.items.length ? doc.items : [{ nama: 'Layanan PT. Amin Group Mandiri', qty: 1, satuan: 'paket', harga: Number(doc.total || 0), jumlah: Number(doc.total || 0) }];
+
+    const head = el('div', 'flex items-start justify-between gap-4 border-b-2 border-slate-900 pb-4');
+    const brand = el('div');
+    brand.append(
+      el('p', 'text-lg font-extrabold tracking-tight', p.namaPerusahaan || 'PT. AMIN GROUP MANDIRI'),
+      el('p', 'text-xs text-slate-600', p.tagline || 'Penjualan Barang & Jasa · Event Profesional · Rental Alat & Kendaraan · Supplier Kopi Arabika & Robusta'),
+      el('p', 'text-[11px] text-slate-500 mt-1', `${p.alamat || ''} · ${p.email || ''} · ${p.whatsappDisplay || ''}`)
+    );
+    const meta = el('div', 'text-right shrink-0');
+    meta.append(
+      el('span', 'inline-block px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-extrabold uppercase tracking-wider', doc.jenisDokumen),
+      el('p', 'font-extrabold mt-1.5 tabular-nums', doc.kodeDokumen),
+      el('p', 'text-xs text-slate-500', doc.tanggal)
+    );
+    head.append(brand, meta);
+
+    const clientBox = el('div', 'grid sm:grid-cols-2 gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200');
+    const c1 = el('div'); c1.append(el('p', 'text-[11px] font-bold uppercase text-slate-500', 'Kepada Yth.'), el('p', 'font-extrabold text-slate-900', doc.instansi), el('p', 'text-xs text-slate-600', doc.namaKlien || ''));
+    const c2 = el('div'); c2.append(el('p', 'text-[11px] font-bold uppercase text-slate-500', 'Lini Bisnis & Status'), el('p', 'font-bold text-slate-800', SECTORS[doc.sektor] || doc.sektor), el('p', 'text-xs text-slate-600', 'Status: ' + doc.statusBayar));
+    clientBox.append(c1, c2);
+
+    const tbl = el('div', 'border border-slate-200 rounded-xl overflow-hidden');
+    const thead = el('div', 'bg-slate-100 px-3.5 py-2 grid grid-cols-[1fr_auto_auto] gap-3 text-xs font-bold text-slate-600');
+    thead.append(el('span', '', 'Deskripsi'), el('span', '', 'Qty'), el('span', '', 'Jumlah'));
+    tbl.append(thead);
+    items.forEach(it => {
+      const r = el('div', 'px-3.5 py-2.5 border-t border-slate-200 grid grid-cols-[1fr_auto_auto] gap-3 text-xs');
+      r.append(el('span', 'font-semibold text-slate-900', it.nama), el('span', 'tabular-nums text-slate-600', `${it.qty} ${it.satuan || ''}`), el('span', 'font-bold tabular-nums text-slate-900', rp(it.jumlah)));
+      tbl.append(r);
+    });
+    const sum = el('div', 'bg-slate-50 px-3.5 py-2.5 border-t border-slate-200 space-y-1 text-xs');
+    const mkSumRow = (lbl, val, bold) => { const d = el('div', `flex justify-between ${bold ? 'font-extrabold text-sm text-slate-900 pt-1 border-t border-slate-200' : 'text-slate-600'}`); d.append(el('span', '', lbl), el('span', 'tabular-nums', val)); return d; };
+    sum.append(mkSumRow('Subtotal', rp(doc.subtotal)), mkSumRow(`Pajak / PPN (${doc.pajakPersen || 0}%)`, rp(doc.pajakNominal || 0)), mkSumRow('TOTAL', rp(doc.total), true));
+    tbl.append(sum);
+
+    const foot = el('div', 'flex items-center justify-between gap-4 pt-3 border-t border-slate-200');
+    const qrWrap = el('div', 'flex items-center gap-3');
+    const qrInfo = el('div', 'text-xs');
+    qrInfo.append(el('p', 'font-extrabold text-slate-900', 'QR Verifikasi Digital (HMAC)'), el('p', 'text-slate-600 font-mono text-[11px]', doc.qrSig || '-'), el('p', 'text-slate-500 text-[11px]', 'Pindai QR untuk memverifikasi keaslian dokumen.'));
+    qrWrap.append(makeQrSvg(verifyUrl, 76), qrInfo);
+    const sig = el('div', 'text-right text-xs');
+    sig.append(el('p', 'text-slate-500', 'Diterbitkan secara elektronik'), el('p', 'font-extrabold text-slate-900 mt-5', p.namaPerusahaan || 'PT. Amin Group Mandiri'));
+    foot.append(qrWrap, sig);
+
+    sheet.replaceChildren(head, clientBox, tbl, foot);
+    $('#pdfModal').classList.remove('hidden');
+  }
+
+  $('#downloadJsPdfBtn').addEventListener('click', () => {
+    const doc = state.activePdfDoc; if (!doc) return;
+    if (!window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+    const p = state.pengaturan || {};
+    const items = Array.isArray(doc.items) && doc.items.length ? doc.items : [];
+
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(16);
+    pdf.text(String(p.namaPerusahaan || 'PT. AMIN GROUP MANDIRI').toUpperCase(), 15, 20);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(90);
+    pdf.text(pdf.splitTextToSize(p.alamat || 'Indonesia', 120), 15, 26);
+    pdf.text(`${p.email || ''}  |  ${p.whatsappDisplay || ''}`, 15, 31);
+
+    pdf.setTextColor(15); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13);
+    pdf.text(String(doc.jenisDokumen || 'DOKUMEN').toUpperCase(), 195, 20, { align: 'right' });
+    pdf.setFontSize(10); pdf.text(String(doc.kodeDokumen || ''), 195, 26, { align: 'right' });
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+    pdf.text('Tanggal: ' + String(doc.tanggal || ''), 195, 31, { align: 'right' });
+
+    pdf.setDrawColor(20); pdf.setLineWidth(0.6); pdf.line(15, 36, 195, 36);
+
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9.5);
+    pdf.text('Kepada Yth:', 15, 44);
+    pdf.setFontSize(11); pdf.text(String(doc.instansi || ''), 15, 50);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5);
+    if (doc.namaKlien) pdf.text('Up. ' + String(doc.namaKlien), 15, 55);
+    pdf.text('Lini Bisnis: ' + (SECTORS[doc.sektor] || doc.sektor || '-'), 195, 44, { align: 'right' });
+    pdf.text('Status: ' + String(doc.statusBayar || ''), 195, 50, { align: 'right' });
+
+    let y = 66;
+    pdf.setFillColor(241, 245, 249); pdf.rect(15, y - 5, 180, 8, 'F');
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9);
+    pdf.text('Deskripsi Item / Pekerjaan', 18, y);
+    pdf.text('Qty', 128, y, { align: 'right' });
+    pdf.text('Harga Satuan', 160, y, { align: 'right' });
+    pdf.text('Jumlah', 192, y, { align: 'right' });
+    y += 8;
+
+    pdf.setFont('helvetica', 'normal');
+    items.forEach(it => {
+      const lines = pdf.splitTextToSize(String(it.nama || ''), 96);
+      pdf.text(lines, 18, y);
+      pdf.text(`${it.qty} ${it.satuan || ''}`, 128, y, { align: 'right' });
+      pdf.text(rp(it.harga), 160, y, { align: 'right' });
+      pdf.text(rp(it.jumlah), 192, y, { align: 'right' });
+      y += Math.max(7, lines.length * 4.8 + 2);
+      pdf.setDrawColor(226, 232, 240); pdf.setLineWidth(0.2); pdf.line(15, y - 3, 195, y - 3);
+    });
+
+    y += 4;
+    pdf.setFontSize(9.5);
+    pdf.text('Subtotal', 148, y); pdf.text(rp(doc.subtotal), 192, y, { align: 'right' }); y += 6;
+    pdf.text(`PPN (${doc.pajakPersen || 0}%)`, 148, y); pdf.text(rp(doc.pajakNominal || 0), 192, y, { align: 'right' }); y += 7;
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11);
+    pdf.text('TOTAL', 148, y); pdf.text(rp(doc.total), 192, y, { align: 'right' }); y += 12;
+
+    if (doc.catatan) {
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(80);
+      pdf.text('Catatan: ' + doc.catatan, 15, y); y += 10;
+    }
+
+    const qrPng = makeQrDataUrl(getVerifyUrl(doc));
+    if (qrPng) pdf.addImage(qrPng, 'PNG', 15, y, 26, 26);
+    pdf.setTextColor(15); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9);
+    pdf.text('Verifikasi Keaslian Digital (HMAC)', 45, y + 6);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(80);
+    pdf.text('Kode: ' + String(doc.qrSig || '-'), 45, y + 11);
+    pdf.text('Pindai QR untuk memeriksa keaslian dokumen di portal resmi PT AGM.', 45, y + 16);
+
+    pdf.setTextColor(15); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+    pdf.text('Hormat kami,', 195, y + 5, { align: 'right' });
+    pdf.setFont('helvetica', 'bold');
+    pdf.text(String(p.namaPerusahaan || 'PT. Amin Group Mandiri'), 195, y + 22, { align: 'right' });
+
+    pdf.save(`${doc.kodeDokumen}.pdf`);
+    showToast(`File ${doc.kodeDokumen}.pdf berhasil diunduh.`);
+  });
+  $('#printPdfBtn').addEventListener('click', () => window.print());
+
+  function renderTransactions() {
+    const rows = state.transaksi.filter(t => matchesFilter(t.sektor, `${t.kodeDokumen} ${t.instansi} ${t.namaKlien}`));
+    const frag = document.createDocumentFragment();
+    if (!rows.length) {
+      const tr = el('tr'), td = el('td', 'py-8 text-center text-fg-subtle', 'Belum ada dokumen penawaran atau invoice. Klik "Buat Penawaran / Invoice".'); td.colSpan = 5; tr.append(td); frag.append(tr);
+    } else rows.forEach(t => {
+      const tr = el('tr', 'hover:bg-surface-2/40');
+      const td1 = el('td', 'py-3 pr-3'); td1.dataset.label = 'Dokumen';
+      td1.append(el('p', 'font-extrabold text-fg-strong tabular-nums', t.kodeDokumen), el('p', 'text-xs text-fg-subtle', `${t.jenisDokumen} · ${t.tanggal}`));
+      const td2 = el('td', 'py-3 pr-3'); td2.dataset.label = 'Klien';
+      td2.append(el('p', 'font-bold text-fg-strong', t.instansi), el('p', 'text-xs text-fg-subtle', SECTORS[t.sektor] || t.sektor));
+      const td3 = el('td', 'py-3 pr-3 font-extrabold text-fg-strong tabular-nums', rp(t.total)); td3.dataset.label = 'Total';
+      const td4 = el('td', 'py-3 pr-3'); td4.dataset.label = 'Status';
+      const tone = t.statusBayar === 'Lunas' ? 'bg-emerald-500/15 text-emerald-400' : t.statusBayar === 'DP' ? 'bg-amber-500/15 text-amber-400' : 'bg-surface-2 text-fg-muted';
+      td4.append(el('span', `inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${tone}`, t.statusBayar));
+      const td5 = el('td', 'py-3 text-right'); td5.dataset.label = 'Aksi';
+      const wrap = el('div', 'inline-flex flex-wrap justify-end gap-1.5');
+      const editBtn = el('button', 'px-2.5 py-1.5 rounded-xl bg-surface-2 ctl text-xs font-bold text-fg-muted hover:text-fg-strong', 'Edit');
+      editBtn.type = 'button'; editBtn.addEventListener('click', () => openTxModal(t));
+      const pdfBtn = el('button', 'px-3 py-1.5 rounded-xl pillow text-xs font-bold', 'PDF & QR');
+      pdfBtn.type = 'button'; pdfBtn.addEventListener('click', () => openPdfPreview(t));
+      wrap.append(editBtn, pdfBtn); td5.append(wrap);
+      tr.append(td1, td2, td3, td4, td5); frag.append(tr);
+    });
+    $('#txTableBody').replaceChildren(frag);
+  }
+
+  /* ---------- Tx Modal Dynamic Rows ---------- */
+  const txForm = $('#txForm');
+  let txReqId = '';
+  function addTxItemRow(it = { nama: '', qty: 1, satuan: 'paket', harga: 0 }) {
+    const row = el('div', 'tx-item-row grid grid-cols-[1fr_72px_84px_120px_32px] gap-2 items-center');
+    const nIn = el('input', 'field-ctl'); nIn.placeholder = 'Deskripsi item'; nIn.required = true; nIn.value = it.nama || ''; nIn.setAttribute('aria-label', 'Deskripsi item');
+    const qIn = el('input', 'field-ctl'); qIn.type = 'number'; qIn.min = '1'; qIn.step = 'any'; qIn.value = String(it.qty || 1); qIn.setAttribute('aria-label', 'Jumlah');
+    const sIn = el('input', 'field-ctl'); sIn.placeholder = 'satuan'; sIn.value = it.satuan || 'paket'; sIn.setAttribute('aria-label', 'Satuan');
+    const hIn = el('input', 'field-ctl'); hIn.type = 'number'; hIn.min = '0'; hIn.value = String(it.harga || 0); hIn.setAttribute('aria-label', 'Harga satuan');
+    const rm = el('button', 'h-9 w-8 rounded-lg bg-surface-2 text-rose-400 font-bold hover:bg-rose-500/15', '×');
+    rm.type = 'button'; rm.setAttribute('aria-label', 'Hapus baris');
+    rm.addEventListener('click', () => { if ($$('.tx-item-row').length > 1) row.remove(); });
+    row.append(nIn, qIn, sIn, hIn, rm);
+    $('#txItemsWrap').append(row);
+  }
+  $('#addTxItemRowBtn').addEventListener('click', () => addTxItemRow());
+
+  function openTxModal(doc = {}) {
+    txForm.reset();
+    txReqId = window.AgmGasClient.newRequestId('TX');
+    $('#txModalTitle').textContent = doc.id ? `Edit ${doc.kodeDokumen}` : 'Buat Surat Penawaran / Invoice';
+    txForm.id.value = doc.id || '';
+    txForm.version.value = doc.version || '';
+    txForm.permintaanId.value = doc.permintaanId || '';
+    txForm.jenisDokumen.value = doc.jenisDokumen || 'Penawaran';
+    txForm.sektor.value = doc.sektor || 'kopi';
+    txForm.statusBayar.value = doc.statusBayar || 'Draft';
+    txForm.instansi.value = doc.instansi || '';
+    txForm.namaKlien.value = doc.namaKlien || '';
+    txForm.tanggal.value = doc.tanggal || new Date().toISOString().slice(0, 10);
+    txForm.pajakPersen.value = String(doc.pajakPersen || 0);
+    txForm.catatan.value = doc.catatan || '';
+    $('#txItemsWrap').replaceChildren();
+    const list = Array.isArray(doc.items) && doc.items.length ? doc.items : [{ nama: '', qty: 1, satuan: 'paket', harga: 0 }];
+    list.forEach(addTxItemRow);
+    $('#txModal').classList.remove('hidden');
+  }
+  txForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const items = $$('.tx-item-row').map(r => {
+      const ins = r.querySelectorAll('input');
+      return { nama: ins[0].value.trim(), qty: Number(ins[1].value || 1), satuan: ins[2].value.trim() || 'unit', harga: Number(ins[3].value || 0) };
+    }).filter(x => x.nama);
+    if (!items.length) { showToast('Isi minimal 1 item pekerjaan/produk.', true); return; }
+    const btn = $('#txSaveBtn'); btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const payload = {
+      id: txForm.id.value || undefined,
+      version: txForm.version.value ? Number(txForm.version.value) : undefined,
+      permintaanId: txForm.permintaanId.value || undefined,
+      reqId: txReqId,
+      jenisDokumen: txForm.jenisDokumen.value,
+      sektor: txForm.sektor.value,
+      statusBayar: txForm.statusBayar.value,
+      instansi: txForm.instansi.value.trim(),
+      namaKlien: txForm.namaKlien.value.trim(),
+      tanggal: txForm.tanggal.value,
+      pajakPersen: Number(txForm.pajakPersen.value || 0),
+      catatan: txForm.catatan.value.trim(),
+      items
+    };
+    const res = await adminPost('admin.transaksi.save', payload, { idempotent: true });
+    btn.disabled = false; btn.textContent = 'Simpan & Tanda Tangani QR';
+    if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal menyimpan transaksi.', true); return; }
+    $('#txModal').classList.add('hidden');
+    showToast(`Dokumen ${res.data.kodeDokumen} berhasil disimpan.`);
+    await loadDashboard();
+    openPdfPreview(res.data);
+  });
+
+  /* ---------- Catalog & Portfolio Modals ---------- */
+  const catForm = $('#catForm');
+  function openCatModal(item = {}) {
+    catForm.reset();
+    $('#catModalTitle').textContent = item.id ? `Edit ${item.nama}` : 'Tambah Item Katalog';
+    catForm.id.value = item.id || ''; catForm.version.value = item.version || '';
+    catForm.sektor.value = item.sektor || 'kopi'; catForm.subkategori.value = item.subkategori || '';
+    catForm.nama.value = item.nama || ''; catForm.ringkasan.value = item.ringkasan || '';
+    catForm.hargaLabel.value = item.hargaLabel || ''; catForm.satuan.value = item.satuan || '';
+    catForm.gambarUrl.value = item.gambarUrl || '';
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+    ['baku', 'jadi', 'b2g', 'unggulan'].forEach(t => { catForm['tag_' + t].checked = tags.includes(t); });
+    $('#catModal').classList.remove('hidden');
+  }
+  catForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const tags = ['baku', 'jadi', 'b2g', 'unggulan'].filter(t => catForm['tag_' + t].checked);
+    const btn = $('#catSaveBtn'); btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const res = await adminPost('admin.katalog.save', {
+      id: catForm.id.value || undefined,
+      version: catForm.version.value ? Number(catForm.version.value) : undefined,
+      sektor: catForm.sektor.value, subkategori: catForm.subkategori.value.trim(),
+      nama: catForm.nama.value.trim(), ringkasan: catForm.ringkasan.value.trim(),
+      hargaLabel: catForm.hargaLabel.value.trim(), satuan: catForm.satuan.value.trim(),
+      gambarUrl: catForm.gambarUrl.value.trim(), tags, unggulan: tags.includes('unggulan')
+    });
+    btn.disabled = false; btn.textContent = 'Simpan Katalog';
+    if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal menyimpan katalog.', true); return; }
+    $('#catModal').classList.add('hidden');
+    showToast('Item katalog disimpan & cache publik diperbarui.');
+    await loadDashboard();
+  });
+
+  function renderCatalog() {
+    const items = state.katalog.filter(c => matchesFilter(c.sektor, `${c.nama} ${c.ringkasan} ${c.subkategori}`));
+    const frag = document.createDocumentFragment();
+    if (!items.length) frag.append(el('p', 'text-sm text-fg-subtle col-span-full py-6 text-center', 'Tidak ada item katalog yang cocok.'));
+    else items.forEach(c => {
+      const card = el('div', 'rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift flex flex-col gap-3');
+      const top = el('div', 'flex items-start justify-between gap-2');
+      top.append(el('span', 'text-[11px] font-bold text-[#7695FF]', SECTORS[c.sektor] || c.sektor), el('span', `text-[11px] font-bold px-2 py-0.5 rounded-md ${c.aktif ? 'bg-emerald-500/15 text-emerald-400' : 'bg-surface-2 text-fg-subtle'}`, c.aktif ? 'Aktif' : 'Nonaktif'));
+      const title = el('div'); title.append(el('h3', 'font-extrabold text-fg-strong', c.nama), el('p', 'text-xs text-fg-subtle mt-0.5 line-clamp-2', c.ringkasan));
+      const foot = el('div', 'mt-auto pt-3 border-t border-line-soft flex items-center justify-between gap-2');
+      foot.append(el('span', 'text-xs font-extrabold text-fg-strong tabular-nums', c.hargaLabel || '-'));
+      const btns = el('div', 'flex gap-1.5');
+      const edit = el('button', 'px-2.5 py-1 rounded-lg bg-surface-2 ctl text-xs font-bold text-fg-muted hover:text-fg-strong', 'Edit');
+      edit.type = 'button'; edit.addEventListener('click', () => openCatModal(c));
+      const tog = el('button', 'px-2.5 py-1 rounded-lg bg-surface-2 ctl text-xs font-bold text-fg-muted hover:text-fg-strong', c.aktif ? 'Nonaktifkan' : 'Aktifkan');
+      tog.type = 'button';
+      tog.addEventListener('click', async () => {
+        tog.disabled = true;
+        const res = await adminPost('admin.katalog.toggle', { id: c.id, aktif: !c.aktif, version: c.version });
+        tog.disabled = false;
+        if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal mengubah status.', true); return; }
+        showToast(`${c.nama} diubah ke ${!c.aktif ? 'Aktif' : 'Nonaktif'}`);
+        await loadDashboard();
+      });
+      btns.append(edit, tog); foot.append(btns); card.append(top, title, foot); frag.append(card);
+    });
+    $('#catGrid').replaceChildren(frag);
+  }
+
+  const portoForm = $('#portoForm');
+  function openPortoModal(item = {}) {
+    portoForm.reset();
+    $('#portoModalTitle').textContent = item.id ? 'Edit Portofolio' : 'Tambah Portofolio';
+    portoForm.id.value = item.id || ''; portoForm.version.value = item.version || '';
+    portoForm.sektor.value = item.sektor || 'kopi'; portoForm.tahun.value = item.tahun || '2026';
+    portoForm.judul.value = item.judul || ''; portoForm.klien.value = item.klien || '';
+    portoForm.ringkasan.value = item.ringkasan || ''; portoForm.gambarUrl.value = item.gambarUrl || '';
+    $('#portoModal').classList.remove('hidden');
+  }
+  portoForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#portoSaveBtn'); btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const res = await adminPost('admin.portofolio.save', {
+      id: portoForm.id.value || undefined,
+      version: portoForm.version.value ? Number(portoForm.version.value) : undefined,
+      sektor: portoForm.sektor.value, tahun: portoForm.tahun.value.trim(),
+      judul: portoForm.judul.value.trim(), klien: portoForm.klien.value.trim(),
+      ringkasan: portoForm.ringkasan.value.trim(), gambarUrl: portoForm.gambarUrl.value.trim()
+    });
+    btn.disabled = false; btn.textContent = 'Simpan Portofolio';
+    if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal menyimpan portofolio.', true); return; }
+    $('#portoModal').classList.add('hidden');
+    showToast('Portofolio disimpan.');
+    await loadDashboard();
+  });
+
+  function renderPortfolio() {
+    const frag = document.createDocumentFragment();
+    state.portofolio.forEach(p => {
+      const card = el('div', 'rounded-2xl bg-gradient-to-t from-tint to-surface border border-line p-4 card-lift flex flex-col gap-2');
+      card.append(el('span', 'text-[11px] font-bold text-[#7695FF]', `${SECTORS[p.sektor] || p.sektor} · ${p.tahun}`), el('h3', 'font-extrabold text-fg-strong', p.judul), el('p', 'text-xs text-fg-subtle', p.ringkasan || p.klien || ''));
+      const foot = el('div', 'mt-auto pt-2 flex justify-end gap-1.5');
+      const edit = el('button', 'px-2.5 py-1 rounded-lg bg-surface-2 ctl text-xs font-bold text-fg-muted hover:text-fg-strong', 'Edit');
+      edit.type = 'button'; edit.addEventListener('click', () => openPortoModal(p));
+      foot.append(edit); card.append(foot); frag.append(card);
+    });
+    $('#portoGrid').replaceChildren(frag);
+  }
+
+  function renderCms() {
+    const f = $('#cmsForm'), p = state.pengaturan || {};
+    ['namaPerusahaan', 'whatsapp', 'whatsappDisplay', 'email', 'jamOperasional', 'legalitas', 'alamat', 'tagline', 'profilLengkap'].forEach(k => {
+      if (f[k]) f[k].value = p[k] || '';
+    });
+  }
+  $('#cmsForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = $('#cmsForm'), btn = $('#cmsSaveBtn');
+    const payload = {};
+    ['namaPerusahaan', 'whatsapp', 'whatsappDisplay', 'email', 'jamOperasional', 'legalitas', 'alamat', 'tagline', 'profilLengkap'].forEach(k => {
+      if (f[k]) payload[k] = f[k].value.trim();
+    });
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    const res = await adminPost('admin.cms.save', payload);
+    btn.disabled = false; btn.textContent = 'Simpan Perubahan CMS';
+    if (!res.ok) { showToast((res.error && res.error.message) || 'Gagal menyimpan pengaturan.', true); return; }
+    showToast('Profil & Pengaturan CMS disimpan. Website publik otomatis diperbarui.');
+    await loadDashboard();
+  });
+
+  function renderAudit() {
+    const frag = document.createDocumentFragment();
+    if (!state.audit.length) frag.append(el('li', 'py-4 text-center text-fg-subtle', 'Belum ada catatan aktivitas.'));
+    else state.audit.forEach(a => {
+      const li = el('li', 'py-3 flex flex-wrap items-center justify-between gap-2');
+      const left = el('div');
+      left.append(el('span', 'inline-block mr-2 px-2 py-0.5 rounded-md bg-surface-2 text-[11px] font-extrabold text-[#7695FF]', a.aksi), el('span', 'font-semibold text-fg-strong', a.ringkasan), el('p', 'text-xs text-fg-subtle mt-0.5', `${a.aktor} · ${a.metodeAuth} · ${a.target}`));
+      li.append(left, el('span', 'text-xs font-semibold text-fg-faint tabular-nums', String(a.waktu || '').slice(0, 16).replace('T', ' ')));
+      frag.append(li);
+    });
+    $('#auditList').replaceChildren(frag);
+  }
+
+  function renderAll() {
+    renderNav(); renderKpis(); drawBars(curKey); renderDonut(); renderNotifications();
+    renderRfqs(); renderTransactions(); renderCatalog(); renderPortfolio(); renderCms(); renderAudit();
+  }
+
+  /* ---------- Modal Triggers & Global Controls ---------- */
+  $('#quickNewDocBtn').addEventListener('click', () => openTxModal());
+  $('#openDocModalBtn').addEventListener('click', () => openTxModal());
+  $('#quickNewCatBtn').addEventListener('click', () => openCatModal());
+  $('#openCatModalBtn').addEventListener('click', () => openCatModal());
+  $('#openPortoModalBtn').addEventListener('click', () => openPortoModal());
+  $$('[data-close-modal]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.closeModal).classList.add('hidden')));
+
+  $$('[data-pop]').forEach(pop => {
+    const btn = pop.querySelector('button'), menu = pop.querySelector('.pop-menu'), opts = [...menu.querySelectorAll('[role=option]')];
+    const open = on => { menu.classList.toggle('hidden', !on); btn.setAttribute('aria-expanded', String(on)); if (on) (opts.find(o => o.getAttribute('aria-selected') === 'true') || opts[0]).focus(); };
+    pop.close = () => open(false);
+    const choose = o => {
+      opts.forEach(x => x.setAttribute('aria-selected', String(x === o)));
+      state.sectorFilter = o.dataset.value; btn.querySelector('.pop-value').textContent = o.dataset.label;
+      const live = btn.querySelector('.pop-live'), on = o.dataset.value === 'all';
+      if (live) { live.classList.toggle('hidden', !on); btn.querySelector('.pop-value').classList.toggle('hidden', on); }
+      open(false); btn.focus(); renderRfqs(); renderTransactions(); renderCatalog();
+    };
+    btn.addEventListener('click', () => open(menu.classList.contains('hidden')));
+    opts.forEach(o => o.addEventListener('click', () => choose(o)));
+  });
+  document.addEventListener('click', e => $$('[data-pop]').forEach(p => { if (!p.contains(e.target)) p.close(); }));
+
+  $$('[data-panel]').forEach(wrap => {
+    const btn = wrap.querySelector('button'), panel = wrap.querySelector('.panel');
+    const set = on => { panel.classList.toggle('hidden', !on); btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', () => set(panel.classList.contains('hidden')));
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) set(false); });
+  });
+
+  const themeSwitch = $('#themeSwitch');
+  const syncTheme = () => themeSwitch.setAttribute('aria-checked', String(document.documentElement.classList.contains('dark')));
+  themeSwitch.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('agm-admin-theme', d ? 'dark' : 'light'); } catch (e) {} syncTheme(); });
+  syncTheme();
+
+  const q = $('#searchInput'), qClear = $('#searchClear');
+  const syncQ = () => { state.searchQuery = q.value.trim(); qClear.classList.toggle('hidden', !q.value); qClear.classList.toggle('grid', !!q.value); renderRfqs(); renderTransactions(); renderCatalog(); };
+  q.addEventListener('input', syncQ);
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; syncQ(); q.blur(); } });
+  qClear.addEventListener('click', () => { q.value = ''; syncQ(); q.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !$('#consoleApp').classList.contains('hidden')) { e.preventDefault(); q.focus(); } });
+
+  /* ---------- Boot ---------- */
+  hydrateIcons();
+  $$('[data-vb]').forEach(renderBadge);
+  initGoogleButton();
+  if (location.hash === '#darurat') $('#emergencyForm').classList.remove('hidden');
+
+  const existingSession = sessionStore.get();
+  if (existingSession && existingSession.actor && api.isConfigured()) {
+    enterConsoleUI(existingSession.actor);
+    loadDashboard();
+  }
+})();
+</script>
+</body>
+</html>
