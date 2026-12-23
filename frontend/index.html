@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT. Amin Group Mandiri (PT AGM) — Perusahaan Multi-Sektor &amp; Supplier Kopi Arabika Robusta</title>
+<meta name="description" content="PT Amin Group Mandiri merupakan perusahaan multi-sektor di bidang penjualan barang dan jasa untuk swasta maupun instansi pemerintah, penyelenggaraan event profesional, rental peralatan khusus dan kendaraan operasional, serta supplier kopi Arabika dan Robusta bahan baku dan bahan jadi terpercaya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+/* theme before paint, motion gate (falls back to static page if GSAP never arrives) */
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('agm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},2500)}})();
+</script>
+<style>
+:root{
+  --bg:#fff7e8;--surface:#fffdf8;--soft:#f7ecd6;--ink:#1c1a14;--muted:#5a5548;--line:rgba(28,26,20,.14);
+  --panel:#1d4a37;--on-panel:#fdf6e6;--panel-muted:#c2d8c9;--panel-line:rgba(253,246,230,.16);
+  --on:#1c1a14;
+  --tomat:#ff6b3d;--kuning:#ffcb3d;--daun:#82d46c;--langit:#86cdf5;--ungu:#c4a8ff;--pink:#ff9fc6;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans',system-ui,sans-serif;
+  --pad:clamp(16px,5vw,80px);--maxw:1320px;--r:clamp(14px,1.6vw,24px);--r-xl:clamp(20px,2.4vw,34px);--gap:clamp(8px,1.2vw,18px);
+  --sec:clamp(88px,10vw,150px);--hdr:72px;--ease:cubic-bezier(.7,0,.2,1);--ease-out:cubic-bezier(.2,.75,.15,1);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#12150f;--surface:#1b2017;--soft:#1c2219;--ink:#f7f1e3;--muted:#bcb6a6;--line:rgba(247,241,227,.15);
+  --panel:#21452f;--panel-muted:#c2d8c9;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hdr);scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,figure,blockquote,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word}
+:focus-visible{outline:3px solid var(--tomat);outline-offset:3px}
+main>section{position:relative;overflow-x:clip}
+.wrap{width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h2{font-size:clamp(36px,4.6vw,70px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.lead{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--muted);max-width:34em}
+.tag{display:inline-flex;align-items:center;gap:.5em;height:32px;padding:0 14px;border-radius:99px;background:var(--t,var(--kuning));color:var(--on);font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark{color:var(--on);padding:0 .12em;border-radius:.18em;background:linear-gradient(var(--t,var(--kuning)),var(--t,var(--kuning))) no-repeat 0 50%/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.sec-head__side{display:grid;gap:20px;justify-items:start}
+.sec-head h2{margin-top:18px}
+@media (max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* tactile hatched pill buttons + sun-dot hover flood */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;height:52px;padding:0 52px 0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap;max-width:100%;--edge:color-mix(in oklab,var(--ink) 55%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(28,26,20,.28),0 3px 0 var(--edge);transition:color .45s var(--ease),box-shadow .25s var(--ease),background-color .3s var(--ease) .2s,transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in oklab,var(--bg) 16%,transparent) 4px 5px);pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:-2;right:22px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--hov,var(--kuning));transition:transform .6s var(--ease)}
+.btn--light{background:var(--on-panel);color:#1c1a14}
+.btn--line{--edge:currentColor;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor,0 3px 0 color-mix(in oklab,currentColor 45%,transparent)}
+.btn--line::before{background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in oklab,currentColor 10%,transparent) 4px 5px)}
+.btn--sm{height:42px;padding:0 40px 0 18px;font-size:14px}.btn--sm::after{right:17px}
+.btn--xs{height:38px;padding:0 44px 0 16px;font-size:13px}.btn--xs::after{right:18px}
+.btn--xs .btn__ic{right:5px;width:28px;height:28px;font-size:14px}
+@media (hover:hover){.btn:hover{color:#1c1a14;background-color:var(--hov,var(--kuning));transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(28,26,20,.45),0 5px 0 #1c1a14}.btn:hover::after{transform:scale(120)}}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px rgba(28,26,20,.45),0 1px 0 #1c1a14;transition-duration:.08s}
+.ibtn{position:relative;isolation:isolate;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:color .4s var(--ease)}
+.ibtn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--ink);clip-path:circle(0% at 50% 50%);transition:clip-path .45s var(--ease)}
+.ibtn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.ibtn:hover{color:var(--bg)}.ibtn:hover::before{clip-path:circle(50% at 50% 50%)}.ibtn:hover svg{transform:rotate(90deg)}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;height:var(--hdr);background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);transition:transform .5s var(--ease-out),box-shadow .3s}
+.hdr.is-hidden{transform:translateY(-100%)}
+.hdr.is-solid{box-shadow:0 1px 0 var(--line)}
+.hdr__in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.04em;white-space:nowrap}
+.logo__sun{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--kuning) 0 25%,var(--langit) 0 50%,var(--daun) 0 75%,var(--tomat) 0);box-shadow:inset 0 0 0 5px var(--bg)}
+.nav{display:flex;gap:clamp(14px,2vw,30px);font-size:15px;font-weight:500}
+.nav a{white-space:nowrap;background:linear-gradient(var(--kuning),var(--kuning)) no-repeat 0 92%/0% 40%;transition:background-size .4s var(--ease)}
+.nav a.nav__cta{display:none}
+@media (hover:hover){.nav a:hover{background-size:100% 40%;color:inherit}[data-theme="dark"] .nav a:hover{color:var(--ink);background-image:linear-gradient(var(--panel),var(--panel))}}
+.hdr__tools{display:flex;align-items:center;gap:8px}
+.hdr .btn{box-shadow:none}
+.hdr .btn::before{display:none}
+.hdr .btn:hover,.hdr .btn:active{transform:none;box-shadow:none}
+.theme{display:flex;gap:2px;padding:3px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.theme button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:17px;transition:background-color .3s,color .3s}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.theme button[aria-pressed="false"]:hover{background:var(--kuning);color:#1c1a14}}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
+.menu-lines{position:relative;width:24px;height:8px}
+.menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.menu-lines::before{top:0}.menu-lines::after{bottom:0}
+.is-open .menu-lines::before{transform:translateY(3px) rotate(45deg)}.is-open .menu-lines::after{transform:translateY(-3px) rotate(-45deg)}
+.is-resizing .nav,.is-resizing .filters,.is-resizing .sheet-scrim{transition:none!important}
+@media (max-width:1100px){
+  .menu-btn{display:grid}
+  .hdr__tools>.btn{display:none}
+  .nav{position:fixed;top:calc(var(--hdr) + 4px);left:10px;right:10px;flex-direction:column;gap:4px;padding:18px 24px 26px;border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.04em;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+  .nav a.nav__cta{display:inline-flex;align-self:flex-start;margin-top:14px;background:var(--on-panel);color:#1c1a14;font-family:var(--text);font-size:15px;letter-spacing:0}
+  .hdr.is-open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  [data-theme] .nav a:not(.nav__cta):hover{color:var(--on-panel)}
+}
+@media (max-width:420px){.logo span:last-child{font-size:18px}.hdr__tools{gap:4px}.theme button{width:32px;height:32px}}
+
+/* hero: 5-column floating collage whose centre card floods fullscreen on scroll */
+.hero{position:relative;container-type:inline-size;padding-top:var(--hdr)}
+.hero__stage{position:relative;--wr:min(100cqi - 2*var(--pad),var(--maxw));--col:min((var(--wr) - 4*var(--gap))/5,(100svh - 440px)/2.09);--h1:clamp(38px,5.5vw,88px);display:flex;flex-direction:column;min-height:100svh}
+.hero__head{position:relative;padding-top:clamp(24px,4vw,56px)}
+.hero__lockup{position:relative}
+.hero__title{max-width:min(12.2em,calc(100% - 2*clamp(120px,15vw,230px)));margin-inline:auto;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.hero__title em{font-style:normal;color:var(--on);padding:0 .1em;border-radius:.16em;background:var(--t);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ring{position:absolute;left:clamp(0px,3vw,44px);top:50%;translate:0 -50%;width:clamp(80px,7.2vw,106px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring text{font-family:var(--text);font-size:7.6px;font-weight:700;letter-spacing:.08em;fill:currentColor}
+.ring__core{width:34%;height:34%;border-radius:50%;background:var(--tomat)}
+.motion .ring svg{animation:spin 26s linear infinite}
+.hero__note{position:absolute;right:clamp(0px,2vw,28px);top:50%;translate:0 -50%;max-width:13.5em;font-size:14px;font-weight:500;color:var(--muted);text-align:right}
+.hero__note b{display:block;font-family:var(--display);font-size:32px;line-height:1;color:var(--ink);letter-spacing:-.04em;margin-bottom:4px}
+.hero__cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:clamp(16px,2vw,24px)}
+.btn--hero{height:58px;padding:0 66px 0 30px;font-size:17px}
+.btn--hero .btn__ic{width:44px;height:44px;right:7px;font-size:19px}
+@media (max-width:1100px){.hero__note{max-width:9em;font-size:12px}.hero__note b{font-size:24px}}
+
+.collage{position:relative;flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:var(--gap);margin-top:calc(var(--h1)*-.06);padding-bottom:clamp(24px,3vw,40px)}
+.collage__col{flex:none;width:var(--col);min-height:0;display:flex;flex-direction:column;gap:calc(var(--col)*.1)}
+.col-b,.col-d{padding-top:calc(var(--col)*.3)}
+.col-c{padding-top:calc(var(--col)*.5)}
+.look{position:relative;margin:0;overflow:hidden;min-height:0;border-radius:calc(var(--col)*.1);background:var(--t,var(--soft));transition:scale .45s var(--ease-out),rotate .45s var(--ease-out)}
+.look img{width:100%;height:100%;object-fit:cover}
+.look__chip{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);padding:2px 9px 2px 2px;border-radius:99px;background:#fffdf8;color:#1c1a14;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.look--plate .look__chip{left:16px;top:16px;max-width:calc(100% - 32px)}
+.look__ic{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 1px rgba(28,26,20,.2)}
+.look__ic .ico{width:15px;height:15px}
+.look__cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:7px 10px 8px;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);color:#1c1a14;font-family:var(--display);font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.look__cap small{display:block;margin-top:2px;font-family:var(--text);font-size:11px;font-weight:600;letter-spacing:0}
+.look__badge{position:absolute;right:14px;bottom:14px;z-index:2;display:grid;place-items:center;width:clamp(52px,4.8vw,66px);aspect-ratio:1;border-radius:50%;background:#1c1a14;color:#fffdf8;text-align:center;font-size:9px;font-weight:600;line-height:1.15;rotate:-10deg}
+.look__badge b{display:block;font-family:var(--display);font-size:clamp(12px,1.2vw,16px)}
+@media (hover:hover){.collage .look:hover{scale:1.04;rotate:-1.5deg}.collage__col:nth-child(even) .look:hover{rotate:1.5deg}}
+.look--xl{flex:239 1 0}.look--sm{flex:111 1 0}.look--xxl{flex:300 1 0}.look--md{flex:209 1 0}
+.look--plate{padding:9px;background:var(--frame,color-mix(in oklab,var(--t) 35%,var(--soft)))}.look--plate img{border-radius:calc(var(--col)*.07)}
+.sun{position:absolute;z-index:1;left:50%;top:calc(var(--col)*.5 - var(--col)*.25);width:calc(var(--col)*.22);height:calc(var(--col)*.22);margin-left:calc(var(--col)*-.11);color:var(--kuning)}
+@keyframes floaty{from{transform:translateY(calc(var(--fa,5px)*-1))}to{transform:translateY(var(--fa,5px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.motion .look{animation:floaty var(--fd,3.6s) ease-in-out var(--fdl,0s) infinite alternate}
+.motion .sun{animation:spin 20s linear infinite}
+.motion .hero.is-still .look,.motion .hero.is-still .sun,.motion .hero.is-still .ring svg{animation-play-state:paused}
+
+.flood{position:relative;width:min(100% - 2*var(--pad),var(--maxw));margin:clamp(100px,10vw,150px) auto 0;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:16/9;background:#14301f;color:#fdf6e6}
+.flood__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flood::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,16,.88),rgba(10,26,16,.28) 72%)}
+.grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.motion .grain{animation:grain 1.2s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(5%,-7%)}50%{transform:translate(-3%,8%)}67%{transform:translate(7%,2%)}83%{transform:translate(-8%,-4%)}}
+.flood__text{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end}
+.flood__title{font-size:clamp(32px,4.4vw,68px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.flood__side{display:grid;gap:22px;justify-items:start}
+.flood__lead{font-size:clamp(15px,1.15vw,18px);line-height:1.55;color:#efe8d8;max-width:34em}
+.motion .hero{height:calc(100svh + 140vh);padding-top:0}
+.motion .hero__stage{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:var(--hdr)}
+.motion .flood{position:absolute;inset:0;width:auto;margin:0;border-radius:0;aspect-ratio:auto;clip-path:inset(50%);visibility:hidden;z-index:5}
+.motion .flood__text{left:var(--pad);right:var(--pad)}
+@media (max-width:760px){
+  .hero__stage{--col:min(46cqi,(100svh - 440px)/2.09);--h1:clamp(34px,10cqi,50px)}
+  .hero__head{padding-top:20px}
+  .ring,.hero__note{display:none}
+  .hero__title{max-width:12em}
+  .col-c{padding-top:calc(var(--col)*.55)}
+  .collage{margin-top:20px;padding-bottom:24px}
+  .flood{aspect-ratio:4/5}.flood__text{grid-template-columns:minmax(0,1fr);padding:0 20px}.motion .flood__text{padding:0}
+}
+
+/* double tilted tickers */
+.ticker{background:var(--kuning);color:#1c1a14;padding:18px 0;overflow:hidden;transform:rotate(-1.2deg);margin:clamp(30px,4vw,60px) -10px 0}
+.ticker--alt{background:var(--daun);transform:rotate(1deg);margin-top:-8px}
+.ticker__track{display:flex;width:max-content;gap:28px;font-family:var(--display);font-size:clamp(22px,2.8vw,42px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.ticker__track li{display:flex;align-items:center;gap:28px}
+.ticker__track li::after{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--tomat);box-shadow:inset 0 0 0 .12em #1c1a14}
+.ticker--alt .ticker__track li::after{background:var(--pink)}
+
+/* tentang PT AGM */
+.about{padding:var(--sec) 0}
+.about__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);align-items:start}
+.about__photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+.about__photo img{width:100%;height:100%;object-fit:cover}
+.about__sticker{position:absolute;left:14px;bottom:14px;padding:10px 14px;border-radius:14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;line-height:1.3}
+.about__sticker span{display:block;font-weight:500;color:var(--muted)}
+.about__text{margin-top:22px;font-family:var(--display);font-size:clamp(25px,3vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
+.fig{padding:20px 18px;border-radius:var(--r);background:var(--t);color:var(--on)}
+.fig b{display:block;font-family:var(--display);font-size:clamp(34px,3.8vw,58px);line-height:.92;letter-spacing:-.05em;font-weight:700;font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:10px;font-size:14px;font-weight:600;line-height:1.3}
+@media (max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.about__grid{grid-template-columns:minmax(0,1fr)}.about__photo{width:76%;aspect-ratio:4/5}}
+
+/* 4 pilar bisnis: sticky stacking folders */
+.catalog{padding:calc(var(--sec)*.5) 0 calc(var(--sec)*.45)}
+.folders{--tab-h:clamp(44px,3.7vw,54px);--fr:clamp(18px,2vw,30px);--tr:14px;display:grid;gap:clamp(40px,6vw,90px)}
+.folder{position:sticky;top:calc(var(--hdr) + 8px + var(--i,0)*var(--tab-h));--on:#1c1a14}
+.tone-1{--t:var(--tomat)}.tone-2{--t:var(--langit)}.tone-3{--t:var(--daun)}.tone-4{--t:var(--kuning)}.tone-5{--t:var(--ungu)}.tone-6{--t:var(--pink)}
+.tone-4{--hov:#fffdf8}
+.folder__in{transform-origin:50% 0}
+.folder__tab{position:relative;left:calc(var(--fr) + var(--tr) + var(--p,0)*(100% - 2*var(--fr) - 2*var(--tr)));transform:translateX(calc(var(--p,0)*-100%));display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 2*var(--fr));height:var(--tab-h);padding:0 1.3em;border-radius:var(--tr) var(--tr) 0 0;background:var(--t);color:var(--on);font-family:var(--display);font-size:clamp(15px,1.25vw,19px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.folder__tab small{font-family:var(--text);font-size:12px;font-weight:600;opacity:.8}
+.folder__tab::before,.folder__tab::after{content:"";position:absolute;bottom:0;width:var(--tr);height:var(--tr)}
+.folder__tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--tr) - .5px),var(--t) var(--tr))}
+.folder__tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--tr) - .5px),var(--t) var(--tr))}
+.folder__body{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(16px,2vw,28px);border-radius:var(--fr);background:var(--t);color:var(--on)}
+.folder__body::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0b0f08;opacity:var(--dim,0);pointer-events:none}
+.folder__text{display:flex;flex-direction:column;gap:16px;padding:clamp(4px,1vw,12px)}
+.folder__lead{font-family:var(--display);font-size:clamp(23px,2.3vw,36px);line-height:1.08;letter-spacing:-.035em;font-weight:700;max-width:17em}
+.items{display:grid;border-top:1.5px solid rgba(28,26,20,.3)}
+.item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1.5px solid rgba(28,26,20,.3)}
+.item__name{flex:1;min-width:0;font-weight:700;line-height:1.25}
+.item__name span{display:block;font-size:13px;font-weight:500;opacity:.82}
+.item__val{font-family:var(--display);font-size:clamp(18px,1.5vw,24px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.folder__photo{position:relative;overflow:hidden;border-radius:calc(var(--fr)*.7);align-self:stretch;min-height:260px}
+.folder__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.folder__badge{position:absolute;right:14px;top:14px;z-index:1;display:grid;place-items:center;width:90px;height:90px;border-radius:50%;background:var(--surface);color:var(--ink);font-size:11px;font-weight:600;text-align:center;line-height:1.2;rotate:-10deg;padding:6px}
+.folder__badge b{display:block;font-family:var(--display);font-size:18px}
+@media (max-width:860px){.folder{position:relative;top:auto}.folder__tab{left:var(--fr);transform:none}.folder__body{grid-template-columns:minmax(0,1fr);min-height:0}.folder__photo{order:-1;min-height:0;aspect-ratio:16/10}}
+
+/* katalog interaktif 4 sektor + filter sidebar / mobile bottom sheet */
+.shop{padding:calc(var(--sec)*.55) 0 var(--sec)}
+.shop__in{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.filter-toggle{display:none}
+.btn--sm.btn--ic{padding-right:46px}
+.btn--sm .btn__ic{right:6px;width:30px;height:30px;font-size:15px}
+.fcount{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:99px;background:#d93b2b;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.fcount.pop{animation:fpop .45s var(--ease-out)}
+@keyframes fpop{40%{transform:scale(1.35)}}
+.filters{position:sticky;top:calc(var(--hdr) + 16px);display:grid;align-content:start;gap:20px;max-height:calc(100svh - var(--hdr) - 32px);overflow-y:auto;overscroll-behavior:contain;padding:22px;border-radius:var(--r);background:var(--soft);scrollbar-width:thin}
+.filters__grab,.sheet-scrim{display:none}
+.shop__actions{display:flex;align-items:center;gap:8px}
+.reset-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 7px;border-radius:99px;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.18) 4px 5px),#d93b2b;box-shadow:inset 0 0 0 1.5px rgba(28,26,20,.35);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;animation:pop-in .3s var(--ease-out)}
+.reset-chip .ico{width:30px;height:30px;flex:none;transition:transform .4s var(--ease)}
+.reset-chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.reset-chip:hover{background-color:#b82c1e}.reset-chip:hover .ico{animation:wiggle .5s var(--ease)}}
+.search-row{display:flex;align-items:center;gap:8px}
+.search-row .search{flex:1;min-width:0}
+.reset-ic{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.18) 4px 5px),#d93b2b;box-shadow:inset 0 0 0 1.5px rgba(28,26,20,.35);transition:background-color .25s,opacity .25s,box-shadow .25s}
+.reset-ic .ico{width:27px;height:27px;transition:transform .4s var(--ease)}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+.reset-ic__n{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#fffdf8;color:#c2321f;box-shadow:0 0 0 2px var(--soft);font-size:11px;font-weight:800;line-height:1}
+.reset-ic:disabled .reset-ic__n{display:none}
+@media (min-width:901px){.reset-ic{display:none}}
+.reset-ic:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+.reset-ic:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.reset-ic:not(:disabled):hover{background-color:#b82c1e}.reset-ic:not(:disabled):hover .ico{animation:wiggle .5s var(--ease)}}
+.filters__h{display:block;margin-bottom:12px;padding:0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.search{position:relative}
+.search .i{position:absolute;left:13px;top:50%;translate:0 -50%;font-size:15px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:40px;padding:0 14px 0 36px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;font-weight:500}
+.search input::placeholder{font-size:13px;color:var(--muted);opacity:1}
+.search input:focus-visible{outline:3px solid var(--tomat);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13.5px;font-weight:600;transition:background-color .3s,color .3s,box-shadow .3s}
+.chip small{font-size:12px;opacity:.8}
+.chip__ic{display:grid;place-items:center;width:30px;height:30px;margin-left:-10px;border-radius:50%;background:var(--t,var(--kuning));box-shadow:inset 0 0 0 1px rgba(28,26,20,.18)}
+.chip__ic .ico{width:22px;height:22px}
+.chip[aria-pressed="true"] .chip__ic{background:#fffdf8}
+.chip--all[aria-pressed="true"] .chip__ic{background:var(--kuning)}
+.chip[aria-pressed="true"]{background:var(--t,var(--ink));color:#1c1a14;box-shadow:inset 0 0 0 1.5px #1c1a14}
+.chip--all[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media (hover:hover){.chip[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+.checks{display:grid;gap:8px;margin:0;padding:0;border:0;font-size:14.5px}
+.checks label{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;cursor:pointer;transition:box-shadow .25s}
+.checks label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+@media (hover:hover){.checks label:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+.checks input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in oklab,var(--ink) 16%,transparent) 3px 4px),var(--surface);cursor:pointer;transition:background-color .25s}
+.checks input::after{content:"";width:14px;height:14px;background:#1c1a14;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(0);transition:transform .3s var(--ease-out)}
+.checks input:checked{border-color:#1c1a14;background:repeating-linear-gradient(-45deg,transparent 0 3px,rgba(28,26,20,.16) 3px 4px),var(--t,var(--kuning))}
+.checks input:checked::after{transform:scale(1)}
+.checks input:focus-visible{outline:3px solid var(--tomat);outline-offset:2px}
+.shop__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.shop__count{font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--gap)}
+.pcard{display:flex;flex-direction:column;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;transition:box-shadow .3s}
+.pcard__media{position:relative;aspect-ratio:4/3;padding:8px;background:var(--t)}
+.pcard__media img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:calc(var(--r) - 6px)}
+.pcard__tags{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.ptag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:#fffdf8;color:#1c1a14;font-size:11.5px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ptag__ic{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 1px rgba(28,26,20,.2)}
+.ptag__ic .ico{width:16px;height:16px}
+.pcard__body{flex:1;display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
+.pcard__cat{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.pcard__name{font-size:18.5px;line-height:1.18;letter-spacing:-.025em;font-weight:700}
+.pcard__unit{font-size:14px;color:var(--muted);line-height:1.45}
+.pcard__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.pcard__price{font-family:var(--display);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.pcard__price small{display:block;font-family:var(--text);font-size:11.5px;font-weight:500;color:var(--muted)}
+@media (hover:hover){.pcard:hover{box-shadow:inset 0 0 0 3px var(--t)}}
+.shop__empty{display:grid;gap:14px;justify-items:center;align-content:center;text-align:center;padding:40px 24px;border-radius:var(--r);background:var(--soft);font-weight:600}
+.shop__empty-t{font-family:var(--display);font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.025em}
+.shop__empty-d{max-width:40ch;margin-top:-6px;font-size:15px;font-weight:500;line-height:1.5;color:var(--muted)}
+.shop__empty-d b{color:var(--ink)}
+@media (max-width:900px){
+  .shop__in{grid-template-columns:minmax(0,1fr)}
+  .shop__bar{position:sticky;top:calc(var(--hdr) + 6px);z-index:6;margin-inline:-8px;padding:8px 8px 8px 16px;border-radius:99px;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1.5px var(--line);transition:top .5s var(--ease-out)}
+  .hdr.is-hidden ~ main .shop__bar{top:8px}
+  .filter-toggle{display:inline-flex}
+  .filters{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:85;max-height:86svh;padding:10px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.3);transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .filters.is-open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+  .filters__grab{display:block;justify-self:center;width:72px;height:22px;margin-top:-6px;border-radius:99px}
+  .filters__grab::before{content:"";display:block;width:46px;height:5px;margin:auto;border-radius:99px;background:var(--line)}
+  .sheet-scrim{display:block;position:fixed;inset:0;z-index:84;background:rgba(8,10,6,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  .sheet-scrim.is-open{opacity:1;visibility:visible;transition:opacity .35s}
+  html.sheet-open{overflow:hidden}
+}
+@media (max-width:520px){.pgrid{grid-template-columns:1fr;gap:12px}}
+
+/* portofolio: arched plates with colour-wash reveal */
+.season{padding:calc(var(--sec)*.6) 0 calc(var(--sec)*.35)}
+.plates{display:flex;gap:var(--gap);align-items:flex-start}
+.plate{flex:1 1 0;min-width:0;margin-top:calc(var(--arch,0)*clamp(24px,7vw,120px))}
+.plate__card{position:relative;margin:0;overflow:hidden;aspect-ratio:3/5;border-radius:var(--r);background:var(--t)}
+.plate__card img{width:100%;height:100%;object-fit:cover}
+.plate__wash{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);clip-path:inset(100% 0 0 0)}
+.motion .plate__wash{clip-path:inset(0)}
+.plate__cap{position:absolute;left:0;right:0;bottom:0;z-index:1;overflow:hidden;isolation:isolate;padding:14px clamp(12px,1.3vw,18px) 16px;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);color:#1c1a14}
+.plate__name{font-family:var(--display);font-size:clamp(20px,1.8vw,28px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.plate__count{margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.3}
+@media (max-width:760px){.plates{display:grid;grid-template-columns:1fr 1fr}.plate{margin-top:0}.plate:last-child:nth-child(odd){grid-column:1/-1}.plate:last-child:nth-child(odd) .plate__card{aspect-ratio:16/10}}
+
+/* komitmen mutu: dot floods into dark green panel + accordion */
+.promise{padding-top:0}
+.pr-stage{position:relative;margin-inline:10px;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--panel);color:var(--on-panel)}
+.pr-layer{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:clamp(22px,3vw,36px);padding:clamp(28px,4vw,56px) clamp(20px,3.4vw,52px)}
+.pr-title{font-size:clamp(46px,8.2vw,132px);line-height:.92;letter-spacing:-.055em;font-weight:800;max-width:11em}
+.stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--tomat);margin-left:.04em}
+.pr-lede{max-width:36ch;font-size:clamp(18px,1.55vw,22px);line-height:1.35;font-weight:500;color:var(--panel-muted)}
+.pr-dark{display:none}
+.motion .pr-stage{background:transparent;color:var(--ink)}
+.motion .pr-light .pr-lede{color:var(--muted)}
+.motion .pr-dark{display:flex;position:absolute;inset:0;border-radius:inherit;background:var(--panel);color:var(--on-panel);clip-path:circle(0px at 50% 50%)}
+.motion .pr-dark .stop{background:var(--kuning)}
+.pr-body{margin-inline:10px;padding:0 clamp(20px,3.4vw,52px) clamp(36px,5vw,72px);border-radius:0 0 var(--r-xl) var(--r-xl);background:var(--panel);color:var(--on-panel);position:relative;overflow:hidden;transition:border-radius .35s var(--ease)}
+.pr-body::before{content:"";position:absolute;left:clamp(20px,3.4vw,52px);right:clamp(20px,3.4vw,52px);top:0;height:3px;border-radius:3px;background:var(--kuning);transform-origin:0 50%;transform:scaleX(var(--acc-prog,0));opacity:0;transition:opacity .3s var(--ease);pointer-events:none;z-index:2}
+.pr-body.is-pinned{border-radius:var(--r-xl)}
+.pr-body.is-pinned::before{opacity:1}
+.acc-item{border-top:1px solid var(--panel-line)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:20px;padding:clamp(16px,2vw,24px) 0;text-align:left}
+.acc-num{font-size:14px;font-weight:700;color:var(--panel-muted);width:3ch;transition:color .35s var(--ease)}
+.acc-name{flex:1;min-width:0;font-family:var(--display);font-size:clamp(22px,2.9vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.06;opacity:.82;transition:color .35s var(--ease),opacity .35s var(--ease)}
+.is-open>.acc-btn .acc-num{color:var(--kuning)}
+.is-open>.acc-btn .acc-name{opacity:1;color:var(--on-panel)}
+.acc-btn .ibtn{color:var(--on-panel);--ink:var(--kuning);--bg:#1c1a14}
+.acc-btn .ibtn .v{transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease)}
+.is-open>.acc-btn .ibtn .v{transform:scaleY(0)}
+@media (hover:hover){.acc-btn:hover .acc-name{color:var(--kuning);opacity:1}.acc-btn:hover .ibtn{color:#1c1a14}.acc-btn:hover .ibtn::before{clip-path:circle(50% at 50% 50%)}}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.is-open>.acc-panel{grid-template-rows:1fr}
+.acc-in{min-height:0;overflow:hidden}
+.acc-grid{display:grid;grid-template-columns:3ch minmax(0,1fr) minmax(0,240px);gap:20px;align-items:center;min-height:150px;padding-bottom:26px;padding-left:20px}
+.acc-grid p{grid-column:2;max-width:48ch;color:var(--panel-muted);font-size:16px;line-height:1.58}
+.acc-grid img{grid-column:3;border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:760px){.acc-grid{grid-template-columns:minmax(0,1fr);min-height:0;padding-left:0}.acc-grid p,.acc-grid img{grid-column:1}}
+
+/* alur kerja timeline */
+.process{padding:var(--sec) 0}
+.process__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px clamp(24px,5vw,80px);align-items:center;margin-bottom:clamp(56px,7vw,100px)}
+.process__copy{display:grid;gap:22px;justify-items:start}
+.process__photo{position:relative;margin:0;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:var(--soft)}
+.process__photo img{width:100%;height:100%;object-fit:cover}
+.steps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:40px clamp(18px,2.6vw,40px);padding-top:52px}
+.steps::before,.steps::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;border-radius:3px;background:var(--line)}
+.steps::after{background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--prog,1))}
+.step__dot{position:absolute;top:-52px;left:0;width:27px;height:27px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 2.5px var(--ink),0 0 0 6px var(--bg);transition:background-color .45s var(--ease),transform .45s var(--ease)}
+.step{position:relative}
+.motion .step:not(.is-on) .step__dot{background:var(--bg);transform:scale(.7)}
+.step__time{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--t);color:#1c1a14;font-size:13px;font-weight:700}
+.step__title{margin:10px 0 8px;font-size:clamp(19px,1.6vw,24px);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.step__text{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.process__head{grid-template-columns:minmax(0,1fr)}.steps{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:34px;padding:0 0 0 48px}.steps::before,.steps::after{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.steps::after{transform:scaleY(var(--prog,1));transform-origin:50% 0}.step__dot{top:0;left:-48px}}
+
+/* skema kerja sama: toggle swasta vs pemerintah + fanned cards */
+.pricing{padding:var(--sec) 0;background:var(--soft)}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.toggle button{height:44px;padding:0 1.35em;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .35s var(--ease),color .35s var(--ease)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:end}
+.plan{position:relative;display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:clamp(24px,2.6vw,36px);border-radius:var(--r);background:var(--t);color:#1c1a14}
+.plan__name{font-family:var(--display);font-size:clamp(22px,1.8vw,28px);font-weight:700;letter-spacing:-.03em}
+.plan__head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 10px}
+.plan__num{font-family:var(--display);font-size:clamp(34px,3.2vw,52px);line-height:.92;letter-spacing:-.05em;font-weight:800}
+.plan__text{font-size:15px;max-width:24em;line-height:1.5}
+.plan__list{display:grid;gap:9px;width:100%;padding-top:18px;border-top:1.5px solid rgba(28,26,20,.28);font-size:15px;font-weight:500}
+.plan__list li{display:flex;gap:10px}
+.plan__list li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border-radius:50%;background:#1c1a14}
+.plan .btn{margin-top:auto;--ink:#1c1a14;--bg:#fffdf8}
+.plan--main{background:var(--panel);color:var(--on-panel);border-top-left-radius:0;padding-top:clamp(34px,3.4vw,48px);margin-top:40px}
+.plan--main .plan__list{border-color:var(--panel-line)}
+.plan--main .plan__list li::before{background:var(--kuning)}
+.plan--main .btn{--ink:var(--kuning);--bg:#1c1a14;--hov:#fffdf8}
+.plan__tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:40px;padding:0 1.3em;border-radius:14px 14px 0 0;background:var(--panel);color:var(--kuning);font-size:14px;font-weight:700;white-space:nowrap}
+.plan__tab::after{content:"";position:absolute;left:100%;bottom:0;width:14px;height:14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--panel) 14px)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}}
+
+/* suara mitra */
+.voices{padding:var(--sec) 0}
+.voices__lead{display:grid;justify-items:start;gap:26px;margin-bottom:clamp(56px,7vw,110px)}
+.voices__quote{font-family:var(--display);font-size:clamp(28px,3.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-weight:700;max-width:22em}
+.voices__who{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.voices__avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--panel);color:var(--kuning);font-family:var(--display);font-weight:800;font-size:16px}
+.voices__who b{color:var(--ink)}
+.voices__row{overflow:hidden}
+.voices__track{display:flex;flex-wrap:wrap;gap:var(--gap);width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.review{position:relative;isolation:isolate;overflow:hidden;flex:1 1 280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(20px,2vw,28px);border-radius:var(--r);background:var(--t);color:#1c1a14}
+.review::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(-45deg,rgba(28,26,20,.07) 0 1px,transparent 1px 7px);-webkit-mask:linear-gradient(35deg,#000,transparent 45%);mask:linear-gradient(35deg,#000,transparent 45%)}
+.review__stars{display:flex;gap:1px}
+.review__stars svg{width:19px;height:19px}
+.review p{font-size:15.5px;line-height:1.5;font-weight:500}
+.review__who{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500}
+.review__init{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1c1a14;color:#fffdf8;font-family:var(--display);font-weight:800;font-size:14px;flex:none}
+.review__who b{display:block;font-size:15px}
+.motion .voices__track.is-running{flex-wrap:nowrap;width:max-content;padding-right:var(--gap)}
+.motion .voices__track.is-running .review{flex:0 0 clamp(270px,26vw,360px)}
+
+/* faq */
+.faq{padding:var(--sec) 0}
+.faq__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px clamp(32px,6vw,110px);align-items:start}
+.faq__head{display:grid;gap:22px;justify-items:start;position:sticky;top:calc(var(--hdr) + 30px)}
+.qa{position:relative;border-bottom:1.5px solid var(--line)}
+.qa::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--rule,1))}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(19px,1.55vw,23px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.qa summary::-webkit-details-marker{display:none}
+.qa[open] summary .ibtn svg{transform:rotate(45deg)}
+.qa__a{padding:0 64px 26px 0;color:var(--muted);max-width:42em;line-height:1.6}
+@media (hover:hover){.qa summary:hover .ibtn{color:var(--bg)}.qa summary:hover .ibtn::before{clip-path:circle(50% at 50% 50%)}}
+@media (max-width:860px){.faq__in{grid-template-columns:minmax(0,1fr)}.faq__head{position:static}.qa__a{padding-right:0}}
+
+/* rfq / order / booking form */
+.sapa{padding:var(--sec) 0}
+.sapa__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px clamp(32px,5vw,90px);align-items:start}
+.sapa__copy{display:grid;gap:clamp(24px,3vw,36px);justify-items:start}
+.sapa__title{font-size:clamp(40px,5vw,78px);line-height:.96;letter-spacing:-.05em;font-weight:800}
+.sapa__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;width:100%}
+.sapa__list dt{font-size:13px;color:var(--muted);margin-bottom:4px}
+.sapa__list dd{font-weight:600;line-height:1.4}
+.sapa__photo{width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.sapa__photo img{width:100%;height:100%;object-fit:cover}
+.sapa-card{display:grid;gap:14px;padding:clamp(22px,3vw,38px);border-radius:var(--r-xl);background:var(--langit);color:#1c1a14}
+.sapa-card h3{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.035em;line-height:1.05}
+.sapa-card__sub{font-size:14.5px;opacity:.85;margin-top:-6px}
+.sapa-card .btn{justify-self:start;--ink:#1c1a14;--bg:#fffdf8}
+.field{display:grid;gap:6px;font-size:14px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 15px;border:1.5px solid #1c1a14;border-radius:14px;background:#fffdf8;color:#1c1a14;font-size:15.5px;font-weight:400}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid #1c1a14;outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.form-status{min-height:1.5em;font-weight:600;font-size:14.5px;line-height:1.5}
+.form-status a{text-decoration:underline;font-weight:700}
+@media (max-width:860px){.sapa__in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.row2,.sapa__list{grid-template-columns:minmax(0,1fr)}}
+
+/* custom select */
+.cs{position:relative}
+.cs__btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:0 8px 0 15px;border:1.5px solid #1c1a14;border-radius:14px;background:#fffdf8;color:#1c1a14;font-size:15.5px;font-weight:500;text-align:left;cursor:pointer}
+.cs__val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs__val.is-ph{color:#5a5548}
+.cs__chev{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--kuning);color:#1c1a14;font-size:16px;transition:transform .35s var(--ease)}
+.cs.is-open .cs__chev{transform:rotate(180deg)}
+.cs__btn:focus-visible{outline:3px solid var(--tomat);outline-offset:2px}
+.cs.is-invalid .cs__btn{border-color:#c2410c;box-shadow:0 0 0 3px rgba(255,107,61,.35)}
+.cs__list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;max-height:260px;overflow:auto;padding:6px;border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 0 0 1.5px var(--line);animation:pop-in .25s var(--ease-out)}
+.cs__opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:600;cursor:pointer}
+.cs__opt[aria-selected="true"]::after{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.cs__opt.is-active,.cs__opt:hover{background:var(--kuning);color:#1c1a14}
+
+@keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.btn--ic{padding-right:58px}
+.btn--ic::after{right:26px}
+.btn__ic{position:absolute;right:8px;top:0;bottom:0;margin:auto 0;display:flex;justify-content:center;align-items:center;width:36px;height:36px;border-radius:50%;background:var(--kuning);color:#1c1a14;font-size:17px;transition:background-color .45s var(--ease),color .45s var(--ease)}
+.btn__ic .i{display:block;flex:none;transition:transform .5s var(--ease)}
+@media (hover:hover){.btn--ic:hover .btn__ic{background:#1c1a14;color:var(--kuning)}.btn--ic:hover .btn__ic .i{transform:translateX(2px)}}
+.empty-art{display:block;width:280px;max-width:100%;height:auto;margin-bottom:6px;overflow:visible}
+.empty-art text{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.motion .empty-art{animation:art-in .7s var(--ease-out)}
+@keyframes art-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+
+/* footer */
+.foot{margin:0 10px 10px;border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);padding:clamp(64px,8vw,110px) 0 26px;container-type:inline-size;overflow:hidden;position:relative}
+.foot__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px clamp(32px,6vw,100px)}
+.foot__title{font-size:clamp(28px,3vw,46px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:13em;margin-bottom:26px}
+.foot .btn{--ink:var(--kuning);--bg:#1c1a14;--hov:#fffdf8}
+.foot .btn__ic{background:#1c1a14;color:var(--kuning)}
+.foot__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.foot__cols h3{font-family:var(--text);font-size:13px;font-weight:600;color:var(--panel-muted);margin-bottom:12px}
+.foot__cols li+li{margin-top:8px}
+.foot__cols a{background:linear-gradient(var(--kuning),var(--kuning)) no-repeat 0 100%/0% 2px;transition:background-size .4s var(--ease)}
+@media (hover:hover){.foot__cols a:hover{background-size:100% 2px}}
+.wordmark{display:block;margin-top:clamp(56px,7vw,100px);font-family:var(--display);font-size:calc(min(100cqi - 2*var(--pad),var(--maxw))/13*2.18);line-height:.84;letter-spacing:-.06em;font-weight:800;white-space:nowrap;overflow:hidden;padding-bottom:.06em}
+.wordmark .ch{display:inline-block}
+.wordmark .ch:nth-child(4n+1){color:var(--kuning)}.wordmark .ch:nth-child(4n+2){color:var(--langit)}.wordmark .ch:nth-child(4n+3){color:var(--daun)}.wordmark .ch:nth-child(4n){color:var(--tomat)}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:22px;padding-top:18px;border-top:1px solid var(--panel-line);font-size:13px;color:var(--panel-muted)}
+@media (max-width:760px){.foot__top,.foot__cols{grid-template-columns:minmax(0,1fr)}.foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reveals */
+.motion.rv [data-reveal]:not([data-reveal="stagger"]),.motion.rv [data-reveal="stagger"]>*{transition:opacity 1s var(--ease-out) calc(var(--d,0)*90ms),transform 1s var(--ease-out) calc(var(--d,0)*90ms)}
+.motion.rv [data-reveal]:not([data-reveal="stagger"]):not(.is-in),.motion.rv [data-reveal="stagger"]:not(.is-in)>*{opacity:0;transform:translateY(36px)}
+
+/* theme switch: radial circle grow via View Transitions API */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<!-- Custom SVG Sprite Sheet khusus 4 Pilar Bisnis PT. Amin Group Mandiri -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4.5 5h15l-5.8 6.8v5.4L10.3 19v-7.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.75h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 19.25v-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 4.75z"/><path d="M8 9.25h8M8 12.25h5"/></symbol>
+  <symbol id="i-burst" viewBox="0 0 40 40"><path d="M20 0l3.6 8.3L32 4.3l-1.7 8.9 9 1.7-7.4 5.1 7.4 5.1-9 1.7 1.7 8.9-8.4-4-3.6 8.3-3.6-8.3-8.4 4 1.7-8.9-9-1.7 7.4-5.1L.7 14.9l9-1.7L8 4.3l8.4 4z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="c-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.34 1.05 6.12L12 16.84l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9z" fill="#ffcb3d" stroke="#1c1a14" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 9.9l2.2-.3.9-1.8" fill="none" stroke="#fffdf8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></symbol>
+  <!-- 4 Pilar + Semua + Filter Reset -->
+  <symbol id="c-all" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="#ffcb3d" stroke="#1c1a14" stroke-width="1"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#86cdf5" stroke="#1c1a14" stroke-width="1"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#82d46c" stroke="#1c1a14" stroke-width="1"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#ff6b3d" stroke="#1c1a14" stroke-width="1"/></symbol>
+  <symbol id="c-kopi" viewBox="0 0 24 24"><ellipse cx="10" cy="13" rx="6.2" ry="7.6" transform="rotate(-18 10 13)" fill="#8c542b" stroke="#1c1a14" stroke-width="1"/><path d="M7.5 6.8c2.2 3.4 2.4 8.2 4.6 12.2" fill="none" stroke="#fffdf8" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="16.5" cy="14.5" rx="4.2" ry="5.4" transform="rotate(14 16.5 14.5)" fill="#ffcb3d" stroke="#1c1a14" stroke-width="1"/><path d="M16.8 10.2c-.8 2.6-.6 5.4.2 8.2" fill="none" stroke="#1c1a14" stroke-width="1" stroke-linecap="round"/></symbol>
+  <symbol id="c-pengadaan" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2" fill="#86cdf5" stroke="#1c1a14" stroke-width="1"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2" fill="none" stroke="#1c1a14" stroke-width="1.2"/><rect x="3" y="11" width="18" height="3" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9"/><rect x="10.2" y="10" width="3.6" height="5" rx="1" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9"/></symbol>
+  <symbol id="c-event" viewBox="0 0 24 24"><path d="M4 19h16v2H4z" fill="#1c1a14"/><path d="M6 19V9l6-4 6 4v10z" fill="#82d46c" stroke="#1c1a14" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="11.5" r="3" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9"/><path d="M9.5 19v-3.5h5V19" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9"/></symbol>
+  <symbol id="c-rental" viewBox="0 0 24 24"><path d="M3 13.5 5.2 8.5A2 2 0 0 1 7 7.3h10a2 2 0 0 1 1.8 1.2l2.2 5V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#ff6b3d" stroke="#1c1a14" stroke-width="1" stroke-linejoin="round"/><path d="M6.4 9.5h11.2l1.2 3H5.2z" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9"/><circle cx="7.2" cy="18.5" r="2.3" fill="#1c1a14" stroke="#fffdf8" stroke-width=".8"/><circle cx="16.8" cy="18.5" r="2.3" fill="#1c1a14" stroke="#fffdf8" stroke-width=".8"/></symbol>
+  <symbol id="c-filter-x" viewBox="0 0 24 24"><path d="M2.9 3.6h14.2a1 1 0 0 1 .78 1.63L12.3 11.9v6.3a1 1 0 0 1-.55.9l-2.3 1.15a.8.8 0 0 1-1.15-.72V11.9L2.12 5.23A1 1 0 0 1 2.9 3.6z" fill="#fffdf8" stroke="#1c1a14" stroke-width=".95" stroke-linejoin="round"/><path d="M4.7 5.9h10.6" stroke="#1c1a14" stroke-width=".8" opacity=".35" stroke-linecap="round"/><circle cx="17.4" cy="17.2" r="5.6" fill="#fffdf8" stroke="#1c1a14" stroke-width=".95" stroke-linejoin="round"/><path d="m15 14.8 4.8 4.8m0-4.8L15 19.6" stroke="#d93b2b" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <!-- Tag badges -->
+  <symbol id="t-baku" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="#82d46c" stroke="#1c1a14" stroke-width="1"/><path d="M9 14c1-4 4-6 6-6-1 4-3 6-6 6z" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9"/></symbol>
+  <symbol id="t-jadi" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="12" rx="2.5" fill="#ffcb3d" stroke="#1c1a14" stroke-width="1"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7" fill="none" stroke="#1c1a14" stroke-width="1.1"/></symbol>
+  <symbol id="t-b2g" viewBox="0 0 24 24"><path d="M4 19h16M6 19V10M10 19V10M14 19V10M18 19V10M3 10l9-5 9 5z" fill="#86cdf5" stroke="#1c1a14" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="t-unggulan" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ff6b3d" stroke="#1c1a14" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo" aria-label="PT. Amin Group Mandiri, kembali ke atas">
+      <span class="logo__sun" aria-hidden="true"></span>
+      <span>PT. AMIN GROUP MANDIRI</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="#tentang">Profil</a>
+      <a href="#lini-bisnis">Lini Bisnis</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#alur-kerja">Alur Kerja</a>
+      <a href="#faq">FAQ</a>
+      <a href="#rfq" class="btn btn--light btn--ic nav__cta">Minta Penawaran<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span></a>
+    </nav>
+    <div class="hdr__tools">
+      <div class="theme" role="group" aria-label="Mode tampilan">
+        <button id="btn-theme-light" type="button" data-set-theme="light" aria-pressed="true" title="Mode terang"><svg class="i"><use href="#i-sun"/></svg><span class="sr">Mode terang</span></button>
+        <button id="btn-theme-dark" type="button" data-set-theme="dark" aria-pressed="false" title="Mode gelap"><svg class="i"><use href="#i-moon"/></svg><span class="sr">Mode gelap</span></button>
+      </div>
+      <a href="#rfq" class="btn btn--sm btn--ic">Minta Penawaran<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span class="menu-lines"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO: 5-COLUMN COLLAGE TO FULLSCREEN FLOOD -->
+  <section class="hero" id="hero">
+    <div class="hero__stage">
+      <div class="hero__head wrap">
+        <div class="hero__lockup">
+          <h1 class="hero__title">Mitra <em style="--t:var(--langit)">multi-sektor</em> &amp; supplier <em style="--t:var(--kuning)">kopi Arabika Robusta</em> terpercaya.</h1>
+          <a class="ring" href="#lini-bisnis" aria-label="Lihat 4 pilar bisnis PT AGM">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ringpath" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#ringpath">KOPI ARABIKA &amp; ROBUSTA • BARANG &amp; JASA • EVENT • RENTAL •</textPath></text></svg>
+            <span class="ring__core"></span>
+          </a>
+          <p class="hero__note"><b>4 Pilar</b>Swasta, instansi pemerintah, &amp; suplai kopi</p>
+        </div>
+        <div class="hero__cta">
+          <a href="#katalog" class="btn btn--ic btn--hero">Jelajahi katalog layanan<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+
+      <div class="collage wrap" aria-hidden="true">
+        <div class="collage__col col-a">
+          <figure class="look look--xl look--plate" style="--t:var(--kuning)">
+            <img crossorigin="anonymous" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=460&q=75" alt="">
+            <figcaption class="look__chip"><span class="look__ic" style="--t:var(--kuning)"><svg class="ico"><use href="#c-kopi"/></svg></span>Kopi Arabika &amp; Robusta</figcaption>
+            <span class="look__badge"><span><b>Baku</b>&amp; Jadi</span></span>
+          </figure>
+          <figure class="look look--sm" style="--t:var(--langit)">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=420&q=70" alt="">
+            <figcaption class="look__cap">Pengadaan<small>Swasta &amp; Pemerintah</small></figcaption>
+          </figure>
+        </div>
+        <div class="collage__col col-b">
+          <figure class="look look--sm look--plate" style="--t:var(--tomat)">
+            <img crossorigin="anonymous" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=420&q=70" alt="">
+            <figcaption class="look__chip"><span class="look__ic" style="--t:var(--tomat)"><svg class="ico"><use href="#c-rental"/></svg></span>Rental Armada</figcaption>
+          </figure>
+          <figure class="look look--md" style="--t:var(--daun)">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=420&q=75" alt="">
+            <figcaption class="look__cap">Event Profesional<small>Korporasi &amp; Instansi</small></figcaption>
+          </figure>
+        </div>
+        <div class="collage__col col-c">
+          <span class="sun"><svg viewBox="0 0 40 40" fill="currentColor"><use href="#i-burst"/></svg></span>
+          <figure class="look look--xxl" data-flood-from style="--t:var(--panel)">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=560&q=75" alt="">
+          </figure>
+        </div>
+        <div class="collage__col col-d">
+          <figure class="look look--md look--plate" style="--t:var(--langit)">
+            <img crossorigin="anonymous" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=420&q=75" alt="">
+            <figcaption class="look__chip"><span class="look__ic" style="--t:var(--langit)"><svg class="ico"><use href="#c-pengadaan"/></svg></span>Barang &amp; Jasa</figcaption>
+          </figure>
+          <figure class="look look--sm" style="--t:var(--kuning)">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=420&q=70" alt="">
+            <figcaption class="look__cap">Kopi Bahan Jadi<small>Siap Seduh &amp; B2B</small></figcaption>
+          </figure>
+        </div>
+        <div class="collage__col col-e">
+          <figure class="look look--xl look--plate" style="--t:var(--ungu)">
+            <img crossorigin="anonymous" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=460&q=75" alt="">
+            <figcaption class="look__chip"><span class="look__ic" style="--t:var(--tomat)"><svg class="ico"><use href="#c-rental"/></svg></span>Alat Khusus</figcaption>
+            <span class="look__badge"><span><b>B2B</b>&amp; B2G</span></span>
+          </figure>
+          <figure class="look look--sm" style="--t:var(--daun)">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=420&q=70" alt="">
+            <figcaption class="look__cap">Produksi Acara<small>Terjadwal &amp; Presisi</small></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="flood" data-flood>
+        <img class="flood__img" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=75" alt="Kantor operasional PT. Amin Group Mandiri">
+        <span class="grain" aria-hidden="true"></span>
+        <div class="flood__text wrap">
+          <h2 class="flood__title">Satu mitra resmi untuk empat kebutuhan strategis.</h2>
+          <div class="flood__side">
+            <p class="flood__lead" data-cms="tagline">Perusahaan bergerak di bidang Penjualan Barang dan Jasa untuk Swasta maupun Pemerintah, Penyelenggaraan Event, Rental Peralatan Khusus dan Kendaraan, serta Supplier Produk Kopi Arabika &amp; Robusta terpercaya.</p>
+            <a href="#lini-bisnis" class="btn btn--light btn--ic">Lihat 4 pilar bisnis<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DOUBLE TILTED KINETIC TICKERS -->
+  <div class="ticker" data-marquee aria-hidden="true">
+    <ul class="ticker__track">
+      <li>Supplier Kopi Arabika &amp; Robusta</li>
+      <li>Penjualan Barang &amp; Jasa</li>
+      <li>Penyelenggaraan Event Profesional</li>
+      <li>Rental Peralatan Khusus &amp; Kendaraan</li>
+      <li>Mitra Swasta &amp; Pemerintah</li>
+    </ul>
+  </div>
+  <div class="ticker ticker--alt" data-marquee data-reverse aria-hidden="true">
+    <ul class="ticker__track">
+      <li>Kopi Bahan Baku &amp; Bahan Jadi</li>
+      <li>Pengadaan B2B &amp; Instansi B2G</li>
+      <li>Armada Operasional Terawat</li>
+      <li>PT. Amin Group Mandiri (PT AGM)</li>
+    </ul>
+  </div>
+
+  <!-- 3. PROFIL PERUSAHAAN -->
+  <section class="about" id="tentang">
+    <div class="wrap about__grid">
+      <figure class="about__photo" data-mask>
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=75" alt="Tim operasional dan koordinasi proyek PT. Amin Group Mandiri" loading="lazy">
+        <figcaption class="about__sticker">PT. Amin Group Mandiri<span>Perusahaan Multi-Sektor · PT AGM</span></figcaption>
+      </figure>
+      <div>
+        <span class="tag" style="--t:var(--kuning)">Profil PT. Amin Group Mandiri</span>
+        <p class="about__text" data-ink>PT Amin Group Mandiri merupakan perusahaan multi-sektor yang bergerak di bidang penjualan barang dan jasa untuk sektor swasta maupun instansi pemerintah, penyelenggaraan event profesional, penyewaan peralatan khusus dan kendaraan operasional, serta supplier kopi Arabika dan Robusta dalam bentuk <span class="mark" data-mark>bahan baku dan bahan jadi</span> yang sangat terpercaya.</p>
+        <ul class="figs" data-reveal="stagger">
+          <li class="fig tone-4"><b data-count="4">4</b><span>pilar bisnis utama terintegrasi</span></li>
+          <li class="fig tone-2"><b>B2B·G</b><span>melayani swasta &amp; pemerintah</span></li>
+          <li class="fig tone-3"><b data-count="2">2</b><span>varian kopi: Arabika &amp; Robusta</span></li>
+          <li class="fig tone-1"><b>100%</b><span>komitmen mutu &amp; ketepatan</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 4 PILAR BISNIS: STICKY STACKING FOLDERS -->
+  <section class="catalog" id="lini-bisnis">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--tomat)">4 Pilar Lini Bisnis</span>
+          <h2 class="h2" data-split>Empat sektor, satu standar kerja.</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Setiap divisi di PT AGM dikelola dengan standar administrasi rapi, jadwal terukur, dan dukungan dokumen penawaran serta invoice resmi.</p>
+        </div>
+      </div>
+
+      <div class="folders" data-folders>
+        <article class="folder tone-4">
+          <div class="folder__in">
+            <div class="folder__tab">01 · Supplier Kopi Arabika &amp; Robusta <small>Bahan Baku &amp; Jadi</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Pasokan kopi Arabika dan Robusta terkurasi dalam bentuk bahan baku maupun bahan jadi untuk kafe, hotel, distributor, dan korporasi.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Bahan Baku (Green Bean)<span>sortasi grade komersial &amp; specialty siap sangrai</span></p><span class="item__val">Arabika &amp; Robusta</span></li>
+                  <li class="item"><p class="item__name">Biji Sangrai (Roasted Bean)<span>profil sangrai konsisten sesuai kebutuhan usaha</span></p><span class="item__val">Fresh Roast</span></li>
+                  <li class="item"><p class="item__name">Bahan Jadi (Siap Seduh)<span>kopi bubuk &amp; kemasan rapi untuk kantor atau retail</span></p><span class="item__val">B2B &amp; Retail</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=75" alt="Biji kopi Arabika dan Robusta pilihan PT Amin Group Mandiri" loading="lazy">
+                <span class="folder__badge"><span><b>Arabika</b>&amp; Robusta</span></span>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-2">
+          <div class="folder__in">
+            <div class="folder__tab">02 · Penjualan Barang &amp; Jasa <small>Swasta &amp; Pemerintah</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Pengadaan barang operasional, perlengkapan kantor, dan layanan jasa profesional dengan kelengkapan dokumen bagi swasta dan instansi pemerintah.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Pengadaan Sektor Swasta<span>kebutuhan operasional perusahaan, pabrik, &amp; proyek</span></p><span class="item__val">Skema B2B</span></li>
+                  <li class="item"><p class="item__name">Pengadaan Instansi Pemerintah<span>spesifikasi tertib, surat penawaran &amp; invoice resmi</span></p><span class="item__val">Siap B2G</span></li>
+                  <li class="item"><p class="item__name">Layanan Jasa Terpadu<span>dukungan logistik, instalasi, &amp; suplai berkala</span></p><span class="item__val">Kontrak / PO</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75" alt="Layanan penjualan barang dan jasa korporasi serta instansi pemerintah" loading="lazy">
+                <span class="folder__badge"><span><b>B2B</b>&amp; B2G</span></span>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-3">
+          <div class="folder__in">
+            <div class="folder__tab">03 · Penyelenggaraan Event Profesional <small>Event Organizer</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Perencanaan hingga eksekusi acara korporasi, rapat kerja instansi, seremonial resmi, seminar, dan pameran secara menyeluruh.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Corporate &amp; Government Event<span>seminar, rapat kerja, peluncuran, &amp; seremonial</span></p><span class="item__val">End-to-End</span></li>
+                  <li class="item"><p class="item__name">Produksi Panggung &amp; Tata Suara<span>lighting, LED, sound system, &amp; tata ruang</span></p><span class="item__val">Tim Teknis</span></li>
+                  <li class="item"><p class="item__name">Manajemen Lapangan &amp; Dokumentasi<span>rundown presisi, registrasi tamu, &amp; laporan acara</span></p><span class="item__val">Tepat Waktu</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=75" alt="Penyelenggaraan event profesional korporasi dan instansi" loading="lazy">
+                <span class="folder__badge"><span><b>Event</b>Pro</span></span>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="folder tone-1">
+          <div class="folder__in">
+            <div class="folder__tab">04 · Rental Peralatan Khusus &amp; Kendaraan <small>Operasional &amp; Proyek</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Penyewaan kendaraan operasional/VIP dan peralatan khusus proyek maupun event dengan unit terawat dan skema sewa fleksibel.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Rental Mobil Operasional &amp; VIP<span>MPV, SUV, hingga kendaraan dinas dengan/tanpa pengemudi</span></p><span class="item__val">Harian / Bln</span></li>
+                  <li class="item"><p class="item__name">Peralatan Khusus Proyek &amp; Event<span>genset, tenda rigging, perangkat teknis lapangan</span></p><span class="item__val">Siap Pakai</span></li>
+                  <li class="item"><p class="item__name">Pemeliharaan &amp; Unit Pengganti<span>inspeksi berkala untuk menjamin kelancaran operasional</span></p><span class="item__val">Terawat</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=75" alt="Armada kendaraan operasional dan rental PT Amin Group Mandiri" loading="lazy">
+                <span class="folder__badge"><span><b>Siap</b>Jalan</span></span>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KATALOG INTERAKTIF 4 SEKTOR (SIDEBAR DESKTOP / BOTTOM SHEET MOBILE) -->
+  <section class="shop" id="katalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--daun)">Katalog Produk &amp; Layanan</span>
+          <h2 class="h2" data-split>Pilih kebutuhan bisnis Anda.</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Saring berdasarkan sektor atau jenis produk, lalu klik <strong>Minta Penawaran</strong> untuk langsung mengisi formulir RFQ di bawah.</p>
+        </div>
+      </div>
+
+      <div class="shop__in">
+        <aside class="filters" id="filters" aria-label="Filter katalog PT AGM" data-lenis-prevent>
+          <button class="filters__grab" type="button" aria-label="Tutup filter" data-sheet-close></button>
+          <div>
+            <label class="filters__h" for="f-q">Cari katalog</label>
+            <div class="search-row">
+              <div class="search">
+                <svg class="i"><use href="#i-search"/></svg>
+                <input id="f-q" type="search" placeholder="Arabika, Robusta, rental, event…" autocomplete="off" data-f-q>
+              </div>
+              <button class="reset-ic" type="button" data-f-reset data-f-reset-ic aria-label="Reset filter" title="Reset filter">
+                <svg class="ico"><use href="#c-filter-x"/></svg>
+                <b class="reset-ic__n" data-reset-n aria-hidden="true">0</b>
+              </button>
+            </div>
+          </div>
+          <div>
+            <p class="filters__h">Lini Bisnis</p>
+            <div class="chips" data-f-cats></div>
+          </div>
+          <fieldset class="checks">
+            <legend class="filters__h">Kategori Khusus</legend>
+            <label style="--t:var(--daun)"><input type="checkbox" value="baku" data-f-tag> Kopi Bahan Baku</label>
+            <label style="--t:var(--kuning)"><input type="checkbox" value="jadi" data-f-tag> Kopi Bahan Jadi</label>
+            <label style="--t:var(--langit)"><input type="checkbox" value="b2g" data-f-tag> Siap Swasta &amp; Pemerintah</label>
+            <label style="--t:var(--tomat)"><input type="checkbox" value="unggulan" data-f-tag> Layanan Unggulan</label>
+          </fieldset>
+        </aside>
+        <div class="sheet-scrim" data-sheet-scrim></div>
+
+        <div>
+          <div class="shop__bar">
+            <p class="shop__count" aria-live="polite" data-count-label>Memuat katalog…</p>
+            <div class="shop__actions">
+              <button class="reset-chip" type="button" data-f-reset data-f-reset-chip hidden>
+                <svg class="ico" aria-hidden="true"><use href="#c-filter-x"/></svg>Reset filter
+              </button>
+              <button class="btn btn--line btn--sm btn--ic filter-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filter-toggle>
+                Filter<b class="fcount" data-filter-count hidden>0</b>
+                <span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-funnel"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <ul class="pgrid" data-grid></ul>
+          <div class="shop__empty" data-empty hidden>
+            <svg class="empty-art" viewBox="-24 -34 288 260" aria-hidden="true">
+              <g fill="none" stroke="var(--ink)" stroke-width="1.5"><circle cx="120" cy="96" r="122" stroke-opacity=".14"/><circle cx="120" cy="96" r="98" stroke-opacity=".2"/><circle cx="120" cy="96" r="74" fill="var(--kuning)" fill-opacity=".28" stroke-opacity=".26"/></g>
+              <g class="ea-cards" transform="translate(120 96) scale(.76) translate(-121.4 -88.5)">
+                <rect x="34" y="44" width="106" height="118" rx="14" fill="var(--daun)" transform="rotate(-9 87 103)"/>
+                <rect x="102" y="40" width="106" height="118" rx="14" fill="var(--tomat)" transform="rotate(10 155 99)"/>
+                <g transform="translate(64 18) rotate(3 56 80)">
+                  <rect x="0" y="-11" width="58" height="26" rx="8" fill="var(--panel)"/>
+                  <text x="9" y="5" font-size="11.5" fill="var(--kuning)">Kosong</text>
+                  <rect x="0" y="12" width="112" height="140" rx="14" fill="var(--panel)"/>
+                  <rect x="12" y="28" width="58" height="7" rx="3.5" fill="var(--on-panel)" fill-opacity=".55"/>
+                  <text x="11" y="67" font-size="30" fill="var(--on-panel)">0</text>
+                  <rect x="74" y="59" width="26" height="5" rx="2.5" fill="var(--on-panel)" fill-opacity=".4"/>
+                  <path d="M12 80h88" stroke="var(--on-panel)" stroke-opacity=".18"/>
+                  <g fill="var(--kuning)"><circle cx="16" cy="92" r="3"/><circle cx="16" cy="104" r="3"/><circle cx="16" cy="116" r="3"/></g>
+                  <g fill="var(--on-panel)" fill-opacity=".35"><rect x="24" y="89.5" width="52" height="5" rx="2.5"/><rect x="24" y="101.5" width="40" height="5" rx="2.5"/><rect x="24" y="113.5" width="46" height="5" rx="2.5"/></g>
+                  <rect x="12" y="128" width="60" height="16" rx="8" fill="var(--kuning)"/><circle cx="63" cy="136" r="2.5" fill="#1c1a14"/>
+                </g>
+              </g>
+            </svg>
+            <p class="shop__empty-t">Belum ada item yang cocok dengan filter ini.</p>
+            <p class="shop__empty-d">Coba kurangi pilihan sektor atau kata kunci, atau klik tombol <b>Reset filter</b> untuk menampilkan seluruh katalog PT AGM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PORTOFOLIO: ARCHED PLATES -->
+  <section class="season" id="portofolio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--pink)">Portofolio &amp; Cakupan</span>
+          <h2 class="h2" data-split>Lima contoh eksekusi lapangan.</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Cuplikan layanan lintas sektor yang nantinya dapat diperbarui langsung oleh Admin PT AGM melalui Dashboard CMS tanpa edit kode.</p>
+        </div>
+      </div>
+      <ul class="plates" data-plates>
+        <li class="plate tone-4">
+          <figure class="plate__card">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=520&q=75" alt="Suplai kopi Arabika dan Robusta" loading="lazy">
+            <span class="plate__wash"></span>
+            <figcaption class="plate__cap"><p class="plate__name">Suplai Kopi B2B</p><p class="plate__count">Arabika &amp; Robusta bahan baku</p></figcaption>
+          </figure>
+        </li>
+        <li class="plate tone-2">
+          <figure class="plate__card">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=520&q=75" alt="Pengadaan barang instansi" loading="lazy">
+            <span class="plate__wash"></span>
+            <figcaption class="plate__cap"><p class="plate__name">Pengadaan B2G</p><p class="plate__count">Barang &amp; jasa instansi resmi</p></figcaption>
+          </figure>
+        </li>
+        <li class="plate tone-3">
+          <figure class="plate__card">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=520&q=75" alt="Penyelenggaraan event profesional" loading="lazy">
+            <span class="plate__wash"></span>
+            <figcaption class="plate__cap"><p class="plate__name">Event Korporasi</p><p class="plate__count">Seminar &amp; seremonial terpadu</p></figcaption>
+          </figure>
+        </li>
+        <li class="plate tone-1">
+          <figure class="plate__card">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=520&q=75" alt="Rental kendaraan operasional" loading="lazy">
+            <span class="plate__wash"></span>
+            <figcaption class="plate__cap"><p class="plate__name">Armada Operasional</p><p class="plate__count">Rental kendaraan harian &amp; kontrak</p></figcaption>
+          </figure>
+        </li>
+        <li class="plate tone-5">
+          <figure class="plate__card">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=520&q=75" alt="Rental peralatan khusus" loading="lazy">
+            <span class="plate__wash"></span>
+            <figcaption class="plate__cap"><p class="plate__name">Peralatan Khusus</p><p class="plate__count">Dukungan teknis proyek &amp; acara</p></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. KOMITMEN MUTU: DOT-TO-DARK-PANEL FLOOD + ACCORDION -->
+  <section class="promise" id="komitmen">
+    <div class="pr-track">
+      <div class="pr-stage" data-pr>
+        <div class="pr-layer pr-light">
+          <span class="tag" style="--t:var(--kuning)">Standar Layanan PT AGM</span>
+          <h2 class="pr-title">Kepercayaan dibangun lewat ketepatan<span class="stop" aria-hidden="true"></span></h2>
+          <p class="pr-lede">Empat prinsip operasional yang kami pegang untuk setiap pengadaan swasta, instansi pemerintah, event, rental, dan distribusi kopi.</p>
+        </div>
+        <div class="pr-layer pr-dark" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="pr-body" data-accordion>
+      <span class="grain" aria-hidden="true" style="opacity:.06"></span>
+      <div class="acc-item is-open">
+        <button class="acc-btn" type="button" aria-expanded="true"><span class="acc-num">01</span><span class="acc-name">Kopi Arabika &amp; Robusta terkurasi</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Tersedia dalam bentuk bahan baku (green bean &amp; roasted bean) maupun bahan jadi siap seduh, melalui sortasi kadar air dan mutu konsisten agar mitra kedai, hotel, maupun distributor mendapatkan pasokan stabil sepanjang tahun.</p><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=75" alt="Kontrol kualitas kopi Arabika dan Robusta" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-name">Administrasi rapi untuk swasta &amp; pemerintah</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Setiap transaksi pengadaan dilengkapi dokumen resmi: surat penawaran, rincian spesifikasi, berita acara serah terima, dan invoice ber-QR verifikasi keaslian dari sistem PT Amin Group Mandiri.</p><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=75" alt="Dokumen penawaran dan pengadaan resmi" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-name">Armada &amp; peralatan khusus siap operasi</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Seluruh kendaraan operasional dan peralatan khusus melewati pemeriksaan kelayakan berkala sebelum pengiriman, meminimalkan risiko hambatan di lokasi proyek maupun acara.</p><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=75" alt="Armada kendaraan rental terawat" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-name">Eksekusi event tepat jadwal &amp; terukur</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Dari perencanaan konsep, teknis produksi, hingga penutupan acara, tim lapangan kami bekerja mengikuti timeline tertulis agar acara korporasi maupun instansi berjalan tertib dan berkesan.</p><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=75" alt="Persiapan panggung event profesional" loading="lazy"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ALUR KERJA TIMELINE -->
+  <section class="process" id="alur-kerja">
+    <div class="wrap">
+      <div class="process__head">
+        <div class="process__copy">
+          <span class="tag" style="--t:var(--langit)">Alur Pemesanan &amp; Pengadaan</span>
+          <h2 class="h2" data-split>Lima langkah dari penawaran hingga selesai.</h2>
+          <p class="lead">Proses transparan bagi pembeli kopi, klien rental, panitia event, maupun tim pengadaan swasta dan instansi pemerintah.</p>
+        </div>
+        <figure class="process__photo" data-mask>
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=75" alt="Diskusi perencanaan proyek bersama mitra" loading="lazy">
+        </figure>
+      </div>
+      <ol class="steps" data-steps>
+        <li class="step tone-2"><span class="step__dot"></span><span class="step__time">Tahap 01</span><h3 class="step__title">Kirim RFQ / Order</h3><p class="step__text">Pilih layanan di katalog atau isi formulir permintaan penawaran online.</p></li>
+        <li class="step tone-4"><span class="step__dot"></span><span class="step__time">Tahap 02</span><h3 class="step__title">Konsultasi &amp; Survei</h3><p class="step__text">Tim PT AGM mengonfirmasi spesifikasi, volume kopi, jadwal event, atau unit rental.</p></li>
+        <li class="step tone-3"><span class="step__dot"></span><span class="step__time">Tahap 03</span><h3 class="step__title">Penawaran Resmi PDF</h3><p class="step__text">Anda menerima surat penawaran resmi ber-QR verifikasi keaslian.</p></li>
+        <li class="step tone-6"><span class="step__dot"></span><span class="step__time">Tahap 04</span><h3 class="step__title">PO / Kontrak &amp; Eksekusi</h3><p class="step__text">Pengiriman barang/kopi, mobilisasi armada, atau produksi acara dimulai sesuai jadwal.</p></li>
+        <li class="step tone-1"><span class="step__dot"></span><span class="step__time">Tahap 05</span><h3 class="step__title">Serah Terima &amp; Invoice</h3><p class="step__text">Penerbitan berita acara dan invoice resmi tercatat aman di sistem kami.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 9. SKEMA KERJA SAMA + TOGGLE SWASTA VS PEMERINTAH -->
+  <section class="pricing" id="skema">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--ungu)">Skema Kerja Sama</span>
+          <h2 class="h2" data-split>Fleksibel untuk swasta maupun instansi.</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Pilih kategori mitra di bawah untuk melihat ringkasan cakupan layanan dan kelengkapan dokumennya.</p>
+          <div class="toggle" data-toggle role="group" aria-label="Pilih skema klien">
+            <button type="button" data-period="swasta" aria-pressed="true">Swasta &amp; Retail</button>
+            <button type="button" data-period="pemerintah" aria-pressed="false">Instansi Pemerintah</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans" data-fan>
+        <article class="plan tone-4">
+          <h3 class="plan__name">Suplai Kopi</h3>
+          <div class="plan__head"><span class="plan__num">Arabika &amp; Robusta</span></div>
+          <p class="plan__text" data-swasta="Pasokan rutin bahan baku dan bahan jadi untuk kafe, roastery, hotel, serta reseller." data-pemerintah="Pengadaan paket kopi bahan jadi, hampers resmi, dan konsumsi rapat instansi.">Pasokan rutin bahan baku dan bahan jadi untuk kafe, roastery, hotel, serta reseller.</p>
+          <ul class="plan__list">
+            <li data-swasta="Tersedia Green Bean, Roasted, &amp; Bubuk" data-pemerintah="Kemasan rapi siap konsumsi &amp; suvenir">Tersedia Green Bean, Roasted, &amp; Bubuk</li>
+            <li data-swasta="Pilihan Arabika &amp; Robusta terkurasi" data-pemerintah="Kelengkapan faktur &amp; invoice resmi">Pilihan Arabika &amp; Robusta terkurasi</li>
+            <li data-swasta="Pengiriman terjadwal mingguan / bulanan" data-pemerintah="Bisa sesuai jadwal kegiatan dinas">Pengiriman terjadwal mingguan / bulanan</li>
+          </ul>
+          <a href="#rfq" class="btn btn--ic" data-pick-sector="kopi">Minta penawaran<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </article>
+
+        <article class="plan plan--main">
+          <span class="plan__tab">Paling diminati</span>
+          <h3 class="plan__name">Terpadu Multi-Sektor</h3>
+          <div class="plan__head"><span class="plan__num">Pengadaan + Event</span></div>
+          <p class="plan__text" data-swasta="Solusi satu pintu untuk korporasi: pengadaan barang &amp; jasa, event perusahaan, plus rental armada." data-pemerintah="Dukungan menyeluruh kegiatan dinas: pengadaan barang/jasa, penyelenggaraan acara, dan kendaraan operasional.">Solusi satu pintu untuk korporasi: pengadaan barang &amp; jasa, event perusahaan, plus rental armada.</p>
+          <ul class="plan__list">
+            <li data-swasta="Satu penanggung jawab (PIC) proyek" data-pemerintah="Penawaran &amp; invoice ber-QR verifikasi">Satu penanggung jawab (PIC) proyek</li>
+            <li data-swasta="Integrasi barang, jasa, event, &amp; rental" data-pemerintah="Kepatuhan spesifikasi &amp; jadwal kerja">Integrasi barang, jasa, event, &amp; rental</li>
+            <li data-swasta="Skema pembayaran kontrak / termin PO" data-pemerintah="Berita acara serah terima lengkap">Skema pembayaran kontrak / termin PO</li>
+            <li data-swasta="Pelaporan progres transparan" data-pemerintah="Dukungan tim teknis di lokasi">Pelaporan progres transparan</li>
+          </ul>
+          <a href="#rfq" class="btn btn--ic" data-pick-sector="pengadaan">Diskusikan kebutuhan<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </article>
+
+        <article class="plan tone-1">
+          <h3 class="plan__name">Rental &amp; Peralatan</h3>
+          <div class="plan__head"><span class="plan__num">Harian / Kontrak</span></div>
+          <p class="plan__text" data-swasta="Sewa kendaraan operasional/VIP dan peralatan khusus proyek tanpa beban biaya perawatan aset." data-pemerintah="Dukungan kendaraan kunjungan kerja dan penyewaan peralatan khusus kegiatan resmi instansi.">Sewa kendaraan operasional/VIP dan peralatan khusus proyek tanpa beban biaya perawatan aset.</p>
+          <ul class="plan__list">
+            <li data-swasta="Pilihan mobil MPV, SUV, &amp; kendaraan VIP" data-pemerintah="Unit bersih dengan pengemudi berpengalaman">Pilihan mobil MPV, SUV, &amp; kendaraan VIP</li>
+            <li data-swasta="Peralatan khusus event &amp; lapangan" data-pemerintah="Peralatan siap pakai + operator teknis">Peralatan khusus event &amp; lapangan</li>
+            <li data-swasta="Inspeksi rutin &amp; dukungan cepat" data-pemerintah="Administrasi sewa tertib &amp; resmi">Inspeksi rutin &amp; dukungan cepat</li>
+          </ul>
+          <a href="#rfq" class="btn btn--ic" data-pick-sector="rental">Cek ketersediaan<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. TESTIMONI MITRA (PLACEHOLDER SIAP EDIT DI CMS ADMIN) -->
+  <section class="voices" id="mitra">
+    <div class="wrap voices__lead">
+      <span class="tag" style="--t:var(--daun)">Ulasan &amp; Apresiasi Mitra</span>
+      <blockquote class="voices__quote" data-ink>“Kerja sama dengan PT. Amin Group Mandiri memudahkan kami karena pengadaan barang, dukungan armada, hingga konsumsi kopi untuk acara dapat ditangani satu tim yang responsif.”</blockquote>
+      <p class="voices__who"><span class="voices__avatar" aria-hidden="true">KM</span><span><b>Contoh Apresiasi Mitra Korporasi</b> · dapat diubah langsung melalui Dashboard Admin</span></p>
+    </div>
+    <div class="voices__row" data-marquee>
+      <ul class="voices__track">
+        <li class="review tone-4"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Kualitas biji kopi Arabika dan Robusta konsisten dari pengiriman pertama. Sangat membantu menjaga standar seduhan kedai kami.</p><div class="review__who"><span class="review__init">RK</span><span><b>Mitra Kedai &amp; Roastery</b>Lini Supplier Kopi</span></div></li>
+        <li class="review tone-2"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Dokumen penawaran dan pengadaan tersusun rapi, pengiriman barang sesuai spesifikasi dan jadwal serah terima yang disepakati.</p><div class="review__who"><span class="review__init">IP</span><span><b>Unit Pengadaan Mitra</b>Lini Barang &amp; Jasa</span></div></li>
+        <li class="review tone-3"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Tim produksi event sangat sigap dari persiapan hingga acara selesai. Tata panggung, audio, dan rundown berjalan lancar.</p><div class="review__who"><span class="review__init">EO</span><span><b>Panitia Acara Korporasi</b>Lini Event Profesional</span></div></li>
+        <li class="review tone-1"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Unit kendaraan operasional bersih, terawat, dan tepat waktu saat penjemputan tamu. Proses perpanjangan sewa juga praktis.</p><div class="review__who"><span class="review__init">AR</span><span><b>Divisi Umum &amp; Operasional</b>Lini Rental Armada</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq__in">
+      <div class="faq__head">
+        <span class="tag" style="--t:var(--tomat)">Tanya Jawab</span>
+        <h2 class="h2" data-split>Yang sering ditanyakan mitra.</h2>
+        <p class="lead">Masih ada pertanyaan soal pengadaan, jadwal event, rental, atau pembelian kopi? Kirim langsung lewat formulir di bawah.</p>
+      </div>
+      <div data-rules>
+        <details class="qa"><summary>Apakah PT. Amin Group Mandiri melayani pengadaan instansi pemerintah?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Ya. PT AGM melayani penjualan barang dan jasa, penyelenggaraan event, serta penyewaan kendaraan dan peralatan khusus untuk sektor swasta maupun instansi pemerintah dengan dukungan surat penawaran dan invoice resmi.</p></details>
+        <details class="qa"><summary>Kopi Arabika &amp; Robusta tersedia dalam bentuk apa saja?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Kami menyuplai kopi Arabika dan Robusta baik dalam bentuk bahan baku (green bean dan roasted bean) untuk roastery/kafe/distributor, maupun bahan jadi (kopi bubuk/kemasan siap seduh) untuk kantor, hotel, dan retail.</p></details>
+        <details class="qa"><summary>Bagaimana sistem sewa kendaraan operasional dan peralatan khusus?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Penyewaan dapat dilakukan harian, mingguan, per proyek/event, maupun kontrak bulanan perusahaan, dengan opsi pengemudi atau operator teknis sesuai kebutuhan.</p></details>
+        <details class="qa"><summary>Apakah surat penawaran dan invoice bisa diverifikasi keasliannya?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Ya. Setiap dokumen penawaran dan invoice yang diterbitkan sistem PT AGM dilengkapi kode QR verifikasi digital agar bagian keuangan atau pengadaan mitra dapat memastikan keaslian dokumen.</p></details>
+        <details class="qa"><summary>Berapa lama respon permintaan penawaran (RFQ)?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Setelah formulir RFQ dikirim, Anda langsung menerima nomor tiket otomatis dan tautan WhatsApp untuk konfirmasi cepat. Tim kami menindaklanjuti pada hari kerja yang sama.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. KONTAK & FORM RFQ / ORDER / BOOKING -->
+  <section class="sapa" id="rfq">
+    <div class="wrap sapa__in">
+      <div class="sapa__copy">
+        <span class="tag" style="--t:var(--kuning)">Hubungi &amp; Minta Penawaran</span>
+        <h2 class="sapa__title" data-split>Siap bekerja sama dengan tim Anda.</h2>
+        <p class="lead">Sampaikan kebutuhan pengadaan barang &amp; jasa, event, rental kendaraan/peralatan khusus, atau suplai kopi Arabika &amp; Robusta Anda.</p>
+        <dl class="sapa__list">
+          <div><dt>Kantor Pusat</dt><dd data-cms="alamat">Jl. Contoh Bisnis Mandiri No. 10, Indonesia</dd></div>
+          <div><dt>Jam Operasional</dt><dd data-cms="jamOperasional">Senin – Sabtu, 08.00 – 17.00 WITA</dd></div>
+          <div><dt>Email Resmi</dt><dd data-cms="email">halo@amingroupmandiri.co.id</dd></div>
+          <div><dt>WhatsApp Bisnis</dt><dd data-cms="whatsappDisplay">+62 812-0000-0000</dd></div>
+          <div style="grid-column:1/-1"><dt>Legalitas &amp; Kepatuhan</dt><dd data-cms="legalitas">NIB: 0000000000000 · Siap Pengadaan B2B &amp; B2G</dd></div>
+        </dl>
+        <figure class="sapa__photo" data-mask>
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=75" alt="Ruang rapat dan layanan klien PT Amin Group Mandiri" loading="lazy">
+        </figure>
+      </div>
+
+      <form class="sapa-card" data-rfq novalidate>
+        <h3>Formulir Permintaan Penawaran (RFQ)</h3>
+        <p class="sapa-card__sub">Tercatat otomatis dengan nomor tiket + opsi lanjut cepat ke WhatsApp Admin.</p>
+        <input type="text" name="_hp" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Kosongkan bidang ini">
+        <div class="row2">
+          <label class="field">Nama Lengkap<input name="nama" required autocomplete="name" placeholder="Nama penanggung jawab"></label>
+          <label class="field">Perusahaan / Instansi<input name="instansi" required placeholder="PT / Dinas / Kafe / Pribadi"></label>
+        </div>
+        <div class="row2">
+          <label class="field">Nomor WhatsApp<input name="telepon" type="tel" required autocomplete="tel" placeholder="0812-xxxx-xxxx"></label>
+          <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="nama@instansi.go.id"></label>
+        </div>
+        <div class="row2">
+          <label class="field">Lini Bisnis
+            <select name="sektor" required>
+              <option value="">Pilih lini bisnis</option>
+              <option value="kopi">Supplier Kopi Arabika &amp; Robusta</option>
+              <option value="pengadaan">Penjualan Barang &amp; Jasa</option>
+              <option value="event">Penyelenggaraan Event Profesional</option>
+              <option value="rental">Rental Peralatan Khusus &amp; Kendaraan</option>
+            </select>
+          </label>
+          <label class="field">Kategori Klien
+            <select name="jenisKlien" required>
+              <option value="">Pilih kategori</option>
+              <option value="Swasta / Korporasi">Swasta / Korporasi</option>
+              <option value="Instansi Pemerintah">Instansi Pemerintah</option>
+              <option value="UMKM / Kafe / Reseller">UMKM / Kafe / Reseller</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Produk / Layanan Terkait<input name="item" placeholder="Contoh: Kopi Arabika Green Bean 50 kg / Rental Innova + Genset"></label>
+        <label class="field">Rincian Kebutuhan &amp; Jadwal<textarea name="detail" rows="3" required placeholder="Tuliskan perkiraan volume, lokasi, tanggal pelaksanaan/pengiriman, atau spesifikasi khusus…"></textarea></label>
+        <div class="form-actions">
+          <button class="btn btn--ic" type="submit" data-submit-btn><span data-submit-label>Kirim Permintaan</span><span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+        </div>
+        <p class="form-status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="grain" aria-hidden="true" style="opacity:.07"></span>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="foot__top">
+      <div>
+        <p class="foot__title">Mitra multi-sektor &amp; supplier kopi terpercaya untuk swasta dan pemerintah.</p>
+        <a href="#rfq" class="btn btn--ic">Ajukan penawaran<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="foot__cols">
+        <div>
+          <h3>Lini Bisnis</h3>
+          <ul>
+            <li><a href="#lini-bisnis">Supplier Kopi Arabika &amp; Robusta</a></li>
+            <li><a href="#lini-bisnis">Penjualan Barang &amp; Jasa</a></li>
+            <li><a href="#lini-bisnis">Event Profesional</a></li>
+            <li><a href="#lini-bisnis">Rental Alat &amp; Kendaraan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Perusahaan</h3>
+          <ul>
+            <li><a href="#tentang">Profil PT AGM</a></li>
+            <li><a href="#katalog">Katalog Layanan</a></li>
+            <li><a href="#portofolio">Portofolio Proyek</a></li>
+            <li><a href="#komitmen">Standar Mutu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Akses &amp; Bantuan</h3>
+          <ul>
+            <li><a href="#alur-kerja">Alur Kerja Sama</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#rfq">Form Penawaran (RFQ)</a></li>
+            <li><a href="verify.html">Verifikasi Dokumen QR</a></li>
+            <li><a href="admin.html">Portal Admin</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="wordmark" data-wordmark aria-label="PT AMIN GROUP">PT AMIN GROUP</p>
+    <div class="foot__base">
+      <span>© 2026 PT. Amin Group Mandiri (PT AGM). Hak cipta dilindungi.</span>
+      <a href="#top">Kembali ke atas ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/config.js"></script>
+<script src="./assets/gas-client.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const root=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+let lenis=null;
+
+/* ---------- theme toggle with radial View Transitions API ---------- */
+const themeBtns=$$('[data-set-theme]');
+const paintTheme=t=>{root.dataset.theme=t;themeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===t));try{localStorage.setItem('agm-theme',t)}catch(e){}};
+paintTheme(root.dataset.theme);
+themeBtns.forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.setTheme;if(t===root.dataset.theme)return;
+  if(!document.startViewTransition||!root.classList.contains('motion')){paintTheme(t);return}
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(()=>paintTheme(t)).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'}));
+}));
+
+/* ---------- smart-hide header & mobile drawer ---------- */
+const hdr=$('[data-hdr]'),menu=$('.menu-btn');
+const setMenu=o=>{hdr.classList.toggle('is-open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Tutup menu':'Buka menu')};
+matchMedia('(max-width: 1100px)').addEventListener('change',()=>setMenu(false));
+let rzT;addEventListener('resize',()=>{root.classList.add('is-resizing');void root.offsetWidth;clearTimeout(rzT);rzT=setTimeout(()=>root.classList.remove('is-resizing'),150)},{passive:true});
+menu.addEventListener('click',()=>setMenu(!hdr.classList.contains('is-open')));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+let lastY=scrollY,tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;hdr.classList.toggle('is-solid',y>10);if(y<90||hdr.classList.contains('is-open'))hdr.classList.remove('is-hidden');else if(y>lastY+2)hdr.classList.add('is-hidden');else if(y<lastY-2)hdr.classList.remove('is-hidden');lastY=y})},{passive:true});
+
+/* ---------- accordion (komitmen mutu: manual toggle + helper untuk scroll-driven) ---------- */
+const setAccordionItem=(acc,target,open)=>{
+  $$('.acc-item',acc).forEach(o=>{
+    const on=o===target?open:false;
+    o.classList.toggle('is-open',on);
+    const b=$('.acc-btn',o);if(b)b.setAttribute('aria-expanded',String(on));
+  });
+};
+$$('[data-accordion]').forEach(acc=>acc.addEventListener('click',e=>{
+  const btn=e.target.closest('.acc-btn');if(!btn)return;
+  const item=btn.parentElement,open=!item.classList.contains('is-open');
+  acc._manualUntil=Date.now()+1200;
+  setAccordionItem(acc,item,open);
+  if(window.ScrollTrigger&&acc.dataset.scrollPinned!=='1')setTimeout(()=>ScrollTrigger.refresh(),520);
+}));
+
+/* ---------- skema kerja sama toggle (swasta / pemerintah) ---------- */
+$$('[data-toggle]').forEach(g=>{const sec=g.closest('section'),btns=$$('[data-period]',g);btns.forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.period;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const els=$$('[data-'+p+']',sec);els.forEach(el=>el.textContent=el.dataset[p]);
+  if(window.gsap&&root.classList.contains('motion'))gsap.fromTo(els,{yPercent:40,opacity:0},{yPercent:0,opacity:1,duration:.5,ease:'power3.out',stagger:.025});
+}))});
+
+/* ---------- katalog 4 sektor PT. Amin Group Mandiri (pure DOM construction, zero HTML sinks) ---------- */
+const SVG_NS='http://www.w3.org/2000/svg';
+const svgUse=(id,cls='i')=>{const s=document.createElementNS(SVG_NS,'svg');s.setAttribute('class',cls);const u=document.createElementNS(SVG_NS,'use');u.setAttribute('href','#'+id);s.append(u);return s};
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const CAT_IC={kopi:'c-kopi',pengadaan:'c-pengadaan',event:'c-event',rental:'c-rental'};
+const chipIc=n=>{const sp=el('span','chip__ic');sp.setAttribute('aria-hidden','true');sp.append(svgUse(n,'ico'));return sp};
+const CATS={
+  kopi:['Kopi Arabika & Robusta','var(--kuning)'],
+  pengadaan:['Barang & Jasa','var(--langit)'],
+  event:['Event Profesional','var(--daun)'],
+  rental:['Rental & Alat Khusus','var(--tomat)']
+};
+const TAGS={
+  baku:['Bahan Baku','var(--daun)'],
+  jadi:['Bahan Jadi','var(--kuning)'],
+  b2g:['Swasta & Pemerintah','var(--langit)'],
+  unggulan:['Unggulan','var(--tomat)']
+};
+const buildTag=t=>{
+  const wrap=el('span','ptag');
+  const ic=el('span','ptag__ic');ic.style.setProperty('--t',TAGS[t][1]);ic.setAttribute('aria-hidden','true');
+  ic.append(svgUse('t-'+t,'ico'));
+  wrap.append(ic,document.createTextNode(TAGS[t][0]));
+  return wrap;
+};
+
+let CATALOG=[
+  {id:'kopi-arabika-green',name:'Kopi Arabika Green Bean',cat:'kopi',img:'1447933601403-0c6688de566e',desc:'Biji kopi mentah Arabika sortasi grade pilihan untuk roastery, industri, dan distributor.',price:'Hubungi / kg',unit:'Bahan baku · MOQ fleksibel',tags:['baku','unggulan']},
+  {id:'kopi-robusta-green',name:'Kopi Robusta Green Bean',cat:'kopi',img:'1559056199-641a0ac8b55e',desc:'Biji mentah Robusta berkarakter tebal dan stabil untuk pasokan grosir dan pabrik kopi.',price:'Hubungi / kg',unit:'Bahan baku · Siap kontrak',tags:['baku']},
+  {id:'kopi-arabika-roast',name:'Arabika & Robusta Roasted Bean',cat:'kopi',img:'1495474472287-4d71bcdd2085',desc:'Biji kopi sangrai segar profil medium hingga dark untuk kafe, hotel, dan restoran.',price:'Rp 145.000+',unit:'per kg · Kemasan valve',tags:['baku','unggulan']},
+  {id:'kopi-bubuk-jadi',name:'Kopi Bubuk & Kemasan Siap Seduh',cat:'kopi',img:'1514432324607-a09d9b4aefdd',desc:'Produk kopi bahan jadi Arabika & Robusta siap seduh untuk kantor, instansi, dan retail.',price:'Rp 65.000+',unit:'per pack · Siap distribusi',tags:['jadi','b2g']},
+  {id:'pengadaan-kantor',name:'Pengadaan ATK & Perangkat Kantor',cat:'pengadaan',img:'1454165804606-c3d57bc86b40',desc:'Suplai perlengkapan kantor, perangkat kerja, dan kebutuhan rutin swasta maupun dinas.',price:'Sesuai RAB',unit:'Dokumen & invoice resmi',tags:['b2g','unggulan']},
+  {id:'pengadaan-proyek',name:'Penjualan Barang Operasional Proyek',cat:'pengadaan',img:'1586528116311-ad8dd3c8310d',desc:'Pengadaan material dan perlengkapan operasional sesuai spesifikasi tender atau PO.',price:'Sesuai RAB',unit:'Skema B2B & B2G',tags:['b2g']},
+  {id:'jasa-dukungan',name:'Layanan Jasa & Dukungan Teknis',cat:'pengadaan',img:'1497366216548-37526070297c',desc:'Jasa pendukung operasional perusahaan dan instansi dengan jadwal kerja terukur.',price:'Kontrak / Proyek',unit:'Tim profesional',tags:['b2g']},
+  {id:'event-seminar',name:'Event Seminar & Rapat Kerja Instansi',cat:'event',img:'1540575467063-178a50c2df87',desc:'Penyelenggaraan rapat kerja, forum resmi, dan seminar lengkap dengan tata panggung & audio.',price:'Paket Custom',unit:'End-to-end event organizer',tags:['b2g','unggulan']},
+  {id:'event-korporasi',name:'Corporate Gathering & Pameran',cat:'event',img:'1511578314322-379afb476865',desc:'Konsep acara, booth pameran, produksi visual, lighting, dan dokumentasi profesional.',price:'Paket Custom',unit:'Swasta & Korporasi',tags:['unggulan']},
+  {id:'rental-kendaraan',name:'Rental Kendaraan Operasional (MPV/SUV)',cat:'rental',img:'1549317661-bd32c8ce0db2',desc:'Armada operasional terawat untuk mobilitas proyek, kunjungan dinas, dan korporasi.',price:'Harian / Bulanan',unit:'Opsi lepas kunci / driver',tags:['b2g','unggulan']},
+  {id:'rental-vip',name:'Rental Kendaraan VIP & Tamu Resmi',cat:'rental',img:'1533473359331-0135ef1b58bf',desc:'Unit eksekutif bersih dengan pengemudi berpengalaman untuk tamu VIP dan acara resmi.',price:'Harian / Event',unit:'Termasuk pengemudi',tags:['b2g']},
+  {id:'rental-alat-khusus',name:'Rental Peralatan Khusus Proyek & Event',cat:'rental',img:'1504307651254-35680f356dfd',desc:'Penyewaan genset, perlengkapan teknis lapangan, tenda rigging, dan peralatan khusus lainnya.',price:'Harian / Proyek',unit:'Siap pasang + teknisi',tags:['b2g']}
+];
+
+const imgUrl=(id,w=480)=>/^https?:\/\//i.test(String(id||''))?String(id):`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const stRefresh=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>{if(window.ScrollTrigger&&root.classList.contains('motion'))ScrollTrigger.refresh()},200)}})();
+
+/* ---------- filters & prefill RFQ ---------- */
+const F0=()=>({q:'',cats:new Set(),tags:new Set()});
+let F=F0();
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const applyFilters=(list,f)=>{const q=norm(f.q.trim());
+  return list.filter(p=>(!q||norm(p.name+' '+p.desc+' '+CATS[p.cat][0]).includes(q))&&(!f.cats.size||f.cats.has(p.cat))&&[...f.tags].every(t=>p.tags.includes(t)))};
+const grid=$('[data-grid]');
+const buildCard=p=>{
+  const li=el('li','pcard');li.style.setProperty('--t',CATS[p.cat][1]);
+  const media=el('div','pcard__media');
+  const img=el('img');img.src=imgUrl(p.img);img.alt=p.name;img.loading='lazy';img.width=480;img.height=360;
+  const tags=el('div','pcard__tags');p.tags.forEach(t=>tags.append(buildTag(t)));
+  media.append(img,tags);
+  const body=el('div','pcard__body');
+  body.append(el('p','pcard__cat',CATS[p.cat][0]),el('h3','pcard__name',p.name),el('p','pcard__unit',p.desc));
+  const foot=el('div','pcard__foot');
+  const price=el('div','pcard__price',p.price);price.append(el('small','',p.unit));
+  const btn=el('button','btn btn--xs btn--ic');btn.type='button';btn.dataset.orderItem=p.name;btn.dataset.orderCat=p.cat;
+  const bic=el('span','btn__ic');bic.setAttribute('aria-hidden','true');bic.append(svgUse('i-arrow','i'));
+  btn.append(document.createTextNode('Penawaran'),bic);
+  foot.append(price,btn);body.append(foot);li.append(media,body);
+  return li;
+};
+const renderGrid=()=>{const list=applyFilters(CATALOG,F),has=list.length>0;
+  grid.replaceChildren(...(has?list.map(buildCard):[]));grid.hidden=!has;$('[data-empty]').hidden=has;
+  $('[data-count-label]').textContent=`Menampilkan ${list.length} dari ${CATALOG.length} produk & layanan`;
+  const active=F.cats.size+F.tags.size+(F.q.trim()?1:0);$('[data-f-reset-ic]').disabled=!active;$$('[data-f-reset-chip]').forEach(c=>c.hidden=!active);$$('[data-reset-n]').forEach(n=>n.textContent=active);$('[data-f-reset-ic]').setAttribute('aria-label',active?`Reset ${active} filter`:'Reset filter');const fc=$('[data-filter-count]');if(fc.textContent!==String(active)){fc.textContent=active;fc.classList.remove('pop');void fc.offsetWidth;fc.classList.add('pop')}fc.hidden=!active;$('[data-filter-toggle]').setAttribute('aria-label',active?`Filter, ${active} aktif`:'Filter');
+  if(window.gsap&&root.classList.contains('motion')&&has)gsap.from(grid.children,{opacity:0,y:16,duration:.4,stagger:.03,ease:'power2.out',clearProps:'opacity,transform'});
+  stRefresh()};
+
+/* custom select */
+const enhanceSelect=sel=>{if(sel.dataset.cs)return;sel.dataset.cs='1';sel.classList.add('sr');sel.tabIndex=-1;
+  const wrap=el('div','cs'),btn=el('button','cs__btn'),list=el('ul','cs__list'),id='cs-'+(sel.name||'sel')+'-'+Math.random().toString(36).slice(2,6);
+  sel.after(wrap);btn.type='button';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);
+  list.id=id;list.setAttribute('role','listbox');list.hidden=true;wrap.append(btn,sel,list);
+  let act=-1;
+  const paint=()=>{
+    const o=sel.options[sel.selectedIndex];
+    const valSpan=el('span','cs__val'+(o&&o.value?'':' is-ph'),o?o.text:'');
+    const chev=el('span','cs__chev');chev.setAttribute('aria-hidden','true');chev.append(svgUse('i-chev','i'));
+    btn.replaceChildren(valSpan,chev);
+    const opts=[...sel.options].map((opt,i)=>{
+      const li=el('li','cs__opt'+(i===act?' is-active':''),opt.text);
+      li.setAttribute('role','option');li.id=id+'-'+i;li.dataset.i=String(i);li.setAttribute('aria-selected',String(i===sel.selectedIndex));
+      return li;
+    });
+    list.replaceChildren(...opts);
+    if(act>=0)btn.setAttribute('aria-activedescendant',id+'-'+act);else btn.removeAttribute('aria-activedescendant');
+  };
+  const open=o=>{list.hidden=!o;wrap.classList.toggle('is-open',o);btn.setAttribute('aria-expanded',o);act=o?Math.max(0,sel.selectedIndex):-1;paint();if(o&&list.children[act])list.children[act].scrollIntoView({block:'nearest'})};
+  const choose=i=>{sel.selectedIndex=i;wrap.classList.remove('is-invalid');sel.dispatchEvent(new Event('change',{bubbles:true}));open(false);btn.focus()};
+  btn.addEventListener('click',()=>open(list.hidden));
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{e.preventDefault();const li=e.target.closest('[data-i]');if(li)choose(+li.dataset.i)});
+  btn.addEventListener('keydown',e=>{const n=sel.options.length;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)return open(true);act=(act+(e.key==='ArrowDown'?1:-1)+n)%n;paint();list.children[act].scrollIntoView({block:'nearest'})}
+    else if((e.key==='Enter'||e.key===' ')&&!list.hidden){e.preventDefault();choose(act)}
+    else if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();open(false)}});
+  btn.addEventListener('blur',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))open(false)},120));
+  sel.addEventListener('invalid',()=>wrap.classList.add('is-invalid'));
+  sel._paint=paint;paint()};
+
+const syncFilterUI=()=>{$$('[data-cat]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat?F.cats.has(c.dataset.cat):!F.cats.size));
+  $$('[data-f-tag]').forEach(c=>c.checked=F.tags.has(c.value));$('[data-f-q]').value=F.q};
+let qT;$('[data-f-q]').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value;renderGrid()},150)});
+$('[data-f-cats]').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;const k=c.dataset.cat;if(!k)F.cats.clear();else F.cats.has(k)?F.cats.delete(k):F.cats.add(k);syncFilterUI();renderGrid()});
+$$('[data-f-tag]').forEach(c=>c.addEventListener('change',()=>{c.checked?F.tags.add(c.value):F.tags.delete(c.value);renderGrid()}));
+$$('[data-f-reset]').forEach(b=>b.addEventListener('click',()=>{F=F0();syncFilterUI();renderGrid();if(b.disabled||b.hidden)$('[data-f-q]').focus({preventScroll:true})}));
+
+/* bottom sheet filters on tablet/mobile */
+const fToggle=$('[data-filter-toggle]'),fPanel=$('#filters'),fScrim=$('[data-sheet-scrim]'),sheetMQ=matchMedia('(max-width: 900px)');
+const setSheet=o=>{const sheet=o&&sheetMQ.matches;fPanel.classList.toggle('is-open',o);fScrim.classList.toggle('is-open',o);fToggle.setAttribute('aria-expanded',o);root.classList.toggle('sheet-open',sheet);
+  if(lenis)sheet?lenis.stop():lenis.start();
+  if(o)setTimeout(()=>{const c=$('[data-cat]',fPanel);if(c)c.focus({preventScroll:true})},80);else if(fPanel.contains(document.activeElement))fToggle.focus({preventScroll:true})};
+fToggle.addEventListener('click',()=>setSheet(!fPanel.classList.contains('is-open')));
+fScrim.addEventListener('click',()=>setSheet(false));
+$('[data-sheet-close]').addEventListener('click',()=>setSheet(false));
+fPanel.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+sheetMQ.addEventListener('change',()=>setSheet(false));
+
+const renderCategoryChips=()=>{
+  const counts={};CATALOG.forEach(p=>{if(CATS[p.cat])counts[p.cat]=(counts[p.cat]||0)+1});
+  const catFrag=document.createDocumentFragment();
+  const allBtn=el('button','chip chip--all');allBtn.type='button';allBtn.dataset.cat='';
+  allBtn.append(chipIc('c-all'),document.createTextNode('Semua '),el('small','',String(CATALOG.length)));
+  catFrag.append(allBtn);
+  Object.keys(CATS).forEach(c=>{
+    if(!counts[c])return;
+    const b=el('button','chip');b.type='button';b.dataset.cat=c;b.style.setProperty('--t',CATS[c][1]);
+    b.append(chipIc(CAT_IC[c]),document.createTextNode(CATS[c][0]+' '),el('small','',String(counts[c])));
+    catFrag.append(b);
+  });
+  $('[data-f-cats]').replaceChildren(catFrag);
+  syncFilterUI();
+};
+renderCategoryChips();renderGrid();
+
+/* ---------- Live GAS REST API Sync (SWR Bootstrap + Live RFQ Submit) ---------- */
+const cfg=window.AGM_CONFIG||{};
+const api=window.AgmGasClient?window.AgmGasClient.createGasClient(cfg.GAS_API_URL||''):null;
+let activeWhatsapp=String(cfg.FALLBACK_WHATSAPP||'6281200000000');
+
+const applyBootstrap=bundle=>{
+  if(!bundle||typeof bundle!=='object')return;
+  const p=bundle.pengaturan||{};
+  if(p.whatsapp)activeWhatsapp=String(p.whatsapp).replace(/[^\d]/g,'')||activeWhatsapp;
+  $$('[data-cms]').forEach(node=>{
+    const k=node.dataset.cms;
+    if(k&&p[k])node.textContent=p[k];
+  });
+  if(Array.isArray(bundle.katalog)&&bundle.katalog.length){
+    CATALOG=bundle.katalog.filter(x=>CATS[x.sektor]).map(x=>({
+      id:x.id,name:x.nama,cat:x.sektor,img:x.gambarUrl||'1447933601403-0c6688de566e',
+      desc:x.ringkasan,price:x.hargaLabel||'Hubungi kami',unit:x.satuan||x.subkategori||'',
+      tags:Array.isArray(x.tags)?x.tags.filter(t=>TAGS[t]):[]
+    }));
+    renderCategoryChips();renderGrid();
+  }
+  if(Array.isArray(bundle.portofolio)&&bundle.portofolio.length){
+    const plateNodes=$$('[data-plates] .plate');
+    bundle.portofolio.slice(0,plateNodes.length).forEach((item,idx)=>{
+      const li=plateNodes[idx];if(!li)return;
+      const img=$('img',li),nm=$('.plate__name',li),ct=$('.plate__count',li);
+      if(img&&item.gambarUrl){img.src=imgUrl(item.gambarUrl,520);img.alt=item.judul||''}
+      if(nm&&item.judul)nm.textContent=item.judul;
+      if(ct&&(item.ringkasan||item.klien))ct.textContent=item.ringkasan||item.klien;
+    });
+  }
+};
+if(api&&api.isConfigured()){
+  api.get('public.bootstrap',{},{swrKey:'bootstrap',onStale:applyBootstrap}).then(res=>{if(res&&res.ok)applyBootstrap(res.data)});
+}
+
+/* ---------- RFQ form (prefill + live GAS POST idempoten + fallback WhatsApp) ---------- */
+const rfq=$('[data-rfq]');$$('select',rfq).forEach(enhanceSelect);
+const submitBtn=$('[data-submit-btn]',rfq),submitLbl=$('[data-submit-label]',rfq);
+let pendingReqId='';
+const scrollToRfq=()=>{const elRfq=$('#rfq');if(lenis)lenis.scrollTo(elRfq,{offset:-hdr.offsetHeight,duration:1.1});else elRfq.scrollIntoView({behavior:'smooth'})};
+const prefillRfq=(sector,item)=>{
+  if(sector){const sel=rfq.sektor;sel.value=sector;if(sel._paint)sel._paint()}
+  if(item)rfq.item.value=item;
+  scrollToRfq();
+  setTimeout(()=>rfq.nama.focus({preventScroll:true}),600);
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-order-item]');if(!b)return;prefillRfq(b.dataset.orderCat,b.dataset.orderItem)});
+$$('[data-pick-sector]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();prefillRfq(a.dataset.pickSector,'')}));
+
+rfq.addEventListener('submit',async e=>{
+  e.preventDefault();const st=$('[data-status]',rfq);
+  if(!rfq.checkValidity()){rfq.reportValidity();return}
+  if(!pendingReqId)pendingReqId=window.AgmGasClient?window.AgmGasClient.newRequestId('RFQ'):'RFQ-'+Date.now();
+  const payload={
+    reqId:pendingReqId,
+    _hp:rfq._hp?rfq._hp.value:'',
+    namaPemohon:rfq.nama.value.trim(),
+    instansi:rfq.instansi.value.trim(),
+    jenisKlien:rfq.jenisKlien.value,
+    telepon:rfq.telepon.value.trim(),
+    email:rfq.email.value.trim(),
+    sektor:rfq.sektor.value,
+    itemTerkait:rfq.item.value.trim(),
+    detailKebutuhan:rfq.detail.value.trim()
+  };
+  const sektorTxt=rfq.sektor.options[rfq.sektor.selectedIndex]?.text||payload.sektor;
+  const fallbackWa=`https://wa.me/${activeWhatsapp}?text=${encodeURIComponent(`Halo PT. Amin Group Mandiri, saya ${payload.namaPemohon} dari ${payload.instansi} (${payload.jenisKlien}).\nLini Bisnis: ${sektorTxt}\nItem: ${payload.itemTerkait||'-'}\nDetail: ${payload.detailKebutuhan}`)}`;
+
+  if(!api||!api.isConfigured()){
+    const waLink=el('a','','Kirim langsung via WhatsApp ↗');waLink.href=fallbackWa;waLink.target='_blank';waLink.rel='noopener';
+    st.replaceChildren(document.createTextNode('Backend API belum dihubungkan di assets/config.js. '),waLink);
+    return;
+  }
+
+  submitBtn.disabled=true;submitLbl.textContent='Mengirim permintaan…';
+  st.textContent='Menyimpan permintaan Anda ke sistem PT. Amin Group Mandiri…';
+  const res=await api.post('public.rfq.create',payload,{idempotent:true});
+  submitBtn.disabled=false;submitLbl.textContent='Kirim Permintaan';
+
+  if(!res.ok){
+    const waLink=el('a','','Atau hubungi WhatsApp kami ↗');waLink.href=fallbackWa;waLink.target='_blank';waLink.rel='noopener';
+    st.replaceChildren(document.createTextNode(((res.error&&res.error.message)||'Gagal mengirim permintaan. Silakan coba lagi.')+' '),waLink);
+    return;
+  }
+  pendingReqId='';
+  const ticket=res.data.kodeTiket;
+  const waLink=el('a','','Lanjutkan konfirmasi via WhatsApp ↗');waLink.href=res.data.waUrl||fallbackWa;waLink.target='_blank';waLink.rel='noopener';
+  st.replaceChildren(document.createTextNode('Permintaan tersimpan dengan nomor tiket '),el('strong','',ticket),document.createTextNode('. '),waLink);
+  rfq.reset();$$('select',rfq).forEach(s=>s._paint&&s._paint());
+});
+
+/* ---------- layout helpers that work without motion ---------- */
+$$('.collage .look--plate img').forEach(img=>{const tint=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const k=d.length/4;img.parentElement.style.setProperty('--frame',`color-mix(in oklab,rgb(${Math.round(r/k)},${Math.round(g/k)},${Math.round(b/k)}) 80%,var(--bg))`)}catch(e){}};img.complete&&img.naturalWidth?tint():img.addEventListener('load',tint,{once:true})});
+$$('[data-folders]').forEach(b=>{const f=$$('.folder',b),n=f.length;f.forEach((x,i)=>{x.style.setProperty('--i',i);x.style.setProperty('--p',n>1?(i/(n-1)).toFixed(3):0)})});
+$$('.collage .look').forEach((c,i)=>{c.style.setProperty('--fd',(3.2+i%3*.7).toFixed(1)+'s');c.style.setProperty('--fdl',(-i*.6).toFixed(1)+'s');c.style.setProperty('--fa',(i%2?5:-5)+'px')});
+$$('[data-plates]').forEach(l=>{const it=[...l.children],c=(it.length-1)/2;it.forEach((li,i)=>li.style.setProperty('--arch',c?(1-Math.abs(i-c)/c).toFixed(3):0))});
+
+/* ---------- motion (GSAP 3.13 + ScrollTrigger + SplitText + Lenis) ---------- */
+if(!root.classList.contains('motion')||!window.gsap||!window.ScrollTrigger)return;
+gsap.registerPlugin(ScrollTrigger);if(window.SplitText)gsap.registerPlugin(SplitText);
+if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!lenis||a.hasAttribute('data-pick-sector'))return;const id=a.getAttribute('href');const t=id==='#top'?0:document.getElementById(id.slice(1));if(t==null)return;e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-hdrH(),duration:1.3})});
+const hdrH=()=>hdr.offsetHeight,fontsReady=document.fonts?document.fonts.ready:Promise.resolve();
+const safe=fn=>(...a)=>{try{fn(...a)}catch(err){console.error(err)}};
+const onEnter=(els,fn,margin='0px 0px -8% 0px')=>{if(!els.length)return;const io=new IntersectionObserver(en=>en.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);safe(fn)(x.target)}),{rootMargin:margin});els.forEach(el=>io.observe(el))};
+
+const reveals=$$('[data-reveal]');reveals.forEach(el=>{if(el.dataset.reveal==='stagger')[...el.children].forEach((k,i)=>k.style.setProperty('--d',i))});
+root.classList.add('rv');onEnter(reveals,el=>el.classList.add('is-in'));
+
+onEnter($$('[data-count]'),el=>{const n=+el.dataset.count,o={v:0};gsap.to(o,{v:n,duration:1.5,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('id-ID')})});
+
+if(window.SplitText){const sp=$$('[data-split]');gsap.set(sp,{opacity:0});fontsReady.then(()=>onEnter(sp,el=>SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>{gsap.set(el,{opacity:1});return gsap.from(s.lines,{yPercent:110,duration:1.1,ease:'power4.out',stagger:.09})}})))}
+
+const marks=$$('[data-mark]');gsap.set(marks,{backgroundSize:'0% 100%'});onEnter(marks,el=>gsap.to(el,{backgroundSize:'100% 100%',duration:.9,delay:.3,ease:'power2.inOut'}),'0px 0px -20% 0px');
+
+if(window.SplitText)fontsReady.then(()=>$$('[data-ink]').forEach(el=>{const s=SplitText.create(el,{type:'words'});gsap.fromTo(s.words,{opacity:.18},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 50%',scrub:true}})}));
+
+$$('[data-mask]').forEach(safe(el=>{const img=$('img',el);const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom 35%',scrub:true}});tl.fromTo(el,{clipPath:'inset(12% 8% 12% 8% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',duration:.55},0);if(img)tl.fromTo(img,{scale:1.25},{scale:1,duration:1},0)}));
+
+$$('.hero').forEach(safe(hero=>{
+  new IntersectionObserver(([en])=>hero.classList.toggle('is-still',!en.isIntersecting)).observe(hero);
+  const stage=$('.hero__stage',hero),flood=$('[data-flood]',hero),from=$('[data-flood-from]',hero),img=$('img',flood),text=$('.flood__text',flood),head=$('.hero__head',hero);
+  const startClip=()=>{const s=stage.getBoundingClientRect(),f=from.getBoundingClientRect(),r=parseFloat(getComputedStyle(from).borderTopLeftRadius)||16;return`inset(${(f.top-s.top).toFixed(1)}px ${(s.right-f.right).toFixed(1)}px ${(s.bottom-f.bottom).toFixed(1)}px ${(f.left-s.left).toFixed(1)}px round ${r}px)`};
+  const drift=el=>{const s=stage.getBoundingClientRect(),f=el.getBoundingClientRect();return(f.left+f.width/2-(s.left+s.width/2))/s.width};
+  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:.6,invalidateOnRefresh:true}});
+  tl.fromTo(flood,{clipPath:startClip},{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.55,ease:'power2.inOut'},0).fromTo(flood,{autoAlpha:0},{autoAlpha:1,duration:.06},0);
+  tl.fromTo(img,{scale:1.35},{scale:1,duration:.7,ease:'power1.out'},0);
+  tl.to(head,{yPercent:-40,opacity:0,duration:.35},0);
+  $$('.collage__col',hero).forEach(col=>{if(col.contains(from))return;tl.to(col,{x:()=>drift(col)*innerWidth*.5,y:()=>-Math.abs(drift(col))*innerHeight*.6,rotation:()=>drift(col)*14,duration:.55,ease:'power1.in'},0)});
+  [...text.children].forEach((el,i)=>tl.fromTo(el,{y:70,opacity:0},{y:0,opacity:1,duration:.22,ease:'power2.out'},.5+i*.06));
+  tl.to({},{duration:.2});
+}));
+
+$$('[data-marquee]').forEach(safe(row=>{const track=row.firstElementChild;[...track.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c)});track.classList.add('is-running');
+  const rev=row.hasAttribute('data-reverse');const tw=gsap.fromTo(track,{xPercent:rev?-50:0},{xPercent:rev?0:-50,ease:'none',repeat:-1,duration:Math.max(18,track.scrollWidth/2/45),paused:true});
+  let over=false,seen=false;const sync=()=>seen&&!over?tw.resume():tw.pause();
+  row.addEventListener('mouseenter',()=>{over=true;sync()});row.addEventListener('mouseleave',()=>{over=false;sync()});
+  ScrollTrigger.create({trigger:row,start:'top bottom',end:'bottom top',onToggle:s=>{seen=s.isActive;sync()}});
+  if(row.classList.contains('ticker'))gsap.to(track,{x:rev?120:-120,ease:'none',scrollTrigger:{trigger:row,start:'top bottom',end:'bottom top',scrub:true}});
+}));
+
+gsap.matchMedia().add('(min-width: 861px)',()=>{$$('[data-folders]').forEach(box=>{const it=$$('.folder',box);it.forEach((f,i)=>{const next=it[i+1];if(!next)return;
+  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:next,start:'top bottom',end:()=>'top '+(parseFloat(getComputedStyle(next).top)||0)+'px',scrub:true,invalidateOnRefresh:true}});
+  tl.to($('.folder__in',f),{scale:.95},0).to($('.folder__body',f),{'--dim':.35},0)})})});
+
+$$('[data-plates]').forEach(safe(list=>{const it=[...list.children],c=(it.length-1)/2;
+  const addTo=(li,tl,at)=>{const card=$('.plate__card',li),wash=$('.plate__wash',li),cap=$('.plate__cap',li),img=$('img',card);
+    tl.fromTo(wash,{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:()=>'inset('+(cap.offsetTop/card.offsetHeight*100).toFixed(2)+'% 0% 0% 0%)',duration:1,ease:'power2.inOut'},at);
+    tl.fromTo(img,{scale:1.2},{scale:1,duration:1.2,ease:'power1.out'},at)};
+  gsap.matchMedia().add({wide:'(min-width: 761px)',narrow:'(max-width: 760px)'},ctx=>{
+    if(ctx.conditions.wide){const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:list,start:'top 82%',end:'bottom 45%',scrub:.5,invalidateOnRefresh:true}});it.forEach((li,i)=>addTo(li,tl,c?(1-Math.abs(i-c)/c)*.7:0))}
+    else it.forEach(li=>addTo(li,gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:li,start:'top 90%',end:'top 35%',scrub:.5,invalidateOnRefresh:true}}),0));
+  });
+}));
+
+$$('[data-pr]').forEach(safe(stage=>{const light=$('.pr-light',stage),dark=$('.pr-dark',stage);[...light.children].forEach(c=>dark.appendChild(c.cloneNode(true)));
+  const dot=$('.stop',light);const rel=(el,anc)=>{let x=0,y=0;for(let n=el;n&&n!==anc;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}};
+  const geo=()=>{const w=stage.offsetWidth,h=stage.offsetHeight,p=rel(dot,stage),x=p.x+dot.offsetWidth/2,y=p.y+dot.offsetHeight/2;return{x,y,r0:dot.offsetWidth/2,r1:Math.max(Math.hypot(x,y),Math.hypot(w-x,y),Math.hypot(x,h-y),Math.hypot(w-x,h-y))+2}};
+  const circ=k=>()=>{const g=geo();return`circle(${(k?g.r1:g.r0).toFixed(1)}px at ${g.x.toFixed(1)}px ${g.y.toFixed(1)}px)`};
+  gsap.timeline({scrollTrigger:{trigger:stage.parentElement,start:'top 85%',end:'top 30%',scrub:true,invalidateOnRefresh:true}}).fromTo(dark,{clipPath:circ(0)},{clipPath:circ(1),ease:'power2.in',duration:1}).to({},{duration:.25});
+}));
+
+/* scroll-driven accordion 01 -> 04 (Cara A: Pinned di Desktop, natural ringan di HP, manual tetap bebas) */
+$$('[data-accordion]').forEach(safe(acc=>{
+  const items=$$('.acc-item',acc);if(items.length<2)return;
+  gsap.matchMedia().add({wide:'(min-width: 861px)',narrow:'(max-width: 860px)'},ctx=>{
+    if(ctx.conditions.wide){
+      let lastStep=0;
+      const st=ScrollTrigger.create({
+        trigger:acc,
+        start:'top 84px',
+        end:()=>'+='+Math.round(Math.max(520,innerHeight*1.75)),
+        pin:true,
+        pinSpacing:true,
+        anticipatePin:1,
+        invalidateOnRefresh:true,
+        onToggle:self=>{
+          acc.classList.toggle('is-pinned',self.isActive);
+          acc.dataset.scrollPinned=self.isActive?'1':'0';
+          if(!self.isActive)acc.style.setProperty('--acc-prog',self.progress>0.5?'1':'0');
+        },
+        onUpdate:self=>{
+          acc.style.setProperty('--acc-prog',self.progress.toFixed(4));
+          const step=Math.min(items.length-1,Math.floor(self.progress*items.length));
+          if(step!==lastStep){
+            lastStep=step;
+            setAccordionItem(acc,items[step],true);
+          }
+        }
+      });
+      return()=>{
+        st.kill();
+        acc.classList.remove('is-pinned');
+        acc.dataset.scrollPinned='0';
+        acc.style.removeProperty('--acc-prog');
+      };
+    }else{
+      const triggers=items.map(item=>ScrollTrigger.create({
+        trigger:item,
+        start:'top 58%',
+        end:'bottom 42%',
+        onEnter:()=>{if(Date.now()>(acc._manualUntil||0))setAccordionItem(acc,item,true)},
+        onEnterBack:()=>{if(Date.now()>(acc._manualUntil||0))setAccordionItem(acc,item,true)}
+      }));
+      return()=>triggers.forEach(t=>t.kill());
+    }
+  });
+}));
+
+$$('[data-steps]').forEach(safe(list=>{const steps=$$('.step',list);let marks=[];
+  gsap.matchMedia().add({wide:'(min-width: 861px)',narrow:'(max-width: 860px)'},ctx=>{const down=ctx.conditions.narrow;
+    const measure=()=>{const r=list.getBoundingClientRect();marks=steps.map(s=>{const b=s.getBoundingClientRect();return down?(b.top-r.top)/r.height:(b.left-r.left)/r.width})};
+    gsap.fromTo(list,{'--prog':0},{'--prog':1,ease:'none',scrollTrigger:{trigger:list,start:down?'top 75%':'top 80%',end:down?'bottom 60%':'top 35%',scrub:.4,onRefresh:measure,onUpdate:s=>steps.forEach((st,i)=>st.classList.toggle('is-on',s.progress>=(marks[i]||0)-.001))}});
+    return()=>steps.forEach(s=>s.classList.remove('is-on'));
+  })}));
+
+$$('[data-fan]').forEach(safe(list=>{gsap.matchMedia().add('(min-width: 901px)',()=>{const cards=[...list.children];
+  const dx=el=>list.clientWidth/2-(el.offsetLeft+el.offsetWidth/2);
+  gsap.fromTo(cards,{x:el=>dx(el)*.9,y:60,rotation:(i,el)=>{const d=dx(el);return d===0?0:(d>0?-4:8)}},{x:0,y:0,rotation:0,ease:'power2.out',scrollTrigger:{trigger:list,start:'top 90%',end:'top 35%',scrub:.6,invalidateOnRefresh:true}})})}));
+
+$$('[data-rules]').forEach(safe(list=>{const rows=$$('.qa',list);gsap.fromTo(rows,{'--rule':0},{'--rule':1,ease:'none',stagger:.15,scrollTrigger:{trigger:list,start:'top 85%',end:'bottom 70%',scrub:.5}});
+  rows.forEach(r=>r.addEventListener('toggle',()=>{const a=$('.qa__a',r);if(r.open)gsap.fromTo(a,{opacity:0,y:-8},{opacity:1,y:0,duration:.5,ease:'power2.out',clearProps:'opacity,transform'})}))}));
+
+$$('[data-wordmark]').forEach(safe(m=>{const txt=m.textContent;m.textContent='';[...txt].forEach(c=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c===' '?'\u00a0':c;m.appendChild(s)});
+  gsap.from(m.children,{yPercent:110,ease:'back.out(1.6)',stagger:.05,scrollTrigger:{trigger:m,start:'top bottom',end:'bottom 90%',scrub:true}})}));
+
+let loaded=document.readyState==='complete';addEventListener('load',()=>{loaded=true;ScrollTrigger.refresh()});fontsReady.then(()=>{if(loaded)ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>

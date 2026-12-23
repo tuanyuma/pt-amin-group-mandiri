@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifikasi Keaslian Dokumen — PT. Amin Group Mandiri (PT AGM)</title>
+<meta name="description" content="Halaman verifikasi keaslian Surat Penawaran dan Invoice resmi ber-QR HMAC dari PT. Amin Group Mandiri (PT AGM).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('agm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();
+</script>
+<style>
+:root{
+  --bg:#fff7e8;--surface:#fffdf8;--soft:#f7ecd6;--ink:#1c1a14;--muted:#5a5548;--line:rgba(28,26,20,.14);
+  --panel:#1d4a37;--on-panel:#fdf6e6;--panel-muted:#c2d8c9;--tomat:#ff6b3d;--kuning:#ffcb3d;--daun:#82d46c;--langit:#86cdf5;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#12150f;--surface:#1b2017;--soft:#1c2219;--ink:#f7f1e3;--muted:#bcb6a6;--line:rgba(247,241,227,.15);--panel:#21452f;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tomat);outline-offset:3px}
+.wrap{width:min(100% - 32px,760px);margin-inline:auto}
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.04em}
+.logo__sun{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--kuning) 0 25%,var(--langit) 0 50%,var(--daun) 0 75%,var(--tomat) 0);box-shadow:inset 0 0 0 4px var(--bg)}
+.back-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600;transition:border-color .2s}
+.back-link:hover{border-color:var(--ink)}
+main{flex:1;padding:clamp(32px,6vw,64px) 0}
+.tag{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:var(--kuning);color:#1c1a14;font-size:13px;font-weight:700}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+h1{margin:14px 0 8px;font-family:var(--display);font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.lead{margin:0 0 24px;color:var(--muted);max-width:44ch}
+.card{border-radius:24px;background:var(--surface);border:1.5px solid var(--line);padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;font-size:14px;font-weight:600}
+.field input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:15px}
+.field input:focus-visible{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;cursor:pointer;transition:opacity .2s,transform .2s}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:hover:not(:disabled){opacity:.9}
+.result{margin-top:20px;border-radius:24px;padding:clamp(20px,3vw,28px);border:1.5px solid var(--line)}
+.result--valid{background:var(--panel);color:var(--on-panel);border-color:transparent}
+.result--invalid{background:color-mix(in oklab,var(--tomat) 14%,var(--surface));border-color:var(--tomat)}
+.result--loading{background:var(--soft)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:800}
+.badge--ok{background:var(--daun);color:#1c1a14}
+.badge--err{background:var(--tomat);color:#1c1a14}
+.result h2{margin:12px 0 6px;font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.03em}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0 0;padding:18px 0 0;border-top:1px solid rgba(253,246,230,.18)}
+.dl dt{font-size:12px;color:var(--panel-muted);margin-bottom:2px}
+.dl dd{margin:0;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.dl{grid-template-columns:1fr}}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="logo"><span class="logo__sun" aria-hidden="true"></span><span>PT. AMIN GROUP MANDIRI</span></a>
+    <a href="index.html" class="back-link">← Website Utama</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="tag">Verifikasi Keaslian Digital (QR HMAC)</span>
+    <h1>Cek Keaslian Dokumen PT AGM</h1>
+    <p class="lead">Masukkan nomor dokumen dan kode tanda tangan QR yang tertera pada Surat Penawaran (<code>PNW-...</code>) atau Invoice (<code>INV-...</code>) resmi PT. Amin Group Mandiri.</p>
+
+    <form id="verifyForm" class="card" novalidate>
+      <div class="grid2">
+        <label class="field">Nomor Dokumen
+          <input id="codeInput" name="code" type="text" required placeholder="Contoh: INV-2026-0001" autocomplete="off">
+        </label>
+        <label class="field">Kode Tanda Tangan QR
+          <input id="sigInput" name="sig" type="text" required placeholder="Contoh: 8A4F2C..." autocomplete="off">
+        </label>
+      </div>
+      <div>
+        <button id="verifyBtn" type="submit" class="btn">Verifikasi Dokumen</button>
+      </div>
+    </form>
+
+    <section id="resultBox" class="result" aria-live="polite" hidden></section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PT. Amin Group Mandiri (PT AGM)</span>
+    <span>Hanya menampilkan ringkasan verifikasi dokumen resmi (tanpa data kontak pribadi).</span>
+  </div>
+</footer>
+
+<script src="./assets/config.js"></script>
+<script src="./assets/gas-client.js"></script>
+<script>
+(() => {
+  const cfg = window.AGM_CONFIG || {};
+  const api = window.AgmGasClient.createGasClient(cfg.GAS_API_URL || '');
+  const form = document.getElementById('verifyForm');
+  const codeEl = document.getElementById('codeInput');
+  const sigEl = document.getElementById('sigInput');
+  const btn = document.getElementById('verifyBtn');
+  const box = document.getElementById('resultBox');
+
+  const SECTORS = {
+    kopi: 'Supplier Kopi Arabika & Robusta',
+    pengadaan: 'Penjualan Barang & Jasa (Swasta & Pemerintah)',
+    event: 'Penyelenggaraan Event Profesional',
+    rental: 'Rental Peralatan Khusus & Kendaraan'
+  };
+  const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
+  const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+  function renderLoading() {
+    box.hidden = false;
+    box.className = 'result result--loading';
+    box.replaceChildren(el('p', '', 'Memeriksa tanda tangan digital dokumen ke server PT. Amin Group Mandiri…'));
+  }
+
+  function renderError(title, msg) {
+    box.hidden = false;
+    box.className = 'result result--invalid';
+    const retry = el('button', 'btn', 'Coba Lagi');
+    retry.type = 'button';
+    retry.style.marginTop = '12px';
+    retry.addEventListener('click', () => runVerify(codeEl.value, sigEl.value));
+    box.replaceChildren(el('span', 'badge badge--err', 'Tidak Terverifikasi'), el('h2', '', title), el('p', '', msg), retry);
+  }
+
+  function renderValid(d) {
+    box.hidden = false;
+    box.className = 'result result--valid';
+    const dl = el('dl', 'dl');
+    const pairs = [
+      ['Penerbit Resmi', d.penerbit || 'PT. Amin Group Mandiri (PT AGM)'],
+      ['Nomor & Jenis', `${d.kodeDokumen} (${d.jenisDokumen})`],
+      ['Tanggal Terbit', d.tanggal || '-'],
+      ['Klien / Instansi', d.instansi || '-'],
+      ['Lini Bisnis', SECTORS[d.sektor] || d.sektor || '-'],
+      ['Total Nilai Dokumen', rp(d.total)],
+      ['Status Pembayaran', d.statusBayar || '-']
+    ];
+    pairs.forEach(([k, v]) => {
+      const wrap = el('div');
+      wrap.append(el('dt', '', k), el('dd', '', v));
+      dl.append(wrap);
+    });
+    box.replaceChildren(
+      el('span', 'badge badge--ok', 'Dokumen Asli & Sah'),
+      el('h2', '', `${d.jenisDokumen} ${d.kodeDokumen} Terverifikasi`),
+      el('p', '', 'Tanda tangan HMAC digital cocok dengan arsip resmi PT. Amin Group Mandiri.'),
+      dl
+    );
+  }
+
+  async function runVerify(code, sig) {
+    const c = String(code || '').trim().toUpperCase();
+    const s = String(sig || '').trim().toUpperCase();
+    if (!c || !s) {
+      renderError('Data belum lengkap', 'Masukkan nomor dokumen dan kode tanda tangan QR terlebih dahulu.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa…';
+    renderLoading();
+    const res = await api.get('public.verify', { code: c, sig: s });
+    btn.disabled = false;
+    btn.textContent = 'Verifikasi Dokumen';
+
+    if (!res.ok) {
+      renderError('Gagal terhubung ke server', (res.error && res.error.message) || 'Cek koneksi internet Anda lalu tekan Coba Lagi.');
+      return;
+    }
+    if (!res.data || !res.data.valid) {
+      renderError('Dokumen Tidak Valid', (res.data && res.data.reason) || 'Kode dokumen atau tanda tangan QR tidak cocok.');
+      return;
+    }
+    renderValid(res.data);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    runVerify(codeEl.value, sigEl.value);
+  });
+
+  // Auto-verify bila dibuka langsung dari pemindaian QR (?code=...&sig=...)
+  const params = new URLSearchParams(location.search);
+  const qCode = params.get('code') || '';
+  const qSig = params.get('sig') || '';
+  if (qCode) codeEl.value = qCode;
+  if (qSig) sigEl.value = qSig;
+  if (qCode && qSig) runVerify(qCode, qSig);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Rahasia & kredensial lokal (JANGAN pernah commit!)
+.env
+.env.*
+.clasprc.json
+**/.clasprc.json
+.clasp.json
+**/.clasp.json
+
+# File referensi & pratinjau lokal
+Tegal Mentari*.html
+LAJU Fleet*.html
+PT-AGM-*-Preview.html
+
+# OS & Node
+node_modules/
+.DS_Store
+Thumbs.db
