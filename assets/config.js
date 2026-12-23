@@ -10,7 +10,7 @@
  *   (Authorized JavaScript origin: https://tuanyuma.github.io).
  */
 window.AGM_CONFIG = {
-  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbwaXDflKN2XZs2eZB1oAY0vK1F_lUWA95hFCpoImMC5DDZRA8RYvLQMhnnQ07FtX9wZyQ/exec',
+  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbygf6wvU1ymD_nK25Z5Re9BNyPpACYxsR_CxNIqY83oWDTd0SlM2bAy1qmFz6GHBJkk/exec',
   GOOGLE_CLIENT_ID: '',
   FALLBACK_WHATSAPP: '6281200000000',
   APP_NAME: 'PT. Amin Group Mandiri (PT AGM)'
